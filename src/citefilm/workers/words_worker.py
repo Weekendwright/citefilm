@@ -17,10 +17,46 @@ import json
 import platform
 import sys
 import time
+import wave
 from typing import Any
 
 Job = dict[str, Any]
 Words = list[dict[str, object]]
+
+WHISPER_RATE = 16_000  # Hz: what Whisper models listen at
+PCM16 = 2  # bytes per sample in the WAV files the voice worker writes
+
+
+def read_wav_16k(path: str) -> Any:
+    """Return mono float32 samples at 16 kHz from a 16-bit PCM WAV file (what the voice worker writes).
+
+    Decoding here keeps faster-whisper away from its own PyAV file decoding, whose ``av.open`` arguments change
+    between PyAV releases.
+
+    Args:
+        path: The WAV file.
+
+    Returns:
+        A one-dimensional float32 NumPy array in [-1, 1].
+
+    Raises:
+        ValueError: The file is not 16-bit PCM.
+    """
+    import numpy as np
+
+    with wave.open(path, "rb") as w:
+        rate, channels, width = w.getframerate(), w.getnchannels(), w.getsampwidth()
+        raw = w.readframes(w.getnframes())
+    if width != PCM16:
+        msg = f"{path}: expected 16-bit PCM, got {8 * width}-bit samples"
+        raise ValueError(msg)
+    audio = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
+    if channels > 1:
+        audio = audio.reshape(-1, channels).mean(axis=1)
+    if rate != WHISPER_RATE and audio.size:
+        n_out = audio.size * WHISPER_RATE // rate
+        audio = np.interp(np.arange(n_out) / WHISPER_RATE, np.arange(audio.size) / rate, audio).astype(np.float32)
+    return audio
 
 
 def pick_backend(name: str) -> str:
@@ -67,8 +103,12 @@ def _faster(job: Job) -> list[dict[str, object]]:
         model = WhisperModel(job.get("model") or "small.en", device="cpu", compute_type="int8")
     out: list[dict[str, object]] = []
     for wav in job["wavs"]:
+        try:
+            audio: Any = read_wav_16k(wav)
+        except (ValueError, EOFError, wave.Error):
+            audio = wav  # not plain 16-bit PCM: let faster-whisper decode the file itself
         segs, _ = model.transcribe(
-            wav,
+            audio,
             language=job.get("language") or "en",
             word_timestamps=True,
             condition_on_previous_text=False,
