@@ -1,12 +1,11 @@
 [build-system]
-requires = ["hatchling>=1.27,<2"]
+requires = ["hatchling>=1.27,<2", "hatch-fancy-pypi-readme>=24.1,<26"]
 build-backend = "hatchling.build"
 
 [project]
 name = "citefilm"
-dynamic = ["version"]
+dynamic = ["version", "readme"]
 description = "Sourced explainer videos from a YAML spec: local narration, word-synced captions, maps, fact cards and 3D scenes."
-readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
@@ -67,7 +66,27 @@ dev = [
 [tool.hatch.version]
 path = "src/citefilm/__init__.py"
 
+# The PyPI page shows README.md with its relative links and images pointed at GitHub, so they work there too.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(src)="(?!https?://)([^"]+)"'
+replacement = '\1="https://raw.githubusercontent.com/Weekendwright/citefilm/main/\2"'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(href)="(?!https?://|#)([^"]+)"'
+replacement = '\1="https://github.com/Weekendwright/citefilm/blob/main/\2"'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|#)([^)]+)\)'
+replacement = '](https://github.com/Weekendwright/citefilm/blob/main/\1)'
+
 [tool.hatch.build.targets.sdist]
+exclude = ["docs/media"]   # README images and the preview clip: GitHub serves them, the sdist does not need them
 include = ["src/citefilm", "tests", "scripts", "schema", "examples", "docs", ".claude-plugin", "skills", "agents",
            "LICENSE", "NOTICE", "THIRD_PARTY.md", "README.md", "CHANGELOG.md", "Makefile", "uv.lock", ".python-version",
            "CITATION.cff", "AGENTS.md", "llms.txt", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"]
