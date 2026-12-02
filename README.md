@@ -9,7 +9,7 @@ Claude Code research, write and render a film with the bundled plugin.
 
 [![CI](https://github.com/Weekendwright/citefilm/actions/workflows/ci.yml/badge.svg)](https://github.com/Weekendwright/citefilm/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-![Python 3.10-3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)
+![Python 3.11-3.13](https://img.shields.io/badge/python-3.11%E2%80%933.13-blue.svg)
 
 <p align="center">
   <img src="docs/media/hero.webp" width="100%" alt="23 seconds of the Point Nemo example film: a map of the South Pacific draws routes from Point Nemo to the three nearest islands under the title About 2,688 km to the nearest land, then a 3D globe shows the space station passing overhead, about 400 km up, with word-synced captions.">
@@ -196,7 +196,7 @@ Every command takes `--json` for machine-readable output, `-v` and `-q`. Exit co
 | | |
 |---|---|
 | OS | macOS 14 or later on Apple Silicon, or Linux (x86-64 or ARM64). Windows through WSL may work but is not tested. Intel Macs can validate specs, but no supported voice backend runs there. |
-| Python | 3.10-3.13 for the tool (uv installs it). The voice needs 3.11-3.13 on Apple Silicon (MLX) or 3.10-3.12 on Linux (Kokoro on PyTorch); `make setup` uses 3.12. With another Python, point the `voice_python` setting at an environment that has a voice backend. |
+| Python | 3.11-3.13 for the tool (uv installs it). The voice needs 3.11-3.13 on Apple Silicon (MLX) or 3.11-3.12 on Linux (Kokoro on PyTorch); `make setup` uses 3.12. With another Python, point the `voice_python` setting at an environment that has a voice backend. |
 | Other | Node.js 22+, FFmpeg; HyperFrames downloads its own headless Chrome |
 | Memory | about 0.5-1.5 GB per parallel render worker (default: a quarter of your CPU cores, at most 4) |
 | Disk | a few hundred MB for the voice model; 0.5-1.6 GB more for the optional recogniser |

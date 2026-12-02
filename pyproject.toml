@@ -8,7 +8,7 @@ dynamic = ["version", "readme"]
 description = "Sourced explainer videos from a YAML spec: local narration, word-synced captions, maps, fact cards and 3D scenes."
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "Masum Jia" }, { name = "Weekendwright", email = "helloweekendwright@gmail.com" }]
 keywords = ["video", "explainer", "captions", "text-to-speech", "fact-check", "claude-code"]
 classifiers = [
@@ -20,7 +20,6 @@ classifiers = [
   "Operating System :: POSIX :: Linux",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -33,7 +32,7 @@ dependencies = ["PyYAML>=6.0", "pydantic>=2.7,<3"]
 
 [project.optional-dependencies]
 # Narration, pick one (the speech libraries run in a worker process; see docs/settings.md for using another
-# Python for them). Apple Silicon, Python 3.11+: mlx. Linux, Python 3.10-3.12: kokoro (PyTorch; the CPU is fine).
+# Python for them). Apple Silicon, Python 3.11+: mlx. Linux, Python 3.11-3.12: kokoro (PyTorch; the CPU is fine).
 # Upper bounds: the voice worker uses each library's word-timing API, which may change between minor versions.
 mlx = [
   "mlx-audio>=0.6,<0.7; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
@@ -96,7 +95,7 @@ packages = ["src/citefilm"]
 
 # ── uv ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 [tool.uv]
-# The lock covers what the tool supports: macOS and Linux, Python 3.10-3.13.
+# The lock covers what the tool supports: macOS and Linux, Python 3.11-3.13.
 environments = [
   "sys_platform == 'darwin' and python_full_version < '3.14'",
   "sys_platform == 'linux' and python_full_version < '3.14'",
@@ -111,7 +110,7 @@ required-environments = [
 # ── ruff ────────────────────────────────────────────────────────────────────────────────────────────────────────
 [tool.ruff]
 line-length = 120
-target-version = "py310"
+target-version = "py311"
 src = ["src", "tests", "scripts"]
 extend-exclude = ["node_modules"]
 
@@ -169,7 +168,7 @@ docstring-code-format = true
 
 # ── mypy ────────────────────────────────────────────────────────────────────────────────────────────────────────
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 strict = true
 files = ["src", "scripts"]
 plugins = ["pydantic.mypy"]

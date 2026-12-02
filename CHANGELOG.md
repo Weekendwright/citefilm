@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Requires Python 3.11 or newer (3.10 reached end of life in October 2026; a patched dependency needs 3.11).
+
+### Security
+- The render runtime pins `undici` 7.30.3 (advisories fixed in 7.30.1+, pulled in by HyperFrames); `filelock` updated to a patched release.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added

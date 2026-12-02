@@ -130,7 +130,7 @@ def _speech(settings: Settings) -> list[Check]:
             "voice (Kokoro)",
             "missing",
             "no voice backend",
-            "in a clone: uv sync --extra mlx (Apple Silicon) or uv sync --extra kokoro (Linux, Python 3.10-3.12); "
+            "in a clone: uv sync --extra mlx (Apple Silicon) or uv sync --extra kokoro (Linux, Python 3.11-3.12); "
             "or set voice_python to a Python that has one",
         )
     ]
@@ -164,9 +164,9 @@ def checks(settings: Settings) -> list[Check]:
     out = [
         Check(
             "python",
-            "ok" if v >= (3, 10) else "missing",
+            "ok" if v >= (3, 11) else "missing",
             f"{v.major}.{v.minor}.{v.micro}",
-            "install Python 3.10 or newer",
+            "install Python 3.11 or newer",
         )
     ]
     out += _ffmpeg()

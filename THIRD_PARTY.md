@@ -32,7 +32,7 @@ themselves.
 | Node.js 22+ | MIT | runs HyperFrames |
 | Headless Chrome (downloaded by `citefilm runtime install`) | Chromium licence (BSD-3-Clause and others) | downloaded by HyperFrames |
 | FFmpeg | LGPL-2.1+ or GPL-2+ depending on the build | joins scenes, mixes audio, writes chapters |
-| Python 3.10+ | PSF | runs the tool |
+| Python 3.11+ | PSF | runs the tool |
 
 ## Python packages the tool depends on (installed by pip or uv)
 

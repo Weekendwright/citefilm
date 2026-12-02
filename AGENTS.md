@@ -64,7 +64,7 @@ make render-example     # full render (needs `make setup`)
 
 ## Conventions
 
-- Python 3.10+, `from __future__ import annotations`, full type hints; `mypy --strict` and ruff must stay clean.
+- Python 3.11+, `from __future__ import annotations`, full type hints; `mypy --strict` and ruff must stay clean.
 - Small, single-purpose modules under ~400 lines. Timing, captions, anchors, markup, the spec and the fact check are
   pure functions with no I/O.
 - I/O goes through the three protocols in `backends.py`; tests pass fakes (see `tests/conftest.py`).
