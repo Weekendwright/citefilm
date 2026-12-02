@@ -4,7 +4,7 @@
 //   objects: [{id, kind, pos, rot, scale, color, opacity, at, until, spin, follow: {path, keys: [[t, u], ...]}, ...}]
 //     kind planet   radius, color, color2, seed, caps, atmosphere: {color, thickness, opacity}
 //     kind probe    panels (1 or 2), color, heat: {at, dur}     a small spacecraft
-//     kind plane    color                                       a small airliner
+//     kind plane    color                                       a small airliner, nose along +z
 //     kind box | cylinder | sphere     size [x,y,z] | radius, height | radius
 //     kind ring     radius, axis (x|y|z), width, dashed, draw: {at, dur}
 //     kind path     points [[x,y,z], ...], width, dashed, draw: {at, dur}
@@ -187,19 +187,24 @@ function build(o) {
       break;
     }
     case "plane": {
+      // Built nose-first along +x, then turned so the nose points along +z: `follow` turns objects with lookAt,
+      // which aims +z along the path, so the airliner flies nose first.
       obj = new THREE.Group();
+      const body = new THREE.Group();
+      body.rotation.y = -Math.PI / 2;
+      obj.add(body);
       const m = std(color);
       const fus = new THREE.Mesh(new THREE.CapsuleGeometry(0.35, 4, 8, 16), m);
       fus.rotation.z = Math.PI / 2;
-      obj.add(fus);
+      body.add(fus);
       const wing = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.06, 5), m);
-      obj.add(wing);
+      body.add(wing);
       const tail = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.0, 0.06), m);
       tail.position.set(-2.1, 0.5, 0);
-      obj.add(tail);
+      body.add(tail);
       const stab = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 1.8), m);
       stab.position.set(-2.1, 0.1, 0);
-      obj.add(stab);
+      body.add(stab);
       break;
     }
     case "box": obj = new THREE.Mesh(new THREE.BoxGeometry(...(o.size || [1, 1, 1])), std(color, { transparent: o.opacity != null, opacity: o.opacity ?? 1 })); break;

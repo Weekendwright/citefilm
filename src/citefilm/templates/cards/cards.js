@@ -10,14 +10,19 @@
   const add = (e, at, opts) => { parts.push([e, at, opts || {}]); return e; };
   const at = (v, d) => (typeof v === "number" ? v : d);
 
-  function words(parent, text, cls) {   // one span per word, so titles can rise word by word
+  // One span per word, so titles can rise word by word. `*a few words*` keeps every word between the stars
+  // coloured, not only the first.
+  function words(parent, text, cls) {
     const out = [];
+    let inside = false;
     String(text).split(/\s+/).filter(Boolean).forEach((w, i) => {
       if (i) parent.appendChild(document.createTextNode(" "));
       const s = el("span", "w", parent);
-      if (/^\*.*\*$/.test(w)) el("em", "", s, w.slice(1, -1));
-      else if (w.startsWith("*")) el("em", "", s, w.slice(1));
-      else s.textContent = w.replace(/\*/g, "");
+      const stars = (w.match(/\*/g) || []).length;
+      const plain = w.replace(/\*/g, "");
+      if (inside || stars) el("em", "", s, plain);
+      else s.textContent = plain;
+      if (stars % 2) inside = !inside;
       out.push(s);
     });
     return out;

@@ -60,7 +60,7 @@ along a `path` object, `u` from 0 to 1):
 |---|---|
 | `planet` | `radius`, `color`, `color2`, `seed`, `caps`, `atmosphere: {color, thickness, opacity}` |
 | `probe` | a small spacecraft: `panels` (1 or 2), `panel_color`, `heat: {at, dur}` (glows hot) |
-| `plane` | a small airliner |
+| `plane` | a small airliner, nose along +z (with `follow`, it flies nose first along the path) |
 | `box`, `cylinder`, `sphere` | `size: [x, y, z]` / `radius`, `height` / `radius` |
 | `ring` | `radius`, `axis` (x, y, z), `width`, `dashed`, `dashes`, `segments`, `draw: {at, dur}` |
 | `path` | `points: [[x, y, z], ...]` (a smooth curve through them), `width`, `dashed`, `dashes`, `segments`, `draw: {at, dur}` |
