@@ -1,6 +1,6 @@
 # Example: the Gimli Glider
 
-On 23 July 1983 Air Canada Flight 143, a new Boeing 767, ran out of fuel at 41,000 feet over Canada. Its fuel gauges
+On 23 July 1983 Air Canada Flight 143, a new Boeing 767, ran out of fuel over Canada: both engines failed at 35,000 feet. Its fuel gauges
 were not working, so the fuel on board was measured with drip sticks and worked out by hand, with a factor (1.77)
 that turns litres into pounds, not kilograms. The jet left with half the fuel the crew thought it had. Captain Robert
 Pearson, a glider pilot, glided it to a disused military airbase at Gimli, Manitoba, and no one was killed.
