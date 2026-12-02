@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-02
+
+### Added
+
+- `factfilm build`: a YAML spec becomes an MP4 with local Kokoro narration, word-synced captions, chapters,
+  loudness normalisation, `captions.srt`, `chapters.txt`, `sources.md`, `script.md`, a contact sheet and `build.json`.
+- Scene types: fact cards (title, number, quote, list, compare, fact), an animated world map and schematic 3D scenes,
+  rendered by HyperFrames in parallel with a render cache.
+- Two word clocks (voice model and an optional recogniser); a caption word is drawn only after both say it was
+  spoken.
+- `factfilm validate`: schema validation plus a mechanical fact check (every number on screen must be in the quote of a
+  cited fact); `factfilm build` runs the same check first and stops on errors (`--no-check` for drafts).
+- Caption sync measured against the recogniser in `build.json` (`heard_words`, `lag_ms`, `unheard`).
+- `factfilm runtime install`: the pinned render runtime (HyperFrames, three.js, headless Chrome) in a user folder,
+  for clones and pip installs alike.
+- `factfilm doctor`, `speed`, `agents` and `schema`; `--json` output and documented exit codes on every command.
+- A JSON Schema for the spec (`schema/spec.schema.json`), generated from the models.
+- Claude Code plugin: skills `make-explainer`, `fact-check`, `add-scene`, `render`; agents `researcher`,
+  `scriptwriter`, `scene-planner`, `render-qa`; speed modes fast / balanced / best.
+- Example: the Mars Climate Orbiter (NASA Mishap Investigation Board report, 1999).
+
+[Unreleased]: https://github.com/Weekendwright/factfilm/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Weekendwright/factfilm/releases/tag/v0.1.0

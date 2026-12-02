@@ -1,0 +1,265 @@
+# yaml-language-server: $schema=../../schema/spec.schema.json
+# The Mars Climate Orbiter: a spacecraft lost to a units mix-up (1999).
+# Every number on screen is backed by a fact below, quoted from NASA's own investigation report.
+# Build:  factfilm build examples/mars-climate-orbiter/spec.yaml
+title: "The Unit Mix-Up That Lost a Mars Orbiter"
+slug: mars-climate-orbiter
+voice: {name: am_michael, speed: 1.05}
+captions: {style: pill, max_words: 4}
+theme: {bg: "#0B1020", ink: "#F4F1EA", accent: "#FF6A3D", second: "#4FD1FF"}
+length: {min: 60, max: 95}
+description: >
+  In 1999 NASA's Mars Climate Orbiter was lost on arrival at Mars. The investigation board traced it to one ground
+  software file that reported thruster data in pound-force seconds instead of newton-seconds.
+
+sources:
+  - id: mib
+    title: "Mars Climate Orbiter Mishap Investigation Board: Phase I Report"
+    publisher: NASA
+    date: "1999-11-10"
+    url: https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
+  - id: nasa_page
+    title: "Mars Climate Orbiter (mission page)"
+    publisher: NASA Science
+    url: https://science.nasa.gov/mission/mars-climate-orbiter/
+
+facts:
+  - id: moi
+    claim: The orbit insertion engine burn started at 09:00:46 UTC on 23 September 1999.
+    source: mib
+    page: 13
+    quote: "The MOI engine start occurred at 09:00:46 (UTC) on September 23, 1999."
+  - id: los
+    claim: The signal was lost behind Mars at 09:04:52 UTC, 49 seconds earlier than predicted, and never came back.
+    source: mib
+    page: 13
+    quote: "loss of signal at 09:04:52 (UTC), which occurred 49 seconds earlier than predicted. Signal was not reacquired"
+  - id: denver
+    claim: Lockheed Martin Astronautics of Denver, Colorado built the spacecraft and ran its operations.
+    source: mib
+    page: 9
+    quote: "Lockheed Martin Astronautics (LMA) of Denver, Colorado was selected as the prime contractor."
+  - id: jpl_nav
+    claim: JPL was responsible for navigation.
+    source: mib
+    page: 10
+    quote: "JPL is responsible for overall project and mission management, system engineering, quality assurance, GDS maintenance, navigation"
+  - id: two_sites
+    claim: Flight controllers worked at JPL in Pasadena, California, and at Lockheed Martin Astronautics in Denver, Colorado.
+    source: mib
+    page: 39
+    quote: "flight controllers at NASA's Jet Propulsion Laboratory (JPL) in Pasadena, California, and at Lockheed Martin Astronautics (LMA) in Denver, Colorado"
+  - id: root_cause
+    claim: The root cause was a ground software file, "Small Forces", that did not use metric units.
+    source: mib
+    page: 16
+    quote: "the failure to use metric units in the coding of a ground software file, \"Small Forces,\" used in trajectory models"
+  - id: units
+    claim: The interface specification required newton-seconds; the file reported pound-seconds.
+    source: mib
+    page: 16
+    quote: "was to be in metric units of Newton-seconds (N-s). Instead, the data was reported in English units of pound-seconds (lbf-s)."
+  - id: factor
+    claim: The navigation software underestimated the thrusters' effect by a factor of 4.45, the pounds-to-newtons conversion.
+    source: mib
+    page: 16
+    quote: "underestimated the effect on the spacecraft trajectory by a factor of 4.45, which is the required conversion factor from force in pounds to Newtons"
+  - id: amd
+    claim: The thruster firings that unload the reaction wheels happened 10 to 14 times more often than the navigators expected.
+    source: mib
+    page: 6
+    quote: "These Angular Momentum Desaturation (AMD) events occurred 10-14 times more often than was expected by the operations navigation team."
+  - id: journey
+    claim: Small errors built up over the 9-month journey to Mars.
+    source: mib
+    page: 7
+    quote: "resulted in small errors being introduced in the trajectory estimate over the course of the 9-month journey"
+  - id: plan226
+    claim: The planned closest approach after orbit insertion was 226 km.
+    source: mib
+    page: 13
+    quote: "the first periapse altitude (point of closest approach to the planet) would be at a distance of 226km"
+  - id: est110
+    claim: About an hour before orbit insertion, the closest approach was calculated to be as low as 110 km.
+    source: mib
+    page: 13
+    quote: "the first periapse altitude was calculated to be as low as 110km"
+  - id: min80
+    claim: The lowest closest approach the orbiter could survive was 80 km.
+    source: mib
+    page: 13
+    quote: "The minimum periapse altitude considered survivable by MCO is 80 km."
+  - id: lower170
+    claim: At orbit insertion the trajectory was about 170 km lower than planned.
+    source: mib
+    page: 7
+    quote: "At the time of Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned."
+  - id: english_metric
+    claim: Ground software used English units while the onboard software worked in metric.
+    source: nasa_page
+    quote: "Ground software used English units, while onboard software worked in metric."
+
+scenes:
+  - id: arrive
+    chapter: The arrival
+    cite: [moi]
+    say: >
+      On {September 23, 1999,|September twenty-third, nineteen ninety-nine,} a NASA spacecraft fired its engine
+      to slip into orbit around Mars.
+    visual:
+      type: rebuild3d
+      heading: {text: Mars Climate Orbiter, at: 0.3}
+      objects:
+        - {kind: stars, count: 1800, seed: 11}
+        - {id: mars, kind: planet, radius: 10, color: "#C1532B", color2: "#6E2A12", seed: 4, caps: true, spin: 1.5,
+           atmosphere: {color: "#FFB089", thickness: 0.9, opacity: 0.14}}
+        - {id: route, kind: path, width: 0.05, dashed: true, color: "#4FD1FF", opacity: 0.8,
+           points: [[-9.77, -55.41, 0], [1.36, -35.09, 0], [6.38, -24.77, 0], [9.13, -18.18, 0], [10.79, -13.38, 0],
+                    [11.84, -9.55, 0], [12.49, -6.27, 0], [12.86, -3.31, 0], [13.0, -0.5, 0], [12.93, 2.28, 0]]}
+        - {id: probe, kind: probe, panels: 1, scale: 0.9, follow: {path: route, keys: [{at: 0, u: 0.32}, {at: 10, u: 0.8}]}}
+      camera:
+        - {at: 0, target: probe, offset: [12, -14, 22], look_offset: [-4, 11, 0], fov: 42}
+        - {at: 4, target: probe, offset: [14, -12, 26], look_offset: [-6, 12, 0], fov: 42}
+        - {at: 9, pos: [32, -10, 32], look: [8, -3, 0], fov: 38}
+      tags:
+        - {anchor: probe, text: Orbiter, sub: "arriving at Mars", at: "@NASA", dx: 120, dy: -110}
+
+  - id: lost
+    cite: [moi, los]
+    say: >
+      Four minutes later it passed behind the planet, {49|forty-nine} seconds earlier than predicted,
+      and was never heard from again.
+    visual:
+      type: card
+      style: number
+      value: 49
+      label: seconds early
+      note: "Signal lost at *09:04:52 UTC*"
+      from: 0
+      count_at: "@49"
+      count: 1.0
+
+  - id: teams
+    chapter: Two teams
+    cite: [denver, jpl_nav, two_sites]
+    say: >
+      Two teams flew it: the spacecraft team in Denver, Colorado, and the navigators at the
+      Jet Propulsion Laboratory in Pasadena, California.
+    visual:
+      type: map
+      camera:
+        - {at: 0, center: [-40, 30], zoom: 1.4}
+        - {at: 2.0, center: [-108, 37], zoom: 5.2}
+      highlight:
+        - {country: USA, at: 0.6}
+      markers:
+        - {point: [-104.99, 39.74], label: "Denver, Colorado", sub: "spacecraft team", at: "@Denver"}
+        - {point: [-118.14, 34.15], label: "Pasadena, California", sub: "navigation team", side: left, at: "@Pasadena"}
+      routes:
+        - {from: [-104.99, 39.74], to: [-118.14, 34.15], at: "@Pasadena+0.6", dur: 1.4, label: "thruster data"}
+
+  - id: file
+    cite: [root_cause]
+    say: >
+      Between them passed one file of thruster data, from ground software called Small Forces.
+    visual:
+      type: card
+      style: fact
+      kicker: The file
+      text: "Thruster data from *Small Forces*"
+      sub: "Ground software output, read by the navigation team"
+
+  - id: units
+    chapter: The mix-up
+    cite: [units]
+    say: >
+      The interface rules asked for {newton-seconds.|newton seconds.} The file was written in
+      {pound-seconds.|pound seconds.}
+    visual:
+      type: card
+      style: compare
+      left: {value: "N·s", label: Required, sub: "newton-seconds", at: "@interface"}
+      right: {value: "lbf·s", label: Delivered, sub: "pound-seconds", at: "@file"}
+      sign: "≠"
+
+  - id: factor
+    cite: [factor]
+    say: >
+      So the navigation software underestimated the thrusters' push by a factor of {4.45.|four point four five.}
+    visual:
+      type: card
+      style: number
+      value: 4.45
+      prefix: "×"
+      label: underestimated
+      from: 1
+      note: "one pound of force = *4.45* newtons"
+      count_at: "@factor"
+
+  - id: drift
+    cite: [amd, journey]
+    say: >
+      Those firings came {10 to 14|ten to fourteen} times more often than expected,
+      so the error grew over the {9-month|nine month} trip.
+    visual:
+      type: card
+      style: fact
+      kicker: Adding up
+      text: "*10–14×* more firings than expected"
+      sub: "small errors, over a 9-month journey"
+
+  - id: approach
+    chapter: The approach
+    cite: [plan226, est110, min80, lower170]
+    say: >
+      The plan: pass {226|two hundred twenty-six} kilometres above Mars. An hour out, the estimate fell to
+      {110.|one hundred ten.} Anything under {80|eighty} was not survivable. In the end, it came in about
+      {170|one hundred seventy} kilometres lower than planned.
+    visual:
+      type: rebuild3d
+      note: Altitudes not to scale
+      objects:
+        - {kind: stars, count: 1600, seed: 5}
+        - {id: mars, kind: planet, radius: 10, color: "#C1532B", color2: "#6E2A12", seed: 4, caps: true, spin: 0.8,
+           atmosphere: {color: "#FFB089", thickness: 1.25, opacity: 0.16}}
+        - {id: limit, kind: ring, radius: 11.06, axis: z, width: 0.035, dashed: true, color: "#FF6A3D", at: "@Anything"}
+        - {id: planned, kind: path, width: 0.06, color: "#4FD1FF", draw: {at: "@plan", dur: 2.0},
+           points: [[6.06, -22.61, 0], [8.87, -17.03, 0], [10.64, -12.68, 0], [11.77, -9.03, 0], [12.48, -5.82, 0],
+                    [12.87, -2.85, 0], [13.0, 0, 0], [12.87, 2.85, 0], [12.48, 5.82, 0], [11.77, 9.03, 0],
+                    [10.64, 12.68, 0], [8.87, 17.03, 0], [6.06, 22.61, 0]]}
+        - {id: actual, kind: path, width: 0.07, color: "#FF6A3D", draw: {at: "@end", dur: 2.4},
+           points: [[5.01, -18.69, 0], [7.33, -14.08, 0], [8.79, -10.47, 0], [9.73, -7.47, 0], [10.32, -4.81, 0],
+                    [10.64, -2.36, 0], [10.74, 0, 0], [10.64, 2.36, 0], [10.32, 4.81, 0], [9.73, 7.47, 0],
+                    [8.79, 10.47, 0], [7.33, 14.08, 0], [5.01, 18.69, 0]]}
+        - {id: probe, kind: probe, panels: 1, scale: 0.4, at: "@end", heat: {at: "@lower", dur: 1.6},
+           follow: {path: actual, keys: [{at: 0, u: 0.3}, {at: "@end", u: 0.3}, {at: "@lower+1.5", u: 0.5}]}}
+        - {id: p_plan, kind: label, pos: [13.0, 0, 0]}
+        - {id: p_limit, kind: label, pos: [11.06, -2.0, 0]}
+      camera:
+        - {at: 0, pos: [26, -6, 30], look: [9, -1, 0], fov: 36}
+        - {at: 14, pos: [21, -3, 20], look: [10.5, -0.5, 0], fov: 34}
+      tags:
+        - {anchor: p_plan, text: "Plan: 226 km", at: "@plan+1.2", dx: 120, dy: -120}
+        - {anchor: p_limit, text: "Limit: 80 km", sub: "survivable minimum", hot: true, at: "@Anything", dx: 150, dy: 70}
+        - {anchor: probe, text: "About 170 km lower", hot: true, at: "@lower", dx: -460, dy: -150}
+      readouts:
+        - {label: Closest approach, at: "@plan", decimals: 0, suffix: " km",
+           steps: [{at: "@plan", value: 226}, {at: "@110", value: 110}]}
+
+  - id: verdict
+    chapter: The verdict
+    cite: [root_cause, english_metric]
+    say: >
+      The investigation board's verdict: a failure to use metric units in one ground software file.
+    visual:
+      type: card
+      style: quote
+      text: "the failure to use *metric units* in the coding of a ground software file"
+      source: "Mars Climate Orbiter Mishap Investigation Board"
+
+  - id: sources
+    say: >
+      Every number here comes from NASA's own investigation report.
+    hold: 4.5
+    visual:
+      type: sources
