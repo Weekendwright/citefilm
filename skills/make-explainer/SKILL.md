@@ -1,6 +1,6 @@
 ---
 name: make-explainer
-description: Make a sourced explainer video from a topic, end to end - primary-source research, a fact table with exact quotes, narration, map / fact-card / 3D scenes in a factfilm spec, a fact check, and a local render to MP4. Use when the user asks for an explainer, a documentary short, a "video about" a topic, or a narrated film built from sources.
+description: Make a sourced explainer video from a topic, end to end - primary-source research, a fact table with exact quotes, narration, map / fact-card / 3D scenes in a citefilm spec, a fact check, and a local render to MP4. Use when the user asks for an explainer, a documentary short, a "video about" a topic, or a narrated film built from sources.
 argument-hint: "[topic] [length in seconds]"
 ---
 
@@ -14,11 +14,11 @@ example: `${CLAUDE_PLUGIN_ROOT}/examples/mars-climate-orbiter/spec.yaml`.
 
 ## 0. Setup
 
-1. Run `factfilm --version`. If the command is not found, the tool is not installed: show the user the
+1. Run `citefilm --version`. If the command is not found, the tool is not installed: show the user the
    "Quickstart" and "Use it from Claude Code" sections of `${CLAUDE_PLUGIN_ROOT}/README.md` and stop.
-2. Run `factfilm doctor`. If it prints `XX` lines, show the user the install line under each and stop until they
+2. Run `citefilm doctor`. If it prints `XX` lines, show the user the install line under each and stop until they
    are fixed (the `--` lines are optional).
-3. Run `factfilm agents --json`. It names the model of each helper agent under the user's speed setting. When you
+3. Run `citefilm agents --json`. It names the model of each helper agent under the user's speed setting. When you
    start a helper below, pass that model; when the value is `null`, start it without a model override.
 
 Ask the user only what you cannot decide: the topic, the length (default 60-90 s) and the voice (default
@@ -41,8 +41,8 @@ cited, a closing scene for the sources.
 
 It adds a `visual` to every scene, times reveals to the narration with `at: "@word"` anchors, writes
 `<slug>/spec.yaml` (first line:
-`# yaml-language-server: $schema=https://raw.githubusercontent.com/Weekendwright/factfilm/main/schema/spec.schema.json`)
-and runs `factfilm validate <slug>/spec.yaml` until it exits 0.
+`# yaml-language-server: $schema=https://raw.githubusercontent.com/Weekendwright/citefilm/main/schema/spec.schema.json`)
+and runs `citefilm validate <slug>/spec.yaml` until it exits 0.
 
 ## 4. Fact check
 

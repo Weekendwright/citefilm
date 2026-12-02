@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from factfilm.errors import SpecError
-from factfilm.spec import default_slug, load_spec, parse_spec
+from citefilm.errors import SpecError
+from citefilm.spec import default_slug, load_spec, parse_spec
 from tests.conftest import EXAMPLE
 
 

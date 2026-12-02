@@ -23,7 +23,7 @@ from .backends import SceneJob, SceneResult, SceneType
 from .cache import content_key, hash_tree, read_json
 from .config import Settings
 from .envs import child_env
-from .errors import DependencyError, FactfilmError, ToolError
+from .errors import CitefilmError, DependencyError, ToolError
 from .jsontypes import JSONValue
 from .pages import TEMPLATES, assemble_page, template_dir
 from .runtime import INSTALL_HINT, runtime_dir
@@ -150,7 +150,7 @@ class HyperFramesRenderer:
         def one(job: SceneJob) -> SceneResult | None:
             try:
                 return self.render_one(job)
-            except FactfilmError as e:
+            except CitefilmError as e:
                 errors.append(str(e))
                 return None
 

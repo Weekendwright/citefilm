@@ -9,7 +9,7 @@ Checks every file of the repository (or the given files) for:
 * access-token shapes (Google, Meta, Anthropic, OpenAI-style, GitHub, AWS, Slack, Hugging Face, private keys);
 * e-mail addresses other than the project's own;
 * absolute home-folder paths (``/Users/<name>``, ``/home/<name>``) and private tailnet host names;
-* names on a private deny-list, when ``FACTFILM_PRIVATE_TERMS`` points at a file with one term per line. The list is
+* names on a private deny-list, when ``CITEFILM_PRIVATE_TERMS`` points at a file with one term per line. The list is
   never committed (not even hashed: short names can be guessed back from a hash);
 * model names in the docs, skills and agent bodies (they describe the speed modes in words; model aliases live only
   in ``speed.py`` and the agents' front matter).
@@ -73,8 +73,8 @@ def _words(text: str) -> list[str]:
 
 
 def private_terms() -> frozenset[str]:
-    """Return the normalised terms of the ``FACTFILM_PRIVATE_TERMS`` file (empty when it is not set)."""
-    path = os.environ.get("FACTFILM_PRIVATE_TERMS")
+    """Return the normalised terms of the ``CITEFILM_PRIVATE_TERMS`` file (empty when it is not set)."""
+    path = os.environ.get("CITEFILM_PRIVATE_TERMS")
     if not path or not Path(path).is_file():
         return frozenset()
     lines = (ln.strip() for ln in Path(path).read_text(encoding="utf-8").splitlines())

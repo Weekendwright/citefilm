@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 from __future__ import annotations
 
-from factfilm import doctor
-from factfilm.config import Settings
+from citefilm import doctor
+from citefilm.config import Settings
 
 
 def test_checks_cover_every_dependency():
@@ -29,7 +29,7 @@ def test_checks_cover_every_dependency():
 
 def test_nothing_installed(monkeypatch, tmp_path):
     monkeypatch.setattr(doctor.shutil, "which", lambda name: None)
-    monkeypatch.setattr("factfilm.render.shutil.which", lambda name: None)
+    monkeypatch.setattr("citefilm.render.shutil.which", lambda name: None)
     settings = Settings(runtime=tmp_path, voice_python=tmp_path / "nope", words_python=tmp_path / "nope")
     results = doctor.checks(settings)
     assert set(doctor.missing(results)) == {

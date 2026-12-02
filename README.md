@@ -1,9 +1,9 @@
-# factfilm
+# citefilm
 
 **Turn a topic into a narrated explainer video on your own computer, with every number on screen backed by a quoted
 source.**
 
-[![CI](https://github.com/Weekendwright/factfilm/actions/workflows/ci.yml/badge.svg)](https://github.com/Weekendwright/factfilm/actions/workflows/ci.yml)
+[![CI](https://github.com/Weekendwright/citefilm/actions/workflows/ci.yml/badge.svg)](https://github.com/Weekendwright/citefilm/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Python 3.10-3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)
 
@@ -18,13 +18,13 @@ Needs [uv](https://docs.astral.sh/uv/), Node.js 22+, FFmpeg and `make`, on an Ap
 (see [Requirements](#requirements-and-speed)).
 
 ```bash
-git clone https://github.com/Weekendwright/factfilm && cd factfilm
+git clone https://github.com/Weekendwright/citefilm && cd citefilm
 make setup                                                         # Python env + voice, render runtime, headless Chrome
-uv run factfilm build examples/mars-climate-orbiter/spec.yaml      # → out/mars-climate-orbiter/mars-climate-orbiter.mp4
+uv run citefilm build examples/mars-climate-orbiter/spec.yaml      # → out/mars-climate-orbiter/mars-climate-orbiter.mp4
 ```
 
-`make setup` installs the Python environment with a voice backend, runs `factfilm runtime install` (the pinned
-HyperFrames and three.js, plus a headless Chrome) and ends with `factfilm doctor`, which lists anything still missing
+`make setup` installs the Python environment with a voice backend, runs `citefilm runtime install` (the pinned
+HyperFrames and three.js, plus a headless Chrome) and ends with `citefilm doctor`, which lists anything still missing
 and the command that installs it. The first build downloads the voice model (a few hundred MB). The package is not
 on PyPI yet; until it is, install from a clone as above.
 
@@ -56,7 +56,7 @@ short video by a headless browser, then joined into one MP4.
 - **Scene types:** fact cards (title, number, quote, list, compare, fact), an animated world map (camera moves,
   countries, markers, routes) and schematic 3D scenes (planets, spacecraft, aircraft, paths, rings, labels, readouts).
 - **Sourced by design.** Every number on screen must appear in the exact quote of a fact the scene cites:
-  `factfilm validate` reports it and `factfilm build` refuses to render it. Every film ships with `sources.md`,
+  `citefilm validate` reports it and `citefilm build` refuses to render it. Every film ships with `sources.md`,
   `chapters.txt` and `captions.srt`.
 - **Fast re-renders.** Scenes render in parallel and are cached: change one scene and only that scene renders again.
 - **Editor support.** A JSON Schema ([`schema/spec.schema.json`](schema/spec.schema.json)) gives autocomplete and
@@ -66,13 +66,13 @@ short video by a headless browser, then joined into one MP4.
 
 ## Use it from Claude Code
 
-After `make setup`, put the clone's `factfilm` on your PATH (it keeps using the locked environment), then add the
+After `make setup`, put the clone's `citefilm` on your PATH (it keeps using the locked environment), then add the
 plugin:
 
 ```bash
-ln -s "$PWD/.venv/bin/factfilm" ~/.local/bin/factfilm      # any folder on your PATH
-claude plugin marketplace add Weekendwright/factfilm         # in a session: /plugin marketplace add Weekendwright/factfilm
-claude plugin install factfilm@factfilm                      # in a session: /plugin install factfilm@factfilm
+ln -s "$PWD/.venv/bin/citefilm" ~/.local/bin/citefilm      # any folder on your PATH
+claude plugin marketplace add Weekendwright/citefilm         # in a session: /plugin marketplace add Weekendwright/citefilm
+claude plugin install citefilm@citefilm                      # in a session: /plugin install citefilm@citefilm
 ```
 
 Then ask: *"Make a 60-second explainer about the Gimli Glider fuel error."* The `make-explainer` skill researches
@@ -89,7 +89,7 @@ One setting trades speed and cost against quality, for the helper agents and for
 - **best**: the strongest models for research and writing; full size; both word clocks required.
 
 ```bash
-factfilm speed fast        # set it for this folder; `factfilm speed` shows the current mode
+citefilm speed fast        # set it for this folder; `citefilm speed` shows the current mode
 ```
 
 ## The spec at a glance
@@ -119,13 +119,13 @@ that word is spoken. Full reference: [docs/spec.md](docs/spec.md) and [docs/scen
 
 | Command | What it does |
 |---|---|
-| `factfilm build SPEC` | render a film into `out/<slug>/` (`--only ids` for single scenes, `--speed`, `--workers N`) |
-| `factfilm validate SPEC` | check the spec against the schema, then run the fact check |
-| `factfilm doctor` | check every dependency and print how to install what is missing |
-| `factfilm speed [MODE]` | show or set the speed mode for this folder |
-| `factfilm agents` | the helper-agent model per role under the speed mode |
-| `factfilm runtime install` | install the pinned render runtime (HyperFrames, three.js, headless Chrome) |
-| `factfilm schema` | print the spec's JSON Schema |
+| `citefilm build SPEC` | render a film into `out/<slug>/` (`--only ids` for single scenes, `--speed`, `--workers N`) |
+| `citefilm validate SPEC` | check the spec against the schema, then run the fact check |
+| `citefilm doctor` | check every dependency and print how to install what is missing |
+| `citefilm speed [MODE]` | show or set the speed mode for this folder |
+| `citefilm agents` | the helper-agent model per role under the speed mode |
+| `citefilm runtime install` | install the pinned render runtime (HyperFrames, three.js, headless Chrome) |
+| `citefilm schema` | print the spec's JSON Schema |
 
 Every command takes `--json` for machine-readable output, `-v` and `-q`. Exit codes: 0 success, 1 problems found,
 2 invalid input, 3 a tool is missing or failed. Details: [docs/cli.md](docs/cli.md).
@@ -177,5 +177,5 @@ changed. Scenes whose narration and visual did not change come from the cache.
 ## Licence
 
 Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Fonts: SIL Open Font License. Map data: Natural Earth (public
-domain). Third-party licences: [THIRD_PARTY.md](THIRD_PARTY.md). If you use factfilm in research, see
+domain). Third-party licences: [THIRD_PARTY.md](THIRD_PARTY.md). If you use citefilm in research, see
 [CITATION.cff](CITATION.cff). Built with Claude Code.

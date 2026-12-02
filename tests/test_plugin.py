@@ -9,8 +9,8 @@ import re
 import pytest
 import yaml
 
-from factfilm import __version__, speed
-from factfilm.names import PROJECT_NAME
+from citefilm import __version__, speed
+from citefilm.names import PROJECT_NAME
 from tests.conftest import ROOT
 
 PLUGIN = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))

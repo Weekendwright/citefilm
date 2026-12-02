@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schema/spec.schema.json
 # The Mars Climate Orbiter: a spacecraft lost to a units mix-up (1999).
 # Every number on screen is backed by a fact below, quoted from NASA's own investigation report.
-# Build:  factfilm build examples/mars-climate-orbiter/spec.yaml
+# Build:  citefilm build examples/mars-climate-orbiter/spec.yaml
 title: "The Unit Mix-Up That Lost a Mars Orbiter"
 slug: mars-climate-orbiter
 voice: {name: am_michael, speed: 1.05}

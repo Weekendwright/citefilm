@@ -26,8 +26,8 @@ def test_finds_token_shapes_emails_paths_and_model_names():
 def test_allowed_places():
     assert hygiene.problems_in("write to helloweekendwright@gmail.com", "README.md", frozenset()) == []
     model = "son" + "net"
-    assert hygiene.problems_in(f"model: {model}", "src/factfilm/speed.py", frozenset()) == []
-    assert hygiene.problems_in(f"the {'op' + 'us'} audio codec", "src/factfilm/x.py", frozenset()) == []
+    assert hygiene.problems_in(f"model: {model}", "src/citefilm/speed.py", frozenset()) == []
+    assert hygiene.problems_in(f"the {'op' + 'us'} audio codec", "src/citefilm/x.py", frozenset()) == []
     agent = f"---\nname: x\nmodel: {model}\n---\nbody\n"
     assert hygiene.problems_in(agent, "agents/x.md", frozenset()) == []
     assert hygiene.problems_in(agent + model, "agents/x.md", frozenset())
@@ -37,7 +37,7 @@ def test_private_terms_file(monkeypatch, tmp_path):
     assert hygiene.private_terms() == frozenset()
     terms = tmp_path / "terms.txt"
     terms.write_text("# comment\nSecret Project\n\nacme\n")
-    monkeypatch.setenv("FACTFILM_PRIVATE_TERMS", str(terms))
+    monkeypatch.setenv("CITEFILM_PRIVATE_TERMS", str(terms))
     loaded = hygiene.private_terms()
     assert loaded == {"secret project", "acme"}
     assert hygiene.term_hits("the SECRET-project files", loaded) == {"secret project"}

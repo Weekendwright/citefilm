@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """The render runtime: HyperFrames and three.js, pinned by the npm lock file that ships inside the package.
 
-``factfilm runtime install`` copies ``runtime/package.json`` and ``runtime/package-lock.json`` into the runtime
+``citefilm runtime install`` copies ``runtime/package.json`` and ``runtime/package-lock.json`` into the runtime
 folder (the ``runtime`` setting, default ``$XDG_DATA_HOME/<name>/runtime``) and runs ``npm ci --ignore-scripts``
 there, then lets HyperFrames download its pinned headless Chrome. The same steps work for a clone and for a pip
 install, and nothing is fetched at render time.

@@ -7,9 +7,9 @@ The name also appears in ``.claude-plugin/plugin.json`` and ``pyproject.toml``. 
 
 from __future__ import annotations
 
-PROJECT_NAME = "factfilm"
+PROJECT_NAME = "citefilm"
 ENV_PREFIX = PROJECT_NAME.upper()
-"""Prefix of every environment variable, e.g. ``FACTFILM_SPEED``."""
+"""Prefix of every environment variable, e.g. ``CITEFILM_SPEED``."""
 CONFIG_FILE = PROJECT_NAME + ".yaml"
 """Optional per-folder settings file, read from the working folder."""
 
@@ -21,6 +21,6 @@ def env(key: str) -> str:
         key: Setting name in any case, e.g. ``"speed"``.
 
     Returns:
-        The variable name, e.g. ``"FACTFILM_SPEED"``.
+        The variable name, e.g. ``"CITEFILM_SPEED"``.
     """
     return f"{ENV_PREFIX}_{key.upper()}"

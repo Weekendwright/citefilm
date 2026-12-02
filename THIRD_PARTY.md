@@ -1,19 +1,19 @@
 # Third-party software and data
 
-factfilm's own code is Apache-2.0 (see `LICENSE` and `NOTICE`). This file lists everything it bundles, installs or
+citefilm's own code is Apache-2.0 (see `LICENSE` and `NOTICE`). This file lists everything it bundles, installs or
 calls, with licences. Nothing here is non-commercial.
 
 ## Bundled in this repository
 
 | What | Where | Licence |
 |---|---|---|
-| Anton font | `src/factfilm/templates/common/fonts/Anton-Regular.ttf` | SIL Open Font License 1.1 (`OFL-Anton.txt`) |
-| Montserrat font | `src/factfilm/templates/common/fonts/Montserrat-wght.ttf` | SIL Open Font License 1.1 (`OFL-Montserrat.txt`) |
-| World map shapes | `src/factfilm/templates/map/world110.js` (made by `scripts/make_world.py`) | Natural Earth, public domain |
+| Anton font | `src/citefilm/templates/common/fonts/Anton-Regular.ttf` | SIL Open Font License 1.1 (`OFL-Anton.txt`) |
+| Montserrat font | `src/citefilm/templates/common/fonts/Montserrat-wght.ttf` | SIL Open Font License 1.1 (`OFL-Montserrat.txt`) |
+| World map shapes | `src/citefilm/templates/map/world110.js` (made by `scripts/make_world.py`) | Natural Earth, public domain |
 
 The fonts may be used, bundled and redistributed with the software; they may not be sold on their own.
 
-## Installed with npm by `factfilm runtime install` (pinned in `src/factfilm/runtime/package-lock.json`, never copied into the repo)
+## Installed with npm by `citefilm runtime install` (pinned in `src/citefilm/runtime/package-lock.json`, never copied into the repo)
 
 | Package | Version | Licence | Used for |
 |---|---|---|---|
@@ -30,7 +30,7 @@ themselves.
 | Tool | Licence | Notes |
 |---|---|---|
 | Node.js 22+ | MIT | runs HyperFrames |
-| Headless Chrome (downloaded by `factfilm runtime install`) | Chromium licence (BSD-3-Clause and others) | downloaded by HyperFrames |
+| Headless Chrome (downloaded by `citefilm runtime install`) | Chromium licence (BSD-3-Clause and others) | downloaded by HyperFrames |
 | FFmpeg | LGPL-2.1+ or GPL-2+ depending on the build | joins scenes, mixes audio, writes chapters |
 | Python 3.10+ | PSF | runs the tool |
 
@@ -46,7 +46,7 @@ themselves.
 Development tools (pytest, pytest-cov, hypothesis, mypy, ruff, jsonschema, types-PyYAML) are used only to work on
 the code and are not installed with the package.
 
-## Python extras (`pip install 'factfilm[...]'`)
+## Python extras (`pip install 'citefilm[...]'`)
 
 | Extra | Packages | Licences |
 |---|---|---|
@@ -55,7 +55,7 @@ the code and are not installed with the package.
 | `whisper` (optional word clock) | faster-whisper, CTranslate2 | MIT |
 
 Both voice backends use **misaki** (Apache-2.0) to turn English text into sounds. Its English extra installs
-`phonemizer-fork` and `espeakng-loader` with **espeak-ng** (GPL-3.0) and `num2words` (LGPL-2.1). factfilm does not
+`phonemizer-fork` and `espeakng-loader` with **espeak-ng** (GPL-3.0) and `num2words` (LGPL-2.1). citefilm does not
 bundle, import or modify them: they are installed by pip into your environment and run inside the separate voice
 worker process. If you redistribute a bundle that includes them, their licences apply to that bundle.
 

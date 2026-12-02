@@ -8,16 +8,16 @@ import json
 
 import pytest
 
-from factfilm.assemble import chapters_text
-from factfilm.build import build
-from factfilm.captions import LAG, srt
-from factfilm.config import load_settings
-from factfilm.errors import FactCheckError, SpecError, ToolError
-from factfilm.ffmpeg import probe
-from factfilm.markup import parse_say
-from factfilm.plan import caption_sync, heard_spans, plan, scene_payload, script_md, still_time
-from factfilm.spec import load_spec, parse_spec
-from factfilm.timing import WordTime
+from citefilm.assemble import chapters_text
+from citefilm.build import build
+from citefilm.captions import LAG, srt
+from citefilm.config import load_settings
+from citefilm.errors import FactCheckError, SpecError, ToolError
+from citefilm.ffmpeg import probe
+from citefilm.markup import parse_say
+from citefilm.plan import caption_sync, heard_spans, plan, scene_payload, script_md, still_time
+from citefilm.spec import load_spec, parse_spec
+from citefilm.timing import WordTime
 from tests.conftest import EXAMPLE, FakeAligner, FakeNarrator, FakeRenderer, fake_voiced, needs_ffmpeg
 
 

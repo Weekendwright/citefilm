@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from factfilm.config import load_settings, project_file, save_project_setting, user_file
-from factfilm.errors import ConfigError
+from citefilm.config import load_settings, project_file, save_project_setting, user_file
+from citefilm.errors import ConfigError
 
 
 def test_defaults():
@@ -23,10 +23,10 @@ def test_layers_in_order(monkeypatch, isolated):
     assert load_settings().chrome == Path("~/chrome").expanduser()
     project_file().write_text("speed: fast\n")
     assert load_settings().speed == "fast"
-    monkeypatch.setenv("FACTFILM_SPEED", "balanced")
+    monkeypatch.setenv("CITEFILM_SPEED", "balanced")
     assert load_settings().speed == "balanced"
     assert load_settings(speed="best", workers=None).speed == "best"  # flags win; None = not given
-    monkeypatch.setenv("FACTFILM_WORKERS", "3")
+    monkeypatch.setenv("CITEFILM_WORKERS", "3")
     assert load_settings().workers == 3
 
 
@@ -44,7 +44,7 @@ def test_project_file_cannot_point_at_programs(isolated, caplog):
 
 
 def test_invalid_values_name_the_setting_and_its_origin(monkeypatch):
-    monkeypatch.setenv("FACTFILM_WORKERS", "99")
+    monkeypatch.setenv("CITEFILM_WORKERS", "99")
     with pytest.raises(ConfigError, match="`workers` from environment"):
         load_settings()
 

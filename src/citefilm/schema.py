@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
-"""The published JSON Schema of the spec, generated from the models in :mod:`factfilm.spec`.
+"""The published JSON Schema of the spec, generated from the models in :mod:`citefilm.spec`.
 
 ``schema/spec.schema.json`` in the repository is this output; a test keeps the two in sync
-(regenerate with ``make schema`` or ``factfilm schema --output schema/spec.schema.json``).
+(regenerate with ``make schema`` or ``citefilm schema --output schema/spec.schema.json``).
 """
 
 from __future__ import annotations

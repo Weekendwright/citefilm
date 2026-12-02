@@ -10,7 +10,7 @@ import jsonschema
 import pytest
 import yaml
 
-from factfilm.schema import SCHEMA_URL, json_schema, schema_text
+from citefilm.schema import SCHEMA_URL, json_schema, schema_text
 from tests.conftest import BASE, EXAMPLE, ROOT
 
 SCHEMA_FILE = ROOT / "schema" / "spec.schema.json"

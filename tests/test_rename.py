@@ -13,7 +13,7 @@ import sys
 import pytest
 from scripts import rename as rename_mod
 
-from factfilm.names import PROJECT_NAME
+from citefilm.names import PROJECT_NAME
 from tests.conftest import ROOT
 
 IGNORE = shutil.ignore_patterns(
@@ -62,7 +62,7 @@ def test_rename_everything(copy):
     assert 'PROJECT_NAME = "docuclip"' in (copy / "src" / "docuclip" / "names.py").read_text()
     assert json.loads((copy / ".claude-plugin" / "plugin.json").read_text())["name"] == "docuclip"
     assert 'docuclip = "docuclip.cli:main"' in (copy / "pyproject.toml").read_text()
-    env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTHONPATH", "FACTFILM_"))}
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTHONPATH", "CITEFILM_"))}
     env["PYTHONPATH"] = str(copy / "src")
     out = subprocess.run(
         [sys.executable, "-m", "docuclip", "--version"], capture_output=True, text=True, cwd=copy, env=env, check=False
@@ -87,7 +87,7 @@ def test_shell_wrapper(copy):
         ["bash", str(copy / "scripts" / "rename.sh"), "kinefact"], capture_output=True, text=True, check=False
     )
     assert p.returncode == 0, p.stderr
-    assert "renamed factfilm -> kinefact" in p.stdout
+    assert "renamed citefilm -> kinefact" in p.stdout
     assert (copy / "src" / "kinefact" / "cli.py").is_file()
 
 
@@ -101,7 +101,7 @@ def test_rename_rejects_bad_names(bad, capsys):
 def test_main_reports(copy, monkeypatch, capsys):
     monkeypatch.setattr(rename_mod, "ROOT", copy)
     assert rename_mod.main(["citecast"]) == 0
-    assert "renamed factfilm -> citecast" in capsys.readouterr().out
+    assert "renamed citefilm -> citecast" in capsys.readouterr().out
     assert rename_mod.main(["citecast"]) == 0
     assert "already named" in capsys.readouterr().out
     assert rename_mod.main([]) == 2

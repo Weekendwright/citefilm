@@ -1,4 +1,4 @@
-# factfilm
+# citefilm
 
 > A Python command-line tool and Claude Code plugin that turns a YAML spec (scenes, narration, sources, facts) into a
 > sourced explainer video, rendered locally: Kokoro text-to-speech, word-synced captions, fact cards, a world map and
@@ -6,8 +6,8 @@
 > a fact with a source and an exact quote.
 
 Start with AGENTS.md (repository map, commands, conventions, how to add a scene type). The spec format is defined by
-pydantic models in src/factfilm/spec.py and src/factfilm/visuals.py; schema/spec.schema.json is generated from them.
-CLI: `factfilm build|validate|doctor|speed|agents|runtime|schema`, each with `--json`; exit codes 0 ok, 1 problems found,
+pydantic models in src/citefilm/spec.py and src/citefilm/visuals.py; schema/spec.schema.json is generated from them.
+CLI: `citefilm build|validate|doctor|speed|agents|runtime|schema`, each with `--json`; exit codes 0 ok, 1 problems found,
 2 invalid input, 3 tool missing or failed.
 
 ## Docs

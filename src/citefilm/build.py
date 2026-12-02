@@ -13,8 +13,8 @@ plus side files. The output paths are stable (see :class:`Outputs`)::
     out/<slug>/build.json      timings, render speeds, caption-sync numbers
     out/<slug>/scenes/         scene videos (only with ``only=``)
 
-The timing is planned by the pure functions in :mod:`factfilm.plan`; :func:`build` does the I/O through three
-swappable backends (:mod:`factfilm.backends`).
+The timing is planned by the pure functions in :mod:`citefilm.plan`; :func:`build` does the I/O through three
+swappable backends (:mod:`citefilm.backends`).
 """
 
 from __future__ import annotations
@@ -186,7 +186,7 @@ def build(
     Args:
         spec: A validated spec, or the path of a spec file.
         out_dir: Output folder (default ``out/<slug>``).
-        settings: Settings (default: :func:`~factfilm.config.load_settings`).
+        settings: Settings (default: :func:`~citefilm.config.load_settings`).
         speed: Speed mode for this build (default: the ``speed`` setting).
         only: Render only these scene ids (no film); the scene videos land in ``<out>/scenes/``.
         words: The second word clock: ``off``, ``auto`` or ``required`` (default: from the speed mode).
@@ -211,7 +211,7 @@ def build(
         if bad:
             raise FactCheckError(
                 f"{len(bad)} fact-check error(s): " + "; ".join(f"{i.where}: {i.message}" for i in bad[:4]),
-                hint="`factfilm validate` lists them all; fix them, or build a draft with --no-check",
+                hint="`citefilm validate` lists them all; fix them, or build a draft with --no-check",
             )
     settings = settings or load_settings()
     mode = check_mode(speed or settings.speed)

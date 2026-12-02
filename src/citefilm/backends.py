@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 """The three swappable backends of a build, as small protocols, and the data they exchange.
 
-* :class:`Narrator` speaks narration lines (default: Kokoro in a worker process, :mod:`factfilm.narration`).
+* :class:`Narrator` speaks narration lines (default: Kokoro in a worker process, :mod:`citefilm.narration`).
 * :class:`Aligner` hears word times in finished audio (default: a Whisper recogniser in a worker process).
-* :class:`SceneRenderer` turns scene jobs into video files (default: HyperFrames, :mod:`factfilm.render`).
+* :class:`SceneRenderer` turns scene jobs into video files (default: HyperFrames, :mod:`citefilm.render`).
 
-Tests and other tools can pass their own implementations to :func:`factfilm.build.build`.
+Tests and other tools can pass their own implementations to :func:`citefilm.build.build`.
 """
 
 from __future__ import annotations

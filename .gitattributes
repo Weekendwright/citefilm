@@ -10,6 +10,6 @@
 *.wav binary
 
 uv.lock linguist-generated=true
-src/factfilm/runtime/package-lock.json linguist-generated=true
+src/citefilm/runtime/package-lock.json linguist-generated=true
 schema/spec.schema.json linguist-generated=true
-src/factfilm/templates/map/world110.js linguist-generated=true
+src/citefilm/templates/map/world110.js linguist-generated=true

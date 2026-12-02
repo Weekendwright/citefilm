@@ -1,7 +1,7 @@
 # Scene types
 
 Every scene has a `visual` with a `type`: `card`, `map`, `rebuild3d` or `sources`. The models in
-`src/factfilm/visuals.py` define every field; `schema/spec.schema.json` is generated from them. Unknown fields are
+`src/citefilm/visuals.py` define every field; `schema/spec.schema.json` is generated from them. Unknown fields are
 errors. All `at` / `*_at` fields take
 seconds or `"@word"` anchors (see [spec.md](spec.md#anchors-timing-to-the-voice)). Text fields accept `*word*` to
 colour a word with the accent. Every scene also gets captions, a chapter chip when it opens a chapter, and a short

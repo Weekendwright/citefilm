@@ -5,7 +5,7 @@
 * Project file: ``./<name>.yaml`` in the working folder. It may come with someone else's project, so it can only
   set :data:`PROJECT_KEYS`; keys that point at programs, folders or models are read only from the user file, the
   environment and flags.
-* Environment: ``<NAME>_<KEY>``, e.g. ``FACTFILM_SPEED=fast``.
+* Environment: ``<NAME>_<KEY>``, e.g. ``CITEFILM_SPEED=fast``.
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ class Settings(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid", use_attribute_docstrings=True, allow_inf_nan=False)
 
     speed: SpeedMode = "balanced"
-    """fast | balanced | best (see :mod:`factfilm.speed`)."""
+    """fast | balanced | best (see :mod:`citefilm.speed`)."""
     workers: Annotated[int, Field(ge=1, le=16)] = Field(default_factory=_default_workers)
     """Scenes rendered at once; default a quarter of the CPU cores, 1-4."""
     cache: Path | None = None

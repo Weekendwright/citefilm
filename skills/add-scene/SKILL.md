@@ -1,6 +1,6 @@
 ---
 name: add-scene
-description: Add or change one scene of a factfilm spec - an animated world map (camera moves, highlighted countries, markers, routes), a fact card (title, number, quote, list, compare, fact), or a "rebuilt in 3D" scene (planets, spacecraft, aircraft, paths, rings, pinned tags, readouts). Use when the user wants a map, a card or a 3D shot in their film, or wants to change what a scene shows.
+description: Add or change one scene of a citefilm spec - an animated world map (camera moves, highlighted countries, markers, routes), a fact card (title, number, quote, list, compare, fact), or a "rebuilt in 3D" scene (planets, spacecraft, aircraft, paths, rings, pinned tags, readouts). Use when the user wants a map, a card or a 3D shot in their film, or wants to change what a scene shows.
 ---
 
 # Add a map, a fact card or a 3D scene
@@ -13,7 +13,7 @@ Full field reference: `${CLAUDE_PLUGIN_ROOT}/docs/scenes.md`. The spec's JSON Sc
   second time), `"@word+0.5"` (half a second later), or plain seconds. Fields ending in `_at` (`count_at`,
   `note_at`...) take the same values. Anchors match the written side of `{written|spoken}`, so a number is anchored
   by its digits: `"@4.45"`.
-- Every number on screen needs a cited fact (`factfilm validate` enforces it).
+- Every number on screen needs a cited fact (`citefilm validate` enforces it).
 
 ## Fact card
 
@@ -60,8 +60,8 @@ Kinds: planet, probe, plane, box, cylinder, sphere, ring, path, grid, stars, lab
 
 ## After editing
 
-    factfilm validate spec.yaml
-    factfilm build spec.yaml --only <scene id> --speed fast
+    citefilm validate spec.yaml
+    citefilm build spec.yaml --only <scene id> --speed fast
 
 Then look at a frame before rendering the whole film:
 `ffmpeg -v error -ss 2 -i out/<slug>/scenes/<nn>-<id>.mp4 -frames:v 1 out/<slug>/scenes/<id>.png`.

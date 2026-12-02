@@ -20,8 +20,8 @@ body:
       label: Steps to reproduce
       description: The exact commands you ran, in order.
       placeholder: |
-        1. factfilm validate example.yaml
-        2. factfilm build example.yaml
+        1. citefilm validate example.yaml
+        2. citefilm build example.yaml
     validations:
       required: true
   - type: textarea
@@ -48,7 +48,7 @@ body:
   - type: textarea
     id: doctor
     attributes:
-      label: Output of `factfilm doctor --json`
+      label: Output of `citefilm doctor --json`
       render: json
     validations:
       required: true

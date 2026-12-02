@@ -3,10 +3,10 @@
 
 from __future__ import annotations
 
-__all__ = ["ConfigError", "DependencyError", "FactCheckError", "FactfilmError", "SpecError", "ToolError"]
+__all__ = ["CitefilmError", "ConfigError", "DependencyError", "FactCheckError", "SpecError", "ToolError"]
 
 
-class FactfilmError(Exception):
+class CitefilmError(Exception):
     """Base class of every error this package raises on purpose.
 
     Attributes:
@@ -23,21 +23,21 @@ class FactfilmError(Exception):
         return f"{self.message} (fix: {self.hint})" if self.hint else self.message
 
 
-class SpecError(FactfilmError, ValueError):
+class SpecError(CitefilmError, ValueError):
     """The spec file is not valid. The message names the field."""
 
 
-class FactCheckError(FactfilmError):
+class FactCheckError(CitefilmError):
     """The spec is valid but its fact check found errors, so the build stopped before rendering."""
 
 
-class ConfigError(FactfilmError, ValueError):
+class ConfigError(CitefilmError, ValueError):
     """A setting (settings file, environment variable or flag) is not valid."""
 
 
-class DependencyError(FactfilmError):
+class DependencyError(CitefilmError):
     """A required program or package is not installed. The hint says how to install it."""
 
 
-class ToolError(FactfilmError):
+class ToolError(CitefilmError):
     """An external program (voice worker, recogniser, HyperFrames, FFmpeg) ran and failed."""

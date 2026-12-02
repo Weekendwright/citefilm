@@ -7,8 +7,8 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from factfilm import captions
-from factfilm.captions import CapWord
+from citefilm import captions
+from citefilm.captions import CapWord
 
 
 def ws(*items: tuple[str, float, float], scene: int = 0) -> list[CapWord]:

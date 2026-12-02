@@ -11,12 +11,12 @@ from pathlib import Path
 
 import pytest
 
-from factfilm.backends import RenderSettings, SceneJob
-from factfilm.config import Settings, load_settings
-from factfilm.errors import DependencyError, ToolError
-from factfilm.ffmpeg import probe
-from factfilm.pages import TEMPLATES, THREE_FILES, assemble_page, remote_reference, template_dir
-from factfilm.render import HyperFramesRenderer, find_hyperframes, find_three, hyperframes_env, use_gpu
+from citefilm.backends import RenderSettings, SceneJob
+from citefilm.config import Settings, load_settings
+from citefilm.errors import DependencyError, ToolError
+from citefilm.ffmpeg import probe
+from citefilm.pages import TEMPLATES, THREE_FILES, assemble_page, remote_reference, template_dir
+from citefilm.render import HyperFramesRenderer, find_hyperframes, find_three, hyperframes_env, use_gpu
 
 SCENES = {
     "card": {"type": "card", "style": "number", "value": 4.45, "prefix": "x", "label": "times", "count_at": 0.2},
@@ -230,7 +230,7 @@ def test_gpu_only_for_3d():
 
 
 def test_missing_runtime(monkeypatch, tmp_path):
-    monkeypatch.setattr("factfilm.render.shutil.which", lambda name: None)
+    monkeypatch.setattr("citefilm.render.shutil.which", lambda name: None)
     empty = Settings(runtime=tmp_path / "nothing")
     with pytest.raises(DependencyError, match="HyperFrames not found") as e:
         find_hyperframes(empty)

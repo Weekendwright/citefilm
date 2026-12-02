@@ -1,15 +1,15 @@
 cff-version: 1.2.0
-message: "If you use factfilm in your work, please cite it using the metadata in this file."
-title: factfilm
+message: "If you use citefilm in your work, please cite it using the metadata in this file."
+title: citefilm
 type: software
 authors:
-  - name: "The factfilm authors"
+  - name: "The citefilm authors"
 license: Apache-2.0
 version: 0.1.0
 date-released: "2026-12-02"
-repository-code: "https://github.com/Weekendwright/factfilm"
+repository-code: "https://github.com/Weekendwright/citefilm"
 abstract: >-
-  factfilm is a Python command-line tool and Claude Code plugin that turns a
+  citefilm is a Python command-line tool and Claude Code plugin that turns a
   YAML spec into a sourced explainer video. It combines local text-to-speech
   narration, word-synced captions, maps, fact cards and 3D scenes rendered in
   headless Chrome through HyperFrames, and assembles the result with FFmpeg.

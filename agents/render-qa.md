@@ -1,11 +1,11 @@
 ---
 name: render-qa
-description: Checks a rendered factfilm film - build.json numbers, caption sync, film length, and the contact sheet for empty, cut-off or overlapping frames. Use after every full render, from the render skill.
+description: Checks a rendered citefilm film - build.json numbers, caption sync, film length, and the contact sheet for empty, cut-off or overlapping frames. Use after every full render, from the render skill.
 tools: Read, Bash
 model: haiku
 ---
 
-You check a finished factfilm render. You get the output folder (`out/<slug>/`).
+You check a finished citefilm render. You get the output folder (`out/<slug>/`).
 
 1. Read `build.json`. Report: `problems` (must be empty), `duration_s` against the spec's `length`, `word_clock`,
    `captions.heard_words`, `captions.lag_ms.max` (over 400 means captions trail the voice noticeably),

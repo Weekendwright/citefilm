@@ -5,9 +5,9 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from factfilm.anchors import Anchor, TimedWord, iter_at_values, parse_anchor, resolve_at, resolve_tree
-from factfilm.errors import SpecError
-from factfilm.markup import display_text, norm, parse_say, tts_text
+from citefilm.anchors import Anchor, TimedWord, iter_at_values, parse_anchor, resolve_at, resolve_tree
+from citefilm.errors import SpecError
+from citefilm.markup import display_text, norm, parse_say, tts_text
 
 
 def test_markup_written_and_spoken():

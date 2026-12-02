@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 from __future__ import annotations
 
-from factfilm.cache import content_key, hash_tree, read_json, write_json
+from citefilm.cache import content_key, hash_tree, read_json, write_json
 
 
 def test_content_key_is_stable_and_order_free():

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Weekendwright/factfilm/main/schema/spec.schema.json",
-  "title": "factfilm spec",
-  "description": "A film for `factfilm build`: narration, scenes, sources and facts. Docs: docs/spec.md and docs/scenes.md.",
+  "$id": "https://raw.githubusercontent.com/Weekendwright/citefilm/main/schema/spec.schema.json",
+  "title": "citefilm spec",
+  "description": "A film for `citefilm build`: narration, scenes, sources and facts. Docs: docs/spec.md and docs/scenes.md.",
   "$defs": {
     "Atmosphere": {
       "additionalProperties": false,

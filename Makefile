@@ -22,8 +22,8 @@ help: ## list the commands
 setup: ## install everything to render: Python env with a voice, render runtime + headless Chrome
 	@test -n "$(VOICE_EXTRA)" || echo "warning: no voice backend for $(UNAME); narration needs Apple Silicon or Linux"
 	uv sync $(VOICE_EXTRA)
-	uv run factfilm runtime install
-	uv run factfilm doctor
+	uv run citefilm runtime install
+	uv run citefilm doctor
 
 setup-dev: ## developer setup without the speech models (enough for lint, types and the fast tests)
 	uv sync
@@ -48,13 +48,13 @@ type: ## mypy --strict
 	uv run mypy
 
 schema: ## regenerate schema/spec.schema.json from the models
-	uv run factfilm schema --output schema/spec.schema.json
+	uv run citefilm schema --output schema/spec.schema.json
 
 check: lint type test ## everything CI runs (except real renders)
 
 render-example: ## render the example film into out/mars-climate-orbiter/
-	uv run factfilm validate $(EXAMPLE)
-	time uv run factfilm build $(EXAMPLE)
+	uv run citefilm validate $(EXAMPLE)
+	time uv run citefilm build $(EXAMPLE)
 
 scan: ## secret + privacy scan of the files and the whole git history
 	uv run python scripts/check_hygiene.py --history

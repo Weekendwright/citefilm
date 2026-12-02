@@ -3,11 +3,11 @@ from __future__ import annotations
 
 import pytest
 
-from factfilm.assemble import chapters_ffmeta, chapters_text, concat, music_file, sources_md
-from factfilm.backends import RenderSettings, SceneJob
-from factfilm.errors import SpecError
-from factfilm.ffmpeg import probe
-from factfilm.spec import load_spec
+from citefilm.assemble import chapters_ffmeta, chapters_text, concat, music_file, sources_md
+from citefilm.backends import RenderSettings, SceneJob
+from citefilm.errors import SpecError
+from citefilm.ffmpeg import probe
+from citefilm.spec import load_spec
 from tests.conftest import EXAMPLE, FakeRenderer, needs_ffmpeg
 
 

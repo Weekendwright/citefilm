@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 from __future__ import annotations
 
-from factfilm.factcheck import Issue, check, displayed, numbers_in, report, shown_strings
-from factfilm.factcheck import errors as factcheck_errors
-from factfilm.spec import load_spec, parse_spec
+from citefilm.factcheck import Issue, check, displayed, numbers_in, report, shown_strings
+from citefilm.factcheck import errors as factcheck_errors
+from citefilm.spec import load_spec, parse_spec
 from tests.conftest import EXAMPLE
 
 

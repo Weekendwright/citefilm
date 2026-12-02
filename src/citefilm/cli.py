@@ -21,7 +21,7 @@ from . import __version__, doctor, factcheck, runtime
 from . import speed as speedmod
 from .build import build
 from .config import load_settings, save_project_setting
-from .errors import ConfigError, FactCheckError, FactfilmError, SpecError
+from .errors import CitefilmError, ConfigError, FactCheckError, SpecError
 from .jsontypes import JSONObject, JSONValue
 from .names import PROJECT_NAME
 from .schema import schema_text
@@ -247,7 +247,7 @@ def _logging(args: argparse.Namespace) -> None:
     root.propagate = False
 
 
-def _fail(args: argparse.Namespace, e: FactfilmError, code: ExitCode) -> ExitCode:
+def _fail(args: argparse.Namespace, e: CitefilmError, code: ExitCode) -> ExitCode:
     if getattr(args, "json", False):
         _emit(args, {"ok": False, "error": {"type": type(e).__name__, "message": e.message, "hint": e.hint}}, "")
     else:
@@ -255,7 +255,7 @@ def _fail(args: argparse.Namespace, e: FactfilmError, code: ExitCode) -> ExitCod
     return code
 
 
-def _exit_code(e: FactfilmError) -> ExitCode:
+def _exit_code(e: CitefilmError) -> ExitCode:
     if isinstance(e, FactCheckError):
         return ExitCode.PROBLEMS
     if isinstance(e, (SpecError, ConfigError)):
@@ -270,11 +270,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     _logging(args)
     try:
         return int(args.fn(args))
-    except FactfilmError as e:
+    except CitefilmError as e:
         return int(_fail(args, e, _exit_code(e)))
     except OSError as e:  # a file or folder the command had to read or write
         where = f" ({e.filename})" if e.filename else ""
-        error = FactfilmError(f"{e.strerror or e}{where}", hint="check the path and permissions")
+        error = CitefilmError(f"{e.strerror or e}{where}", hint="check the path and permissions")
         return int(_fail(args, error, ExitCode.TOOL))
     except KeyboardInterrupt:
         sys.stderr.write("interrupted\n")

@@ -14,13 +14,13 @@ One setting trades speed and cost against quality, for the Claude Code helper ag
 | caption word clocks | voice model only | both, when a recogniser is installed | both, required |
 
 ```bash
-factfilm speed             # show
-factfilm speed fast        # set for this folder (writes ./factfilm.yaml)
-factfilm agents --json     # the helper model per role, read by the skills
+citefilm speed             # show
+citefilm speed fast        # set for this folder (writes ./citefilm.yaml)
+citefilm agents --json     # the helper model per role, read by the skills
 ```
 
 The agent files carry the balanced choice, so the helpers work without any setting. The skills read
-`factfilm agents --json` and pass the model it names when they start a helper; `null` means "use the model of the
+`citefilm agents --json` and pass the model it names when they start a helper; `null` means "use the model of the
 session you are in".
 
 ## Parallel rendering
@@ -32,9 +32,9 @@ never rendered twice. Narration lines and word clocks are cached the same way.
 
 ## Settings
 
-Built-in defaults < `~/.config/factfilm/config.yaml` (or `$XDG_CONFIG_HOME/factfilm/config.yaml`) <
-`./factfilm.yaml` < environment variables (`FACTFILM_<KEY>`) < command-line flags. An invalid value stops the
-command with exit code 2 and names the setting and where it came from. A `factfilm.yaml` in the working folder may come with someone else's
+Built-in defaults < `~/.config/citefilm/config.yaml` (or `$XDG_CONFIG_HOME/citefilm/config.yaml`) <
+`./citefilm.yaml` < environment variables (`CITEFILM_<KEY>`) < command-line flags. An invalid value stops the
+command with exit code 2 and names the setting and where it came from. A `citefilm.yaml` in the working folder may come with someone else's
 project, so it can only set `speed`, `workers`, `voice_backend`, `words_backend` and `gpu`; the keys that point at
 programs, folders or models are read only from the user file and the environment.
 
@@ -48,7 +48,7 @@ programs, folders or models are read only from the user file and the environment
 | `words_backend` | `auto` | `mlx`, `faster-whisper`, `auto` or `off` |
 | `words_python` | this Python | a Python with the recogniser |
 | `words_model` | backend default | recogniser model name |
-| `runtime` | `$XDG_DATA_HOME/factfilm/runtime` (`~/.local/share/...`) | where `factfilm runtime install` puts HyperFrames and three.js |
+| `runtime` | `$XDG_DATA_HOME/citefilm/runtime` (`~/.local/share/...`) | where `citefilm runtime install` puts HyperFrames and three.js |
 | `hyperframes` | the runtime's | path to `hyperframes.mjs`, to use another HyperFrames install |
 | `three` | the runtime's | path to the three.js package folder |
 | `chrome` | HyperFrames' own | a headless Chrome to use instead |

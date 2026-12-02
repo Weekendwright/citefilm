@@ -8,7 +8,7 @@ Thanks for helping. Bug reports, docs fixes, new scene types and backends are al
 You need [uv](https://docs.astral.sh/uv/), `make` and git. Node.js 22+ and FFmpeg are needed only for renders.
 
 ```bash
-git clone https://github.com/Weekendwright/factfilm && cd factfilm
+git clone https://github.com/Weekendwright/citefilm && cd citefilm
 make setup-dev        # Python env from uv.lock + pre-commit hooks (no speech models)
 make check            # lint, types and tests: what CI runs
 ```

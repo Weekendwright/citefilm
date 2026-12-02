@@ -3,7 +3,7 @@
 
 These models are the single source of truth for the scene vocabulary: they validate specs, and the published JSON
 Schema (``schema/spec.schema.json``) is generated from them. Every ``at`` / ``*_at`` field takes seconds after the
-scene start or a ``"@word"`` anchor (see :mod:`factfilm.anchors`). Text fields accept ``*word*`` to colour a word
+scene start or a ``"@word"`` anchor (see :mod:`citefilm.anchors`). Text fields accept ``*word*`` to colour a word
 with the theme's accent.
 """
 

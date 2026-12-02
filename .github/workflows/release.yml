@@ -33,7 +33,7 @@ jobs:
       - name: The tag matches the package version
         env:
           TAG: ${{ github.ref_name }}
-        run: test -f "dist/factfilm-${TAG#v}-py3-none-any.whl" || { ls dist; echo "tag ${TAG} != package version"; exit 1; }
+        run: test -f "dist/citefilm-${TAG#v}-py3-none-any.whl" || { ls dist; echo "tag ${TAG} != package version"; exit 1; }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist
@@ -47,7 +47,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: pypi
-      url: https://pypi.org/project/factfilm/
+      url: https://pypi.org/project/citefilm/
     permissions:
       id-token: write   # Trusted Publishing
     steps:

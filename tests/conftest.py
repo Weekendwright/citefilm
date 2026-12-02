@@ -15,10 +15,10 @@ from typing import Any
 
 import pytest
 
-from factfilm.backends import SceneJob, SceneResult, VoicedLine
-from factfilm.errors import ToolError
-from factfilm.names import ENV_PREFIX
-from factfilm.timing import WordTime
+from citefilm.backends import SceneJob, SceneResult, VoicedLine
+from citefilm.errors import ToolError
+from citefilm.names import ENV_PREFIX
+from citefilm.timing import WordTime
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples" / "mars-climate-orbiter" / "spec.yaml"

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
-name = "factfilm"
+name = "citefilm"
 dynamic = ["version"]
 description = "Sourced explainer videos from a YAML spec: local narration, word-synced captions, maps, fact cards and 3D scenes."
 readme = "README.md"
@@ -29,7 +29,7 @@ classifiers = [
   "Typing :: Typed",
 ]
 # The core is light: the spec, timing, captions and the CLI. Speech models live in extras (and run in a worker
-# process), the renderer is a pinned npm runtime (src/factfilm/runtime, `factfilm runtime install`).
+# process), the renderer is a pinned npm runtime (src/citefilm/runtime, `citefilm runtime install`).
 dependencies = ["PyYAML>=6.0", "pydantic>=2.7,<3"]
 
 [project.optional-dependencies]
@@ -45,13 +45,13 @@ kokoro = ["kokoro>=0.9.4,<0.10; python_version < '3.13'", "soundfile>=0.12,<1"]
 whisper = ["faster-whisper>=1.1,<2"]
 
 [project.scripts]
-factfilm = "factfilm.cli:main"
+citefilm = "citefilm.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/Weekendwright/factfilm"
-Documentation = "https://github.com/Weekendwright/factfilm/tree/main/docs"
-Issues = "https://github.com/Weekendwright/factfilm/issues"
-Changelog = "https://github.com/Weekendwright/factfilm/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/Weekendwright/citefilm"
+Documentation = "https://github.com/Weekendwright/citefilm/tree/main/docs"
+Issues = "https://github.com/Weekendwright/citefilm/issues"
+Changelog = "https://github.com/Weekendwright/citefilm/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
@@ -65,15 +65,15 @@ dev = [
 ]
 
 [tool.hatch.version]
-path = "src/factfilm/__init__.py"
+path = "src/citefilm/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["src/factfilm", "tests", "scripts", "schema", "examples", "docs", ".claude-plugin", "skills", "agents",
+include = ["src/citefilm", "tests", "scripts", "schema", "examples", "docs", ".claude-plugin", "skills", "agents",
            "LICENSE", "NOTICE", "THIRD_PARTY.md", "README.md", "CHANGELOG.md", "Makefile", "uv.lock", ".python-version",
            "CITATION.cff", "AGENTS.md", "llms.txt", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/factfilm"]
+packages = ["src/citefilm"]
 
 # ── uv ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 [tool.uv]
@@ -133,7 +133,7 @@ ignore = [
   "S108",     # /tmp paths are test data, never written
 ]
 "scripts/**" = ["T201"]
-"src/factfilm/workers/**" = [
+"src/citefilm/workers/**" = [
   "PLC0415",  # the speech libraries are imported inside functions: a worker loads only the backend it runs
   "BLE001",
 ]
@@ -172,7 +172,7 @@ testpaths = ["tests"]
 addopts = ["-ra", "--strict-markers", "--strict-config", "-m", "not render and not speech"]
 markers = [
   "speech: the real voice and recogniser workers (needs a speech extra and downloads the models once). Run with -m speech.",
-  "render: real HyperFrames renders (slow; needs `factfilm runtime install`). Run with -m render.",
+  "render: real HyperFrames renders (slow; needs `citefilm runtime install`). Run with -m render.",
   "ffmpeg: needs FFmpeg on PATH (skipped when missing).",
 ]
 xfail_strict = true
@@ -180,10 +180,10 @@ filterwarnings = ["error"]
 
 [tool.coverage.run]
 branch = true
-source = ["factfilm", "scripts"]
+source = ["citefilm", "scripts"]
 # The workers run in separate processes with the speech libraries; CI's speech job runs them for real (-m speech).
 # make_world.py regenerates the bundled map data and is run by hand.
-omit = ["*/factfilm/workers/*", "*/scripts/make_world.py"]
+omit = ["*/citefilm/workers/*", "*/scripts/make_world.py"]
 
 [tool.coverage.report]
 show_missing = true

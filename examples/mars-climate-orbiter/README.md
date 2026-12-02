@@ -10,8 +10,8 @@ lower than planned.
 - every number on screen backed by a quote from the board's Phase I Report (10 November 1999)
 
 ```bash
-factfilm validate examples/mars-climate-orbiter/spec.yaml
-factfilm build examples/mars-climate-orbiter/spec.yaml
+citefilm validate examples/mars-climate-orbiter/spec.yaml
+citefilm build examples/mars-climate-orbiter/spec.yaml
 ```
 
 Chapters:

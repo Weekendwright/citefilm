@@ -5,8 +5,8 @@ import re
 
 import pytest
 
-from factfilm import speed
-from factfilm.errors import ConfigError
+from citefilm import speed
+from citefilm.errors import ConfigError
 
 ALIASES = {"haiku", "sonnet", "opus", "inherit"}
 

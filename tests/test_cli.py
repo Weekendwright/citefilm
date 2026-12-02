@@ -6,11 +6,11 @@ import json
 import pytest
 import yaml
 
-from factfilm import __version__, cli
-from factfilm.build import BuildReport
-from factfilm.cli import ExitCode, main
-from factfilm.doctor import Check
-from factfilm.errors import DependencyError
+from citefilm import __version__, cli
+from citefilm.build import BuildReport
+from citefilm.cli import ExitCode, main
+from citefilm.doctor import Check
+from citefilm.errors import DependencyError
 from tests.conftest import EXAMPLE
 
 
@@ -24,7 +24,7 @@ def test_version_and_help(capsys):
     with pytest.raises(SystemExit) as e:
         main(["--version"])
     assert e.value.code == 0
-    assert capsys.readouterr().out.strip() == f"factfilm {__version__}"
+    assert capsys.readouterr().out.strip() == f"citefilm {__version__}"
     for cmd in ("build", "validate", "doctor", "speed", "agents", "schema"):
         with pytest.raises(SystemExit) as e:
             main([cmd, "--help"])
@@ -83,7 +83,7 @@ def test_agents_and_speed(capsys):
     code, out, _ = run(capsys, "speed", "best", "--json")
     data = json.loads(out)
     assert data["speed"] == "best"
-    assert data["saved"].endswith("factfilm.yaml")
+    assert data["saved"].endswith("citefilm.yaml")
     assert data["render"]["crf"] == 14
     code, out, _ = run(capsys, "speed")
     assert out.startswith("speed: best")
@@ -92,7 +92,7 @@ def test_agents_and_speed(capsys):
 def test_schema_command(capsys, tmp_path):
     code, out, _ = run(capsys, "schema")
     assert code == 0
-    assert json.loads(out)["title"] == "factfilm spec"
+    assert json.loads(out)["title"] == "citefilm spec"
     target = tmp_path / "s.json"
     assert run(capsys, "schema", "--output", str(target))[0] == 0
     assert json.loads(target.read_text())["$schema"].endswith("2020-12/schema")
@@ -156,7 +156,7 @@ def test_interrupt_exits_130(capsys, monkeypatch):
 
 
 def test_bad_settings_exit_2(capsys, monkeypatch):
-    monkeypatch.setenv("FACTFILM_SPEED", "turbo")
+    monkeypatch.setenv("CITEFILM_SPEED", "turbo")
     code, _, err = run(capsys, "agents")
     assert code == ExitCode.INVALID
     assert "speed" in err

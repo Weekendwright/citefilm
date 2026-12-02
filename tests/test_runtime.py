@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""`factfilm runtime install`, with a stand-in npm (no network)."""
+"""`citefilm runtime install`, with a stand-in npm (no network)."""
 
 from __future__ import annotations
 
@@ -9,11 +9,11 @@ import stat
 
 import pytest
 
-from factfilm import runtime
-from factfilm.cli import main
-from factfilm.config import Settings
-from factfilm.errors import DependencyError, ToolError
-from factfilm.render import find_hyperframes, find_three
+from citefilm import runtime
+from citefilm.cli import main
+from citefilm.config import Settings
+from citefilm.errors import DependencyError, ToolError
+from citefilm.render import find_hyperframes, find_three
 
 FAKE_NPM = """#!/bin/sh
 [ -f package-lock.json ] || exit 9
@@ -39,7 +39,7 @@ def fake_npm(tmp_path, monkeypatch):
 
 def test_default_folder_follows_xdg(monkeypatch, tmp_path):
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "data"))
-    assert runtime.runtime_dir(Settings()) == tmp_path / "data" / "factfilm" / "runtime"
+    assert runtime.runtime_dir(Settings()) == tmp_path / "data" / "citefilm" / "runtime"
     assert runtime.runtime_dir(Settings(runtime=tmp_path / "rt")) == tmp_path / "rt"
 
 
@@ -66,7 +66,7 @@ def test_install_failures(fake_npm, tmp_path, monkeypatch):
 
 
 def test_cli(fake_npm, tmp_path, monkeypatch, capsys):
-    monkeypatch.setenv("FACTFILM_RUNTIME", str(tmp_path / "rt"))
+    monkeypatch.setenv("CITEFILM_RUNTIME", str(tmp_path / "rt"))
     assert main(["runtime", "--json"]) == 0
     assert json.loads(capsys.readouterr().out) == {"path": str(tmp_path / "rt"), "current": False}
     assert main(["runtime", "install", "--no-browser"]) == 0

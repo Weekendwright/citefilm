@@ -8,11 +8,11 @@ import wave
 
 import pytest
 
-from factfilm import narration
-from factfilm.backends import VoicedLine
-from factfilm.errors import DependencyError, ToolError
-from factfilm.narration import WorkerAligner, WorkerNarrator, narration_track, run_worker
-from factfilm.timing import WordTime
+from citefilm import narration
+from citefilm.backends import VoicedLine
+from citefilm.errors import DependencyError, ToolError
+from citefilm.narration import WorkerAligner, WorkerNarrator, narration_track, run_worker
+from citefilm.timing import WordTime
 from tests.conftest import silent_wav
 
 VOICE = """

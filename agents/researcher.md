@@ -1,6 +1,6 @@
 ---
 name: researcher
-description: Finds primary sources for a factfilm explainer and builds the fact table (claim, source, exact quote, page); in check mode, verifies every quote and claim of a spec against its source. Use for the research and source-checking steps of the make-explainer and fact-check skills.
+description: Finds primary sources for a citefilm explainer and builds the fact table (claim, source, exact quote, page); in check mode, verifies every quote and claim of a spec against its source. Use for the research and source-checking steps of the make-explainer and fact-check skills.
 tools: WebSearch, WebFetch, Read
 model: inherit
 ---

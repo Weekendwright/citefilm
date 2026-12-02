@@ -39,7 +39,7 @@ repos:
         pass_filenames: true
       - id: schema
         name: spec schema in sync with the models
-        entry: uv run --locked python -m factfilm schema --output schema/spec.schema.json
+        entry: uv run --locked python -m citefilm schema --output schema/spec.schema.json
         language: system
-        files: ^src/factfilm/(spec|fields|visuals|scene3d|anchors|schema)\.py$
+        files: ^src/citefilm/(spec|fields|visuals|scene3d|anchors|schema)\.py$
         pass_filenames: false

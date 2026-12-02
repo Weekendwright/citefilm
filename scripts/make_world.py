@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Build src/factfilm/templates/map/world110.js from Natural Earth's 1:110m Admin-0 countries GeoJSON (public domain).
+"""Build src/citefilm/templates/map/world110.js from Natural Earth's 1:110m Admin-0 countries GeoJSON (public domain).
 
     curl -LO https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson
     python scripts/make_world.py ne_110m_admin_0_countries.geojson
@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 K = 1920 / 360.0
-OUT = Path(__file__).resolve().parents[1] / "src" / "factfilm" / "templates" / "map" / "world110.js"
+OUT = Path(__file__).resolve().parents[1] / "src" / "citefilm" / "templates" / "map" / "world110.js"
 
 
 def ring_path(ring: list[list[float]]) -> str:

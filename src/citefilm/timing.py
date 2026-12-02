@@ -104,7 +104,7 @@ def timeline(
 def align(spoken: Sequence[str], heard: Sequence[WordTime]) -> list[Span | None]:
     """Match each spoken word to a heard word.
 
-    Matching compares :func:`~factfilm.markup.norm` forms with difflib's matching blocks, so one missing or extra
+    Matching compares :func:`~citefilm.markup.norm` forms with difflib's matching blocks, so one missing or extra
     word never shifts the rest.
 
     Returns:

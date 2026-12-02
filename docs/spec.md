@@ -1,13 +1,13 @@
 # The spec format
 
-A film is one YAML file. `factfilm validate spec.yaml` validates it and runs the fact check;
-`factfilm build spec.yaml` renders it. Unknown fields are errors, so a typo never passes silently.
+A film is one YAML file. `citefilm validate spec.yaml` validates it and runs the fact check;
+`citefilm build spec.yaml` renders it. Unknown fields are errors, so a typo never passes silently.
 
 Start every spec with a line that points your editor at the JSON Schema; editors with a YAML language server
 (VS Code with the YAML extension, JetBrains IDEs, Neovim, Helix) then complete fields and underline mistakes. Inside
 this repository use a relative path (as below); anywhere else use the published URL,
-`# yaml-language-server: $schema=https://raw.githubusercontent.com/Weekendwright/factfilm/main/schema/spec.schema.json`,
-or write a local copy with `factfilm schema --output spec.schema.json`.
+`# yaml-language-server: $schema=https://raw.githubusercontent.com/Weekendwright/citefilm/main/schema/spec.schema.json`,
+or write a local copy with `citefilm schema --output spec.schema.json`.
 
 ```yaml
 # yaml-language-server: $schema=../../schema/spec.schema.json
@@ -42,7 +42,7 @@ characters; names (runs of capitalised words) are kept on one line when they fit
 
 The voice speaks about **2.3 words per second** at `voice.speed: 1.0`, and every scene adds its pauses (`pre` 0.2 s
 and `post` 0.4 s by default). So a 45-second film needs about 85-95 narration words; a 90-second film about 170-190.
-`factfilm validate` prints its estimate ("about 83 s"). Validation fails when the estimate is more than 25 % outside
+`citefilm validate` prints its estimate ("about 83 s"). Validation fails when the estimate is more than 25 % outside
 `length`, and the build reports a finished film outside `length` as a problem. Write the narration for the length
 you want, then set `length` around it, not the other way round.
 
@@ -91,7 +91,7 @@ Any `at` field, and any field ending in `_at` (`count_at`, `note_at`, `label_at`
 | `"@factor+0.5"` / `"@factor-0.2"` | with an offset in seconds |
 
 Anchors match the written side of the markup and ignore case and punctuation: `{4.45.|four point four five.}` is
-anchored with `"@4.45"`. `factfilm validate` reports anchors that match no word.
+anchored with `"@4.45"`. `citefilm validate` reports anchors that match no word.
 
 ## Sources and facts
 
@@ -120,14 +120,14 @@ facts:
 
 How to find sources, read PDFs and choose page numbers: [sources.md](sources.md).
 
-`factfilm validate` (and `factfilm build`, before it renders anything) reports:
+`citefilm validate` (and `citefilm build`, before it renders anything) reports:
 
 - **error**: a number written with digits that a viewer reads (narration, chapter titles, card values as drawn,
   labels, tags, notes, readouts) that is not in the **quote** of a fact the scene cites (a number that is only in
   the author's `claim` does not count); a number in a scene that cites nothing; a fact without a quote; no sources.
 - **note**: a source no fact uses; a fact no scene cites.
 
-`factfilm build` stops with exit code 1 on any error (`--no-check` renders a draft anyway).
+`citefilm build` stops with exit code 1 on any error (`--no-check` renders a draft anyway).
 
 `validate` never opens a source: it does not check that a quote appears in its source or supports its claim.
 Single-digit counts and numbers spelled out in words are not checked either. The `fact-check` skill (or you) does

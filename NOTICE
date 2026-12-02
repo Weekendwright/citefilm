@@ -1,17 +1,17 @@
-factfilm
-Copyright 2026 The factfilm authors
+citefilm
+Copyright 2026 The citefilm authors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 It bundles the following third-party files, each under its own licence:
 
-- Anton (src/factfilm/templates/common/fonts/Anton-Regular.ttf)
+- Anton (src/citefilm/templates/common/fonts/Anton-Regular.ttf)
   Copyright 2020 The Anton Project Authors. SIL Open Font License 1.1
-  (src/factfilm/templates/common/fonts/OFL-Anton.txt).
-- Montserrat (src/factfilm/templates/common/fonts/Montserrat-wght.ttf)
+  (src/citefilm/templates/common/fonts/OFL-Anton.txt).
+- Montserrat (src/citefilm/templates/common/fonts/Montserrat-wght.ttf)
   Copyright 2024 The Montserrat.Git Project Authors. SIL Open Font License 1.1
-  (src/factfilm/templates/common/fonts/OFL-Montserrat.txt).
-- World map shapes (src/factfilm/templates/map/world110.js), derived from
+  (src/citefilm/templates/common/fonts/OFL-Montserrat.txt).
+- World map shapes (src/citefilm/templates/map/world110.js), derived from
   Natural Earth 1:110m Admin-0 countries. Public domain (naturalearthdata.com).
 
 It does not bundle, but installs or calls at run time (see THIRD_PARTY.md):

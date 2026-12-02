@@ -1225,7 +1225,7 @@ wheels = [
 ]
 
 [[package]]
-name = "factfilm"
+name = "citefilm"
 source = { editable = "." }
 dependencies = [
     { name = "pydantic" },

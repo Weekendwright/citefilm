@@ -2,7 +2,7 @@
 """The pure part of a build: from voiced lines (and heard word times) to a timed plan.
 
 Scene slots, caption words and lines, chapters, each scene's page data, the contact-sheet frame times, the caption
-sync measure and ``script.md``. No I/O: :mod:`factfilm.build` feeds it and writes the results.
+sync measure and ``script.md``. No I/O: :mod:`citefilm.build` feeds it and writes the results.
 """
 
 from __future__ import annotations

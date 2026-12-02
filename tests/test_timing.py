@@ -7,8 +7,8 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from factfilm import timing
-from factfilm.timing import WordTime
+from citefilm import timing
+from citefilm.timing import WordTime
 
 
 def test_timeline_back_to_back_and_frame_aligned():

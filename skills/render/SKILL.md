@@ -1,20 +1,20 @@
 ---
 name: render
-description: Render a factfilm spec into a finished MP4 (narration, word-synced captions, chapters, sources list, contact sheet), preview single scenes, change the speed mode, and check the result. Use when the user asks to render, build, preview or re-render a film or a scene, or to make rendering faster or higher quality.
+description: Render a citefilm spec into a finished MP4 (narration, word-synced captions, chapters, sources list, contact sheet), preview single scenes, change the speed mode, and check the result. Use when the user asks to render, build, preview or re-render a film or a scene, or to make rendering faster or higher quality.
 ---
 
 # Render a film
 
 ## Before the first render
 
-    factfilm doctor
+    citefilm doctor
 
 Every `XX` line must be fixed first; the doctor prints the install command under each. The recogniser (the second
 word clock) and espeak-ng are optional (`--` lines).
 
 ## Speed modes
 
-`factfilm speed` shows the mode; `factfilm speed fast|balanced|best` sets it for this folder.
+`citefilm speed` shows the mode; `citefilm speed fast|balanced|best` sets it for this folder.
 
 - **fast**: quicker, cheaper helper models; a half-size draft render; voice-model word times only.
 - **balanced** (default): the session's model for research and writing, a quicker one for mechanical steps;
@@ -23,8 +23,8 @@ word clock) and espeak-ng are optional (`--` lines).
 
 ## Preview a few scenes, then render everything
 
-    factfilm build spec.yaml --only intro,map1 --speed fast     # these scenes only, into out/<slug>/scenes/
-    factfilm build spec.yaml --json                             # the whole film; prints the report
+    citefilm build spec.yaml --only intro,map1 --speed fast     # these scenes only, into out/<slug>/scenes/
+    citefilm build spec.yaml --json                             # the whole film; prints the report
 
 Scenes render in parallel (`--workers N`; each worker is one headless Chrome, about 0.5-1.5 GB of memory).
 Unchanged scenes and narration lines come from the cache, so a build after a small edit only redoes what changed.
@@ -35,7 +35,7 @@ draft despite fact-check errors; never hand such a draft over as finished.
 
 ## Check the result (agent: `render-qa`)
 
-Get its model from `factfilm agents --json` (`null` = no override). Ask it to read `out/<slug>/build.json`, look at
+Get its model from `citefilm agents --json` (`null` = no override). Ask it to read `out/<slug>/build.json`, look at
 `out/<slug>/contact.jpg` and report:
 
 - `problems` in build.json (must be empty), and `captions.unheard` / `captions.lag_ms` (words the recogniser

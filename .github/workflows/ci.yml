@@ -109,14 +109,14 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: src/factfilm/runtime/package-lock.json
+          cache-dependency-path: src/citefilm/runtime/package-lock.json
       - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
       - run: uv sync
-      - name: Render runtime (pinned by src/factfilm/runtime/package-lock.json; npm install scripts off)
-        run: uv run factfilm runtime install
+      - name: Render runtime (pinned by src/citefilm/runtime/package-lock.json; npm install scripts off)
+        run: uv run citefilm runtime install
       - name: One-second render of every scene type
         env:
-          FACTFILM_GPU: "off"
+          CITEFILM_GPU: "off"
         run: uv run pytest -m render -v tests/test_render.py
 
   speech:
@@ -135,12 +135,12 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/huggingface
-          key: speech-models-${{ hashFiles('src/factfilm/workers/*.py') }}
+          key: speech-models-${{ hashFiles('src/citefilm/workers/*.py') }}
       - run: uv sync --extra kokoro --extra whisper
       - name: Speak a line and hear it back
         env:
-          FACTFILM_VOICE_BACKEND: kokoro
-          FACTFILM_WORDS_BACKEND: faster-whisper
+          CITEFILM_VOICE_BACKEND: kokoro
+          CITEFILM_WORDS_BACKEND: faster-whisper
         run: uv run pytest -m speech -v
 
   package:
@@ -164,7 +164,7 @@ jobs:
           uv venv "$RUNNER_TEMP/wheel-env"
           uv pip install --python "$RUNNER_TEMP/wheel-env" dist/*.whl
           cd "$RUNNER_TEMP"
-          ff="$RUNNER_TEMP/wheel-env/bin/factfilm"
+          ff="$RUNNER_TEMP/wheel-env/bin/citefilm"
           "$ff" --version
           "$ff" validate "$GITHUB_WORKSPACE/examples/mars-climate-orbiter/spec.yaml"
           "$ff" runtime install --no-browser

@@ -121,7 +121,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"already named {r.new}")
         return 0
     print(f"renamed {r.old} -> {r.new}: {r.files_changed} file(s) rewritten, {r.paths_moved} path(s) moved")
-    print(f"next: uv lock && uv sync (the CLI is now '{r.new}'), then make check")
+    print(f"next: uv lock && uv sync (the CLI is now '{r.new}')")
+    print("      uv run ruff check --fix .   (a new name can change the sorted import order)")
+    print("      make check")
     return 0
 
 

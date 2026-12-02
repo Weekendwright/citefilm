@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import pytest
 
-from factfilm.config import load_settings
-from factfilm.narration import WorkerAligner, WorkerNarrator
+from citefilm.config import load_settings
+from citefilm.narration import WorkerAligner, WorkerNarrator
 
 pytestmark = pytest.mark.speech
 

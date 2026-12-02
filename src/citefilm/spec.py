@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """The film spec: one YAML file in, a validated :class:`Spec` out.
 
-The models below (with :mod:`factfilm.visuals`) are the single source of truth for the format: they validate specs
-and generate the published JSON Schema (:mod:`factfilm.schema`). Checks that need the whole spec (references
+The models below (with :mod:`citefilm.visuals`) are the single source of truth for the format: they validate specs
+and generate the published JSON Schema (:mod:`citefilm.schema`). Checks that need the whole spec (references
 between ids, anchors, the length estimate) run in :func:`parse_spec` after the models.
 
 Pure module: no I/O except :func:`load_spec` reading the file.

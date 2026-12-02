@@ -18,11 +18,11 @@ coverage.xml
 htmlcov/
 # render outputs and caches
 out/
-.factfilm-cache/
+.citefilm-cache/
 *.mp4
 *.wav
 # local settings (per folder)
-factfilm.yaml
+citefilm.yaml
 # editors and OS
 .DS_Store
 .idea/
