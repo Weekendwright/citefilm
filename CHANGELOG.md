@@ -12,7 +12,7 @@ All notable changes to this project are documented here. The format follows
 ### Security
 - The render runtime pins `undici` 7.30.3 (advisories fixed in 7.30.1+, pulled in by HyperFrames); `filelock` updated to a patched release.
 
-## [0.1.0] - 2026-12-08
+## [0.1.0] - 2026-12-03
 
 ### Added
 

@@ -8,7 +8,7 @@ authors:
   - name: "Weekendwright"
 license: Apache-2.0
 version: 0.1.0
-date-released: "2026-12-02"
+date-released: "2026-12-03"
 repository-code: "https://github.com/Weekendwright/citefilm"
 abstract: >-
   citefilm is a Python command-line tool and Claude Code plugin that turns a
