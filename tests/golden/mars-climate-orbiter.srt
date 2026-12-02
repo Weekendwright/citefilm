@@ -1,0 +1,199 @@
+1
+00:00:00,320 --> 00:00:02,560
+On September 23, 1999, a NASA
+
+2
+00:00:02,560 --> 00:00:03,840
+spacecraft fired its engine
+
+3
+00:00:03,840 --> 00:00:05,120
+to slip into orbit
+
+4
+00:00:05,120 --> 00:00:05,948
+around Mars.
+
+5
+00:00:06,453 --> 00:00:07,733
+Four minutes later it
+
+6
+00:00:07,733 --> 00:00:09,013
+passed behind the planet,
+
+7
+00:00:09,013 --> 00:00:10,293
+49 seconds earlier than
+
+8
+00:00:10,293 --> 00:00:11,573
+predicted, and was never
+
+9
+00:00:11,573 --> 00:00:12,721
+heard from again.
+
+10
+00:00:13,220 --> 00:00:14,500
+Two teams flew it:
+
+11
+00:00:14,500 --> 00:00:15,780
+the spacecraft team in
+
+12
+00:00:15,780 --> 00:00:17,060
+Denver, Colorado, and the
+
+13
+00:00:17,060 --> 00:00:18,020
+navigators at the
+
+14
+00:00:18,020 --> 00:00:19,300
+Jet Propulsion Laboratory in
+
+15
+00:00:19,300 --> 00:00:20,128
+Pasadena, California.
+
+16
+00:00:20,653 --> 00:00:21,933
+Between them passed one
+
+17
+00:00:21,933 --> 00:00:23,213
+file of thruster data,
+
+18
+00:00:23,213 --> 00:00:24,493
+from ground software called
+
+19
+00:00:24,493 --> 00:00:25,321
+Small Forces.
+
+20
+00:00:25,820 --> 00:00:27,100
+The interface rules asked
+
+21
+00:00:27,100 --> 00:00:28,060
+for newton-seconds.
+
+22
+00:00:28,060 --> 00:00:29,340
+The file was written
+
+23
+00:00:29,340 --> 00:00:30,488
+in pound-seconds.
+
+24
+00:00:30,987 --> 00:00:32,267
+So the navigation software
+
+25
+00:00:32,267 --> 00:00:33,227
+underestimated the thrusters'
+
+26
+00:00:33,227 --> 00:00:34,507
+push by a factor
+
+27
+00:00:34,507 --> 00:00:36,295
+of 4.45.
+
+28
+00:00:36,820 --> 00:00:38,740
+Those firings came 10 to 14
+
+29
+00:00:38,740 --> 00:00:40,020
+times more often than
+
+30
+00:00:40,020 --> 00:00:41,300
+expected, so the error
+
+31
+00:00:41,300 --> 00:00:42,900
+grew over the 9-month
+
+32
+00:00:42,900 --> 00:00:43,408
+trip.
+
+33
+00:00:43,920 --> 00:00:44,560
+The plan:
+
+34
+00:00:44,560 --> 00:00:46,480
+pass 226 kilometres above
+
+35
+00:00:46,480 --> 00:00:46,800
+Mars.
+
+36
+00:00:46,800 --> 00:00:48,080
+An hour out, the
+
+37
+00:00:48,080 --> 00:00:50,000
+estimate fell to 110.
+
+38
+00:00:50,000 --> 00:00:51,280
+Anything under 80 was
+
+39
+00:00:51,280 --> 00:00:51,920
+not survivable.
+
+40
+00:00:51,920 --> 00:00:53,200
+In the end, it
+
+41
+00:00:53,200 --> 00:00:55,120
+came in about 170
+
+42
+00:00:55,120 --> 00:00:56,588
+kilometres lower than planned.
+
+43
+00:00:57,087 --> 00:00:58,047
+The investigation board's
+
+44
+00:00:58,047 --> 00:00:58,367
+verdict:
+
+45
+00:00:58,367 --> 00:00:59,647
+a failure to use
+
+46
+00:00:59,647 --> 00:01:00,927
+metric units in one
+
+47
+00:01:00,927 --> 00:01:02,075
+ground software file.
+
+48
+00:01:02,587 --> 00:01:03,867
+Every number here comes
+
+49
+00:01:03,867 --> 00:01:05,147
+from NASA's own investigation
+
+50
+00:01:05,147 --> 00:01:05,655
+report.
