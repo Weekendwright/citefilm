@@ -58,6 +58,15 @@ def test_files_and_exit_codes(tmp_path, capsys):
     assert hygiene.check_files([binary], tmp_path)
 
 
+def test_compressed_bytes_that_only_look_like_an_address_are_not_flagged():
+    # Video and image data hold random printable runs that look like an address; a real one has a lowercase domain.
+    noise = "d" + "@7VB.iM"
+    assert hygiene.problems_in(f"xx {noise} yy", "docs/media/a.webp", frozenset(), binary=True) == []
+    real = "someone" + "@example.org"
+    assert hygiene.problems_in(f"xx {real} yy", "docs/media/a.webp", frozenset(), binary=True)
+    assert hygiene.problems_in(noise, "notes.md", frozenset())
+
+
 def test_repo_files_lists_what_git_would_commit():
     files = {p.name for p in hygiene.repo_files(hygiene.ROOT)}
     assert "pyproject.toml" in files

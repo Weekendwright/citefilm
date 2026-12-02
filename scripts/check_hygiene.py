@@ -117,6 +117,16 @@ def _without_front_matter(text: str) -> str:
     return text if end < 0 else "\n" * text.count("\n", 0, end) + text[end:]
 
 
+def _plausible_address(found: str) -> bool:
+    """Return whether an address found in binary data looks real (its domain is lowercase).
+
+    Compressed image and video bytes hold random printable runs like ``d@7VB.iM``; addresses written by tools
+    (metadata, licences) have a lowercase domain.
+    """
+    domain = found.rsplit("@", 1)[1]
+    return domain == domain.lower()
+
+
 def problems_in(text: str, rel: str, terms: frozenset[str], *, binary: bool = False) -> list[str]:
     """Return every finding in one text as ``file:line: what`` lines."""
     out: list[str] = []
@@ -126,7 +136,7 @@ def problems_in(text: str, rel: str, terms: frozenset[str], *, binary: bool = Fa
         out += [
             f"{rel}:{line_of(text, m.start())}: e-mail {m.group(0)}"
             for m in EMAIL.finditer(text)
-            if m.group(0).lower() not in ALLOWED_EMAILS
+            if m.group(0).lower() not in ALLOWED_EMAILS and (not binary or _plausible_address(m.group(0)))
         ]
         if not binary and rel.startswith(MODEL_NAME_FILES) and rel.endswith((".md", ".txt")):
             docs = _without_front_matter(text) if rel.startswith("agents/") else text
