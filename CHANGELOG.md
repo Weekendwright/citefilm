@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-02
+## [0.1.0] - 2026-12-08
 
 ### Added
 
@@ -25,7 +25,21 @@ All notable changes to this project are documented here. The format follows
 - A JSON Schema for the spec (`schema/spec.schema.json`), generated from the models.
 - Claude Code plugin: skills `make-explainer`, `fact-check`, `add-scene`, `render`; agents `researcher`,
   `scriptwriter`, `scene-planner`, `render-qa`; speed modes fast / balanced / best.
-- Example: the Mars Climate Orbiter (NASA Mishap Investigation Board report, 1999).
+- Three example films with READMEs: the Mars Climate Orbiter (NASA Mishap Investigation Board report, 1999), the
+  Gimli Glider (Canadian Board of Inquiry report, 1985) and Point Nemo (NOAA and NASA). A test keeps every example
+  valid and fact-checked.
+- README preview clip and example stills (`docs/media/`); the PyPI page shows them through absolute links.
+- Release workflow: builds, tests the wheel and the sdist in clean environments, and publishes to PyPI with trusted
+  publishing when a GitHub release is published.
+
+### Fixed
+
+- The fact check reads bare decimals such as `.8` as `0.8`.
+- Caption sync: numbers the recogniser splits (`1` + `.77`) and British or American spellings (`litres`, `liters`)
+  still count as heard.
+- Quote cards in the contact sheet are shot after the last word lights up.
+- `*a few words*` in a card colours every word between the stars, not only the first.
+- The 3D airliner flies nose first along a `follow` path.
 
 [Unreleased]: https://github.com/Weekendwright/citefilm/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/Weekendwright/citefilm/releases/tag/v0.1.0
