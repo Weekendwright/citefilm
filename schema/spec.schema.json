@@ -1,0 +1,5640 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Weekendwright/factfilm/main/schema/spec.schema.json",
+  "title": "factfilm spec",
+  "description": "A film for `factfilm build`: narration, scenes, sources and facts. Docs: docs/spec.md and docs/scenes.md.",
+  "$defs": {
+    "Atmosphere": {
+      "additionalProperties": false,
+      "description": "A glow around a planet.",
+      "properties": {
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "thickness": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thickness"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        }
+      },
+      "title": "Atmosphere",
+      "type": "object"
+    },
+    "Box": {
+      "additionalProperties": false,
+      "description": "A box.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "pos": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pos"
+        },
+        "rot": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rotation in degrees.",
+          "title": "Rot"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it fades in.",
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "fade": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fade time in seconds (default 0.5).",
+          "title": "Fade"
+        },
+        "spin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees per second around its own vertical axis.",
+          "title": "Spin"
+        },
+        "follow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Follow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tag_lift": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How far above the object a tag is pinned.",
+          "title": "Tag Lift"
+        },
+        "kind": {
+          "const": "box",
+          "title": "Kind",
+          "type": "string"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Box",
+      "type": "object"
+    },
+    "Camera3D": {
+      "additionalProperties": false,
+      "description": "A camera key: a fixed ``pos`` + ``look``, or a ``target`` object followed at ``offset``.",
+      "properties": {
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "pos": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pos"
+        },
+        "look": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Look"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "offset": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offset"
+        },
+        "look_offset": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Look Offset"
+        },
+        "fov": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 170,
+              "exclusiveMinimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fov"
+        }
+      },
+      "title": "Camera3D",
+      "type": "object"
+    },
+    "Captions": {
+      "additionalProperties": false,
+      "description": "Word-by-word captions.",
+      "properties": {
+        "style": {
+          "default": "pill",
+          "enum": [
+            "pill",
+            "box",
+            "plain",
+            "outline",
+            "off"
+          ],
+          "title": "Style",
+          "type": "string"
+        },
+        "max_words": {
+          "default": 4,
+          "description": "Words per caption line at most.",
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Max Words",
+          "type": "integer"
+        },
+        "position": {
+          "default": "bottom",
+          "enum": [
+            "bottom",
+            "top"
+          ],
+          "title": "Position",
+          "type": "string"
+        }
+      },
+      "title": "Captions",
+      "type": "object"
+    },
+    "CompareCard": {
+      "additionalProperties": false,
+      "description": "Two values side by side with a sign between them.",
+      "properties": {
+        "type": {
+          "const": "card",
+          "title": "Type",
+          "type": "string"
+        },
+        "kicker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Small label above the card.",
+          "title": "Kicker"
+        },
+        "kicker_at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kicker At"
+        },
+        "style": {
+          "const": "compare",
+          "title": "Style",
+          "type": "string"
+        },
+        "left": {
+          "$ref": "#/$defs/CompareSide"
+        },
+        "right": {
+          "$ref": "#/$defs/CompareSide"
+        },
+        "sign": {
+          "default": "=",
+          "description": "The sign between the sides; ``≠`` is drawn for fonts without the glyph.",
+          "title": "Sign",
+          "type": "string"
+        },
+        "sign_at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sign At"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "note_at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note At"
+        }
+      },
+      "required": [
+        "type",
+        "style",
+        "left",
+        "right"
+      ],
+      "title": "CompareCard",
+      "type": "object"
+    },
+    "CompareSide": {
+      "additionalProperties": false,
+      "description": "One side of a compare card.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Value"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "sub": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sub"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "title": "CompareSide",
+      "type": "object"
+    },
+    "CountryLabel": {
+      "additionalProperties": false,
+      "description": "A name over a country's label point.",
+      "properties": {
+        "country": {
+          "description": "ISO 3166 alpha-3 code.",
+          "pattern": "^[A-Z]{3}$",
+          "title": "Country",
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        }
+      },
+      "required": [
+        "country"
+      ],
+      "title": "CountryLabel",
+      "type": "object"
+    },
+    "Cylinder": {
+      "additionalProperties": false,
+      "description": "A cylinder.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "pos": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pos"
+        },
+        "rot": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rotation in degrees.",
+          "title": "Rot"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it fades in.",
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "fade": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fade time in seconds (default 0.5).",
+          "title": "Fade"
+        },
+        "spin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees per second around its own vertical axis.",
+          "title": "Spin"
+        },
+        "follow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Follow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tag_lift": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How far above the object a tag is pinned.",
+          "title": "Tag Lift"
+        },
+        "kind": {
+          "const": "cylinder",
+          "title": "Kind",
+          "type": "string"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Radius"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Cylinder",
+      "type": "object"
+    },
+    "Draw": {
+      "additionalProperties": false,
+      "description": "Draws a line over ``dur`` seconds from ``at``.",
+      "properties": {
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "dur": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 60,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dur"
+        }
+      },
+      "title": "Draw",
+      "type": "object"
+    },
+    "Fact": {
+      "additionalProperties": false,
+      "description": "One claim, backed by an exact quote from a source.",
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "claim": {
+          "minLength": 1,
+          "title": "Claim",
+          "type": "string"
+        },
+        "source": {
+          "description": "The ``id`` of an entry in ``sources``.",
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The source's exact words.",
+          "title": "Quote"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        }
+      },
+      "required": [
+        "id",
+        "claim",
+        "source"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "FactCard": {
+      "additionalProperties": false,
+      "description": "A one-line statement with an optional sub line.",
+      "properties": {
+        "type": {
+          "const": "card",
+          "title": "Type",
+          "type": "string"
+        },
+        "kicker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Small label above the card.",
+          "title": "Kicker"
+        },
+        "kicker_at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kicker At"
+        },
+        "style": {
+          "const": "fact",
+          "title": "Style",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "sub": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sub"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "sub_at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sub At"
+        }
+      },
+      "required": [
+        "type",
+        "style",
+        "text"
+      ],
+      "title": "FactCard",
+      "type": "object"
+    },
+    "Follow": {
+      "additionalProperties": false,
+      "description": "Makes an object ride along a ``path`` object.",
+      "properties": {
+        "path": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Path",
+          "type": "string"
+        },
+        "keys": {
+          "items": {
+            "$ref": "#/$defs/FollowKey"
+          },
+          "minItems": 1,
+          "title": "Keys",
+          "type": "array"
+        },
+        "orient": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Turn the object along the path (default true).",
+          "title": "Orient"
+        }
+      },
+      "required": [
+        "path",
+        "keys"
+      ],
+      "title": "Follow",
+      "type": "object"
+    },
+    "FollowKey": {
+      "additionalProperties": false,
+      "description": "Position ``u`` (0 = start, 1 = end) along a path at time ``at``.",
+      "properties": {
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "u": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "U",
+          "type": "number"
+        }
+      },
+      "required": [
+        "u"
+      ],
+      "title": "FollowKey",
+      "type": "object"
+    },
+    "Grid": {
+      "additionalProperties": false,
+      "description": "A flat grid.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "pos": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pos"
+        },
+        "rot": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rotation in degrees.",
+          "title": "Rot"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it fades in.",
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "fade": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fade time in seconds (default 0.5).",
+          "title": "Fade"
+        },
+        "spin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees per second around its own vertical axis.",
+          "title": "Spin"
+        },
+        "follow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Follow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tag_lift": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How far above the object a tag is pinned.",
+          "title": "Tag Lift"
+        },
+        "kind": {
+          "const": "grid",
+          "title": "Kind",
+          "type": "string"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        },
+        "divisions": {
+          "anyOf": [
+            {
+              "maximum": 500,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Divisions"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Grid",
+      "type": "object"
+    },
+    "Heat": {
+      "additionalProperties": false,
+      "description": "Makes a probe glow hot.",
+      "properties": {
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "dur": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 60,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dur"
+        }
+      },
+      "title": "Heat",
+      "type": "object"
+    },
+    "Highlight": {
+      "additionalProperties": false,
+      "description": "A country filled with a colour.",
+      "properties": {
+        "country": {
+          "description": "ISO 3166 alpha-3 code.",
+          "pattern": "^[A-Z]{3}$",
+          "title": "Country",
+          "type": "string"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "strength": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How strongly the colour is mixed in (default 0.45).",
+          "title": "Strength"
+        }
+      },
+      "required": [
+        "country"
+      ],
+      "title": "Highlight",
+      "type": "object"
+    },
+    "LabelPoint": {
+      "additionalProperties": false,
+      "description": "An invisible point to pin a tag to.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "pos": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pos"
+        },
+        "rot": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rotation in degrees.",
+          "title": "Rot"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it fades in.",
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "fade": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fade time in seconds (default 0.5).",
+          "title": "Fade"
+        },
+        "spin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees per second around its own vertical axis.",
+          "title": "Spin"
+        },
+        "follow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Follow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tag_lift": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How far above the object a tag is pinned.",
+          "title": "Tag Lift"
+        },
+        "kind": {
+          "const": "label",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "LabelPoint",
+      "type": "object"
+    },
+    "Length": {
+      "additionalProperties": false,
+      "description": "The intended film length in seconds: validation fails when the script is far off, the build reports it.",
+      "properties": {
+        "min": {
+          "default": 20,
+          "maximum": 3600,
+          "minimum": 5,
+          "title": "Min",
+          "type": "number"
+        },
+        "max": {
+          "default": 900,
+          "maximum": 3600,
+          "minimum": 5,
+          "title": "Max",
+          "type": "number"
+        }
+      },
+      "title": "Length",
+      "type": "object"
+    },
+    "ListCard": {
+      "additionalProperties": false,
+      "description": "A numbered list; rows appear one by one (default every 0.9 s).",
+      "properties": {
+        "type": {
+          "const": "card",
+          "title": "Type",
+          "type": "string"
+        },
+        "kicker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Small label above the card.",
+          "title": "Kicker"
+        },
+        "kicker_at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kicker At"
+        },
+        "style": {
+          "const": "list",
+          "title": "Style",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ListItem"
+              }
+            ]
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "required": [
+        "type",
+        "style",
+        "items"
+      ],
+      "title": "ListCard",
+      "type": "object"
+    },
+    "ListItem": {
+      "additionalProperties": false,
+      "description": "One row of a list card.",
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "ListItem",
+      "type": "object"
+    },
+    "MapCamera": {
+      "additionalProperties": false,
+      "description": "A camera key; the view eases from key to key.",
+      "properties": {
+        "center": {
+          "description": "[longitude, latitude] in degrees.",
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
+            },
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            }
+          ],
+          "title": "Center",
+          "type": "array"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "zoom": {
+          "default": 1.0,
+          "description": "1 shows the whole world across the frame.",
+          "maximum": 40,
+          "minimum": 1,
+          "title": "Zoom",
+          "type": "number"
+        }
+      },
+      "required": [
+        "center"
+      ],
+      "title": "MapCamera",
+      "type": "object"
+    },
+    "MapVisual": {
+      "additionalProperties": false,
+      "description": "An animated world map (Natural Earth 1:110m).",
+      "properties": {
+        "type": {
+          "const": "map",
+          "title": "Type",
+          "type": "string"
+        },
+        "camera": {
+          "items": {
+            "$ref": "#/$defs/MapCamera"
+          },
+          "title": "Camera",
+          "type": "array"
+        },
+        "highlight": {
+          "items": {
+            "$ref": "#/$defs/Highlight"
+          },
+          "title": "Highlight",
+          "type": "array"
+        },
+        "markers": {
+          "items": {
+            "$ref": "#/$defs/Marker"
+          },
+          "title": "Markers",
+          "type": "array"
+        },
+        "routes": {
+          "items": {
+            "$ref": "#/$defs/Route"
+          },
+          "title": "Routes",
+          "type": "array"
+        },
+        "labels": {
+          "items": {
+            "$ref": "#/$defs/CountryLabel"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/TimedText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "MapVisual",
+      "type": "object"
+    },
+    "Marker": {
+      "additionalProperties": false,
+      "description": "A pulsing dot with a label.",
+      "properties": {
+        "point": {
+          "description": "[longitude, latitude] in degrees.",
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
+            },
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            }
+          ],
+          "title": "Point",
+          "type": "array"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "sub": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sub"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "side": {
+          "anyOf": [
+            {
+              "enum": [
+                "right",
+                "left"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Side"
+        }
+      },
+      "required": [
+        "point"
+      ],
+      "title": "Marker",
+      "type": "object"
+    },
+    "Music": {
+      "additionalProperties": false,
+      "description": "Your own music file, looped quietly under the voice.",
+      "properties": {
+        "file": {
+          "description": "An audio file inside the spec's folder (mp3, wav, m4a, aac, flac, ogg).",
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "level_db": {
+          "default": -22.0,
+          "maximum": -6,
+          "minimum": -40,
+          "title": "Level Db",
+          "type": "number"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "title": "Music",
+      "type": "object"
+    },
+    "NumberCard": {
+      "additionalProperties": false,
+      "description": "A number that counts up from ``from`` to ``value``.",
+      "properties": {
+        "type": {
+          "const": "card",
+          "title": "Type",
+          "type": "string"
+        },
+        "kicker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Small label above the card.",
+          "title": "Kicker"
+        },
+        "kicker_at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kicker At"
+        },
+        "style": {
+          "const": "number",
+          "title": "Style",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Value"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "prefix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prefix"
+        },
+        "suffix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suffix"
+        },
+        "decimals": {
+          "anyOf": [
+            {
+              "maximum": 6,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Decimal places shown; default: as written in ``value``.",
+          "title": "Decimals"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the count starts (default 0).",
+          "title": "From"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "count_at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When the count starts (default: ``at``).",
+          "title": "Count At"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 10,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Seconds the count takes (default 1.2).",
+          "title": "Count"
+        },
+        "label_at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label At"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "note_at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note At"
+        }
+      },
+      "required": [
+        "type",
+        "style",
+        "value",
+        "label"
+      ],
+      "title": "NumberCard",
+      "type": "object"
+    },
+    "PathObject": {
+      "additionalProperties": false,
+      "description": "A smooth curve through ``points``; other objects can ``follow`` it.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "pos": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pos"
+        },
+        "rot": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rotation in degrees.",
+          "title": "Rot"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it fades in.",
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "fade": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fade time in seconds (default 0.5).",
+          "title": "Fade"
+        },
+        "spin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees per second around its own vertical axis.",
+          "title": "Spin"
+        },
+        "follow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Follow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tag_lift": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How far above the object a tag is pinned.",
+          "title": "Tag Lift"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "dashed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dashed"
+        },
+        "dashes": {
+          "anyOf": [
+            {
+              "maximum": 1000,
+              "minimum": 2,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dashes"
+        },
+        "segments": {
+          "anyOf": [
+            {
+              "maximum": 4000,
+              "minimum": 8,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segments"
+        },
+        "draw": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draw"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "path",
+          "title": "Kind",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "description": "[x, y, z] in scene units.",
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 2,
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "points"
+      ],
+      "title": "PathObject",
+      "type": "object"
+    },
+    "Plane": {
+      "additionalProperties": false,
+      "description": "A small airliner.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "pos": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pos"
+        },
+        "rot": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rotation in degrees.",
+          "title": "Rot"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it fades in.",
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "fade": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fade time in seconds (default 0.5).",
+          "title": "Fade"
+        },
+        "spin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees per second around its own vertical axis.",
+          "title": "Spin"
+        },
+        "follow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Follow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tag_lift": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How far above the object a tag is pinned.",
+          "title": "Tag Lift"
+        },
+        "kind": {
+          "const": "plane",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Plane",
+      "type": "object"
+    },
+    "Planet": {
+      "additionalProperties": false,
+      "description": "A procedural planet.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "pos": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pos"
+        },
+        "rot": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rotation in degrees.",
+          "title": "Rot"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it fades in.",
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "fade": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fade time in seconds (default 0.5).",
+          "title": "Fade"
+        },
+        "spin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees per second around its own vertical axis.",
+          "title": "Spin"
+        },
+        "follow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Follow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tag_lift": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How far above the object a tag is pinned.",
+          "title": "Tag Lift"
+        },
+        "kind": {
+          "const": "planet",
+          "title": "Kind",
+          "type": "string"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Radius"
+        },
+        "color2": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color2"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "caps": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caps"
+        },
+        "atmosphere": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Atmosphere"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Planet",
+      "type": "object"
+    },
+    "Probe": {
+      "additionalProperties": false,
+      "description": "A small spacecraft.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "pos": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pos"
+        },
+        "rot": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rotation in degrees.",
+          "title": "Rot"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it fades in.",
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "fade": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fade time in seconds (default 0.5).",
+          "title": "Fade"
+        },
+        "spin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees per second around its own vertical axis.",
+          "title": "Spin"
+        },
+        "follow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Follow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tag_lift": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How far above the object a tag is pinned.",
+          "title": "Tag Lift"
+        },
+        "kind": {
+          "const": "probe",
+          "title": "Kind",
+          "type": "string"
+        },
+        "panels": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                2
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Panels"
+        },
+        "panel_color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Panel Color"
+        },
+        "heat": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Heat"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Probe",
+      "type": "object"
+    },
+    "QuoteCard": {
+      "additionalProperties": false,
+      "description": "A verbatim quote whose words light up as they are read.",
+      "properties": {
+        "type": {
+          "const": "card",
+          "title": "Type",
+          "type": "string"
+        },
+        "kicker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Small label above the card.",
+          "title": "Kicker"
+        },
+        "kicker_at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kicker At"
+        },
+        "style": {
+          "const": "quote",
+          "title": "Style",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "read": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 2,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Seconds per word (default 0.16).",
+          "title": "Read"
+        }
+      },
+      "required": [
+        "type",
+        "style",
+        "text",
+        "source"
+      ],
+      "title": "QuoteCard",
+      "type": "object"
+    },
+    "Readout": {
+      "additionalProperties": false,
+      "description": "A number in the top-right corner that counts from step to step.",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/ReadoutStep"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        },
+        "decimals": {
+          "anyOf": [
+            {
+              "maximum": 6,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decimals"
+        },
+        "prefix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prefix"
+        },
+        "suffix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suffix"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "hot": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hot"
+        }
+      },
+      "required": [
+        "label",
+        "steps"
+      ],
+      "title": "Readout",
+      "type": "object"
+    },
+    "ReadoutStep": {
+      "additionalProperties": false,
+      "description": "The readout counts to ``value`` from ``at`` over ``count`` seconds.",
+      "properties": {
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Value"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "maximum": 30,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Count"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "ReadoutStep",
+      "type": "object"
+    },
+    "Rebuild3DVisual": {
+      "additionalProperties": false,
+      "description": "A three.js scene drawn as a pure function of time.",
+      "properties": {
+        "type": {
+          "const": "rebuild3d",
+          "title": "Type",
+          "type": "string"
+        },
+        "objects": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "box": "#/$defs/Box",
+                "cylinder": "#/$defs/Cylinder",
+                "grid": "#/$defs/Grid",
+                "label": "#/$defs/LabelPoint",
+                "path": "#/$defs/PathObject",
+                "plane": "#/$defs/Plane",
+                "planet": "#/$defs/Planet",
+                "probe": "#/$defs/Probe",
+                "ring": "#/$defs/Ring",
+                "sphere": "#/$defs/Sphere",
+                "stars": "#/$defs/Stars"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Planet"
+              },
+              {
+                "$ref": "#/$defs/Probe"
+              },
+              {
+                "$ref": "#/$defs/Plane"
+              },
+              {
+                "$ref": "#/$defs/Box"
+              },
+              {
+                "$ref": "#/$defs/Cylinder"
+              },
+              {
+                "$ref": "#/$defs/Sphere"
+              },
+              {
+                "$ref": "#/$defs/Ring"
+              },
+              {
+                "$ref": "#/$defs/PathObject"
+              },
+              {
+                "$ref": "#/$defs/Grid"
+              },
+              {
+                "$ref": "#/$defs/Stars"
+              },
+              {
+                "$ref": "#/$defs/LabelPoint"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Objects",
+          "type": "array"
+        },
+        "camera": {
+          "items": {
+            "$ref": "#/$defs/Camera3D"
+          },
+          "minItems": 1,
+          "title": "Camera",
+          "type": "array"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/$defs/Tag"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "readouts": {
+          "items": {
+            "$ref": "#/$defs/Readout"
+          },
+          "title": "Readouts",
+          "type": "array"
+        },
+        "heading": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/TimedText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Heading"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Shown small in a corner. Say 'Not to scale' when sizes or distances are exaggerated.",
+          "title": "Note"
+        },
+        "sun": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sun"
+        },
+        "bloom": {
+          "anyOf": [
+            {
+              "maximum": 1.5,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bloom"
+        },
+        "exposure": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 4,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exposure"
+        },
+        "background": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Background"
+        }
+      },
+      "required": [
+        "type",
+        "objects",
+        "camera"
+      ],
+      "title": "Rebuild3DVisual",
+      "type": "object"
+    },
+    "Ring": {
+      "additionalProperties": false,
+      "description": "A circle around the origin.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "pos": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pos"
+        },
+        "rot": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rotation in degrees.",
+          "title": "Rot"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it fades in.",
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "fade": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fade time in seconds (default 0.5).",
+          "title": "Fade"
+        },
+        "spin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees per second around its own vertical axis.",
+          "title": "Spin"
+        },
+        "follow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Follow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tag_lift": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How far above the object a tag is pinned.",
+          "title": "Tag Lift"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "dashed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dashed"
+        },
+        "dashes": {
+          "anyOf": [
+            {
+              "maximum": 1000,
+              "minimum": 2,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dashes"
+        },
+        "segments": {
+          "anyOf": [
+            {
+              "maximum": 4000,
+              "minimum": 8,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segments"
+        },
+        "draw": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draw"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "ring",
+          "title": "Kind",
+          "type": "string"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Radius"
+        },
+        "axis": {
+          "anyOf": [
+            {
+              "enum": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Axis"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Ring",
+      "type": "object"
+    },
+    "Route": {
+      "additionalProperties": false,
+      "description": "An arc drawn from one point to another over ``dur`` seconds.",
+      "properties": {
+        "from": {
+          "description": "[longitude, latitude] in degrees.",
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
+            },
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            }
+          ],
+          "title": "From",
+          "type": "array"
+        },
+        "to": {
+          "description": "[longitude, latitude] in degrees.",
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
+            },
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            }
+          ],
+          "title": "To",
+          "type": "array"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "dur": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 30,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dur"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "bend": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bend"
+        },
+        "dashed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dashed"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "Route",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "description": "One narration line and what is on screen while it is spoken.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9_]{1,32}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "say": {
+          "description": "Narration; ``{written|spoken}`` shows one thing and lets the voice say another.",
+          "minLength": 1,
+          "title": "Say",
+          "type": "string"
+        },
+        "visual": {
+          "discriminator": {
+            "mapping": {
+              "card": {
+                "discriminator": {
+                  "mapping": {
+                    "compare": "#/$defs/CompareCard",
+                    "fact": "#/$defs/FactCard",
+                    "list": "#/$defs/ListCard",
+                    "number": "#/$defs/NumberCard",
+                    "quote": "#/$defs/QuoteCard",
+                    "title": "#/$defs/TitleCard"
+                  },
+                  "propertyName": "style"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/TitleCard"
+                  },
+                  {
+                    "$ref": "#/$defs/NumberCard"
+                  },
+                  {
+                    "$ref": "#/$defs/QuoteCard"
+                  },
+                  {
+                    "$ref": "#/$defs/ListCard"
+                  },
+                  {
+                    "$ref": "#/$defs/CompareCard"
+                  },
+                  {
+                    "$ref": "#/$defs/FactCard"
+                  }
+                ]
+              },
+              "map": "#/$defs/MapVisual",
+              "rebuild3d": "#/$defs/Rebuild3DVisual",
+              "sources": "#/$defs/SourcesVisual"
+            },
+            "propertyName": "type"
+          },
+          "oneOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "compare": "#/$defs/CompareCard",
+                  "fact": "#/$defs/FactCard",
+                  "list": "#/$defs/ListCard",
+                  "number": "#/$defs/NumberCard",
+                  "quote": "#/$defs/QuoteCard",
+                  "title": "#/$defs/TitleCard"
+                },
+                "propertyName": "style"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/TitleCard"
+                },
+                {
+                  "$ref": "#/$defs/NumberCard"
+                },
+                {
+                  "$ref": "#/$defs/QuoteCard"
+                },
+                {
+                  "$ref": "#/$defs/ListCard"
+                },
+                {
+                  "$ref": "#/$defs/CompareCard"
+                },
+                {
+                  "$ref": "#/$defs/FactCard"
+                }
+              ]
+            },
+            {
+              "$ref": "#/$defs/MapVisual"
+            },
+            {
+              "$ref": "#/$defs/Rebuild3DVisual"
+            },
+            {
+              "$ref": "#/$defs/SourcesVisual"
+            }
+          ],
+          "title": "Visual"
+        },
+        "chapter": {
+          "anyOf": [
+            {
+              "maxLength": 70,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "This scene opens a chapter with this title.",
+          "title": "Chapter"
+        },
+        "cite": {
+          "description": "Ids of the facts that back what this scene says and shows.",
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,40}$",
+            "type": "string"
+          },
+          "title": "Cite",
+          "type": "array"
+        },
+        "pre": {
+          "default": 0.2,
+          "description": "Silence before the line, in seconds.",
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Pre",
+          "type": "number"
+        },
+        "post": {
+          "default": 0.4,
+          "description": "Silence after the line, in seconds.",
+          "maximum": 4,
+          "minimum": 0,
+          "title": "Post",
+          "type": "number"
+        },
+        "hold": {
+          "default": 0.0,
+          "description": "Minimum scene length, in seconds.",
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Hold",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "say",
+        "visual"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "A document the facts are quoted from.",
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https?://\\S+$",
+          "title": "Url",
+          "type": "string"
+        },
+        "publisher": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publisher"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Publication date as written, e.g. 1999-11-10.",
+          "title": "Date"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "url"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "SourcesVisual": {
+      "additionalProperties": false,
+      "description": "The closing card: every entry of the spec's ``sources``.",
+      "properties": {
+        "type": {
+          "const": "sources",
+          "title": "Type",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Heading (default 'Sources').",
+          "title": "Title"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "SourcesVisual",
+      "type": "object"
+    },
+    "Sphere": {
+      "additionalProperties": false,
+      "description": "A sphere.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "pos": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pos"
+        },
+        "rot": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rotation in degrees.",
+          "title": "Rot"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it fades in.",
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "fade": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fade time in seconds (default 0.5).",
+          "title": "Fade"
+        },
+        "spin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees per second around its own vertical axis.",
+          "title": "Spin"
+        },
+        "follow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Follow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tag_lift": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How far above the object a tag is pinned.",
+          "title": "Tag Lift"
+        },
+        "kind": {
+          "const": "sphere",
+          "title": "Kind",
+          "type": "string"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Radius"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Sphere",
+      "type": "object"
+    },
+    "Stars": {
+      "additionalProperties": false,
+      "description": "A star field.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "pos": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pos"
+        },
+        "rot": {
+          "anyOf": [
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rotation in degrees.",
+          "title": "Rot"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "opacity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opacity"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it fades in.",
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "fade": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fade time in seconds (default 0.5).",
+          "title": "Fade"
+        },
+        "spin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degrees per second around its own vertical axis.",
+          "title": "Spin"
+        },
+        "follow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Follow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tag_lift": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How far above the object a tag is pinned.",
+          "title": "Tag Lift"
+        },
+        "kind": {
+          "const": "stars",
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "maximum": 20000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Count"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Radius"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Stars",
+      "type": "object"
+    },
+    "Tag": {
+      "additionalProperties": false,
+      "description": "A label with a leader line to a 3D point.",
+      "properties": {
+        "anchor": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,40}$",
+              "type": "string"
+            },
+            {
+              "description": "[x, y, z] in scene units.",
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "description": "An object id or a point [x, y, z].",
+          "title": "Anchor"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "sub": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sub"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        },
+        "hot": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hot"
+        },
+        "dx": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Label offset in pixels at 1080p (default 140).",
+          "title": "Dx"
+        },
+        "dy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dy"
+        }
+      },
+      "required": [
+        "anchor",
+        "text"
+      ],
+      "title": "Tag",
+      "type": "object"
+    },
+    "Theme": {
+      "additionalProperties": false,
+      "description": "Colours of every scene.",
+      "properties": {
+        "bg": {
+          "default": "#0B1020",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Bg",
+          "type": "string"
+        },
+        "ink": {
+          "default": "#F4F1EA",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Ink",
+          "type": "string"
+        },
+        "accent": {
+          "default": "#FF6A3D",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Accent",
+          "type": "string"
+        },
+        "second": {
+          "default": "#4FD1FF",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Second",
+          "type": "string"
+        }
+      },
+      "title": "Theme",
+      "type": "object"
+    },
+    "TimedText": {
+      "additionalProperties": false,
+      "description": "A line of text that appears at ``at`` and optionally leaves at ``until``.",
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Seconds after the scene start when it fades out.",
+          "title": "Until"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "TimedText",
+      "type": "object"
+    },
+    "TitleCard": {
+      "additionalProperties": false,
+      "description": "Big title; words rise in one by one from ``at``.",
+      "properties": {
+        "type": {
+          "const": "card",
+          "title": "Type",
+          "type": "string"
+        },
+        "kicker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Small label above the card.",
+          "title": "Kicker"
+        },
+        "kicker_at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kicker At"
+        },
+        "style": {
+          "const": "title",
+          "title": "Style",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "sub": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sub"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "sub_at": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "pattern": "^@([^@+\\-#\\s]+)(?:#(\\d+))?([+\\-]\\d+(?:\\.\\d+)?)?$",
+                  "type": "string"
+                }
+              ],
+              "description": "Seconds after the scene start, or '@word', '@word#2', '@word+0.5' to follow the voice."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sub At"
+        }
+      },
+      "required": [
+        "type",
+        "style",
+        "text"
+      ],
+      "title": "TitleCard",
+      "type": "object"
+    },
+    "Video": {
+      "additionalProperties": false,
+      "description": "Picture size and frame rate of the finished film.",
+      "properties": {
+        "width": {
+          "default": 1920,
+          "maximum": 3840,
+          "minimum": 128,
+          "multipleOf": 2,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "default": 1080,
+          "maximum": 2160,
+          "minimum": 72,
+          "multipleOf": 2,
+          "title": "Height",
+          "type": "integer"
+        },
+        "fps": {
+          "default": 30,
+          "maximum": 60,
+          "minimum": 12,
+          "title": "Fps",
+          "type": "integer"
+        }
+      },
+      "title": "Video",
+      "type": "object"
+    },
+    "Voice": {
+      "additionalProperties": false,
+      "description": "The narrator: a Kokoro English voice.",
+      "properties": {
+        "name": {
+          "default": "af_heart",
+          "description": "``a`` = American, ``b`` = British English, then ``f``/``m`` and a name: af_heart, am_michael, bf_emma...",
+          "pattern": "^[ab][fm]_[a-z]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "speed": {
+          "default": 1.0,
+          "maximum": 1.4,
+          "minimum": 0.7,
+          "title": "Speed",
+          "type": "number"
+        }
+      },
+      "title": "Voice",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "slug": {
+      "description": "Output name (lowercase, dashes); default: the file name, or the folder name for ``spec.yaml``.",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,60}$",
+      "title": "Slug",
+      "type": "string"
+    },
+    "voice": {
+      "$ref": "#/$defs/Voice"
+    },
+    "video": {
+      "$ref": "#/$defs/Video"
+    },
+    "captions": {
+      "$ref": "#/$defs/Captions"
+    },
+    "theme": {
+      "$ref": "#/$defs/Theme"
+    },
+    "length": {
+      "$ref": "#/$defs/Length"
+    },
+    "music": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Music"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "end_hold": {
+      "default": 1.0,
+      "description": "Seconds of picture after the last line.",
+      "maximum": 6,
+      "minimum": 0,
+      "title": "End Hold",
+      "type": "number"
+    },
+    "description": {
+      "default": "",
+      "description": "Two or three plain sentences for an upload description.",
+      "title": "Description",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "facts": {
+      "items": {
+        "$ref": "#/$defs/Fact"
+      },
+      "title": "Facts",
+      "type": "array"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "minItems": 2,
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "title",
+    "slug",
+    "scenes"
+  ],
+  "type": "object"
+}
