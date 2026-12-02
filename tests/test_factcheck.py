@@ -33,6 +33,13 @@ def test_numbers_in_normalises():
     assert numbers_in("4.50") == numbers_in("4.5")
 
 
+def test_numbers_in_reads_bare_decimals_with_their_zero():
+    # Reports often write ".8"; a card shows "0.8". Both must be the same number, and "4.45" must not yield ".45".
+    assert numbers_in("is approximately .8.") == numbers_in("0.8") == {"0.8"}
+    assert numbers_in("a factor of 4.45") == {"4.45"}
+    assert numbers_in("lbs. per litre, No. 143") == {"143"}
+
+
 def test_shown_strings_skip_coordinates_and_ids():
     vis = {"type": "map", "markers": [{"point": [12.5, 41.9], "label": "Rome 753", "at": 1.0}]}
     assert shown_strings(vis) == ["Rome 753"]

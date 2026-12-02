@@ -60,7 +60,8 @@ _NOT_SHOWN = frozenset(
         "anchor",
     }
 )
-_NUM = re.compile(r"(?<![\w.])[-+]?\$?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?")
+_NUM = re.compile(r"(?<![\w.])[-+]?\$?(?:(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?|\.(\d+))")
+"""A number: ``22,300``, ``4.45``, or a bare decimal like ``.8`` (which reads as ``0.8``)."""
 
 
 @dataclass(frozen=True)
@@ -90,16 +91,20 @@ def _canonical(whole: str, frac: str | None) -> str:
 def numbers_in(text: str) -> set[str]:
     """Return the numbers in a text as a reader sees them, in one canonical spelling each.
 
-    Thousands separators and trailing decimal zeros are dropped. Single digits without a decimal part are skipped:
-    counting words like "2 teams" would drown the report.
+    Thousands separators and trailing decimal zeros are dropped, and a bare decimal reads with its zero (``.8`` is
+    ``0.8``, as many reports write it). Single digits without a decimal part are skipped: counting words like
+    "2 teams" would drown the report.
 
     Example:
-        >>> sorted(numbers_in("$1,250.50 and 226km, 7 days, 09:04"))
-        ['1250.5', '226', '4', '9']
+        >>> sorted(numbers_in("$1,250.50 and 226km, 7 days, 09:04, about .8"))
+        ['0.8', '1250.5', '226', '4', '9']
     """
     out: set[str] = set()
     for m in _NUM.finditer(text):
-        whole, frac = m.group(1).replace(",", ""), m.group(2)
+        if m.group(3) is not None:
+            whole, frac = "0", m.group(3)
+        else:
+            whole, frac = m.group(1).replace(",", ""), m.group(2)
         if frac is None and len(whole) < 2:
             continue
         out.add(_canonical(whole, frac))
