@@ -1,0 +1,19 @@
+{
+  "name": "factfilm",
+  "description": "The factfilm plugin: sourced explainer videos made and rendered locally with Claude Code.",
+  "owner": {
+    "name": "Weekendwright",
+    "email": "helloweekendwright@gmail.com",
+    "url": "https://github.com/Weekendwright"
+  },
+  "plugins": [
+    {
+      "name": "factfilm",
+      "source": "./",
+      "description": "Sourced explainer videos: research, fact table, script, maps, fact cards and 3D scenes, rendered locally.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "tags": ["video", "explainer", "fact-check"]
+    }
+  ]
+}
