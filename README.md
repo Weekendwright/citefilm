@@ -24,18 +24,18 @@ Each one is a single spec in [`examples/`](examples/), rendered by citefilm with
 <table>
   <tr>
     <td width="33%" valign="top">
-      <a href="examples/mars-climate-orbiter"><!-- YT:mars --><img src="docs/media/mars-climate-orbiter.jpg" alt="The Mars Climate Orbiter film: a 3D Mars with the planned and actual approach paths, 226 km planned, 80 km limit, about 170 km lower"></a><br>
-      <b>The Mars Climate Orbiter</b> · 89 s<br>
+      <a href="https://www.youtube.com/watch?v=YoceWjDtNps"><img src="docs/media/mars-climate-orbiter.jpg" alt="The Mars Climate Orbiter film: a 3D Mars with the planned and actual approach paths, 226 km planned, 80 km limit, about 170 km lower"></a><br>
+      <b>The Mars Climate Orbiter</b> · 89 s · <a href="https://www.youtube.com/watch?v=YoceWjDtNps">watch</a> · <a href="examples/mars-climate-orbiter">spec</a><br>
       One file in pound-seconds, not newton-seconds, and a spacecraft lost at Mars (NASA's investigation board).
     </td>
     <td width="33%" valign="top">
-      <a href="examples/gimli-glider"><!-- YT:gimli --><img src="docs/media/gimli-glider.jpg" alt="The Gimli Glider film: a map of Canada with Flight 143's route from Montreal by way of Ottawa toward Edmonton"></a><br>
-      <b>The Gimli Glider</b> · 86 s<br>
-      A 767 fuelled in pounds instead of kilograms runs dry at 41,000 feet (Canada's Board of Inquiry).
+      <a href="https://www.youtube.com/watch?v=yir2INwFNOA"><img src="docs/media/gimli-glider.jpg" alt="The Gimli Glider film: a map of Canada with Flight 143's route from Montreal by way of Ottawa toward Edmonton"></a><br>
+      <b>The Gimli Glider</b> · 86 s · <a href="https://www.youtube.com/watch?v=yir2INwFNOA">watch</a> · <a href="examples/gimli-glider">spec</a><br>
+      A 767 fuelled in pounds instead of kilograms loses both engines at 35,000 feet (Canada's Board of Inquiry).
     </td>
     <td width="33%" valign="top">
-      <a href="examples/point-nemo"><!-- YT:nemo --><img src="docs/media/point-nemo.jpg" alt="The Point Nemo film: a 3D globe with the space station's orbit passing over Point Nemo, nearest land 2,688 km, space station 400 km up"></a><br>
-      <b>Point Nemo</b> · 69 s<br>
+      <a href="https://www.youtube.com/watch?v=qsmwKG9SxjQ"><img src="docs/media/point-nemo.jpg" alt="The Point Nemo film: a 3D globe with the space station's orbit passing over Point Nemo, nearest land 2,688 km, space station 400 km up"></a><br>
+      <b>Point Nemo</b> · 69 s · <a href="https://www.youtube.com/watch?v=qsmwKG9SxjQ">watch</a> · <a href="examples/point-nemo">spec</a><br>
       The spot in the ocean farthest from land, and why spacecraft are brought down near it (NOAA, NASA).
     </td>
   </tr>

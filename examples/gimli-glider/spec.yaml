@@ -9,7 +9,7 @@ captions: {style: pill, max_words: 4}
 theme: {bg: "#0A1418", ink: "#F2EFE6", accent: "#FFB23D", second: "#5CD6C0"}
 length: {min: 60, max: 92}
 description: >
-  On 23 July 1983 an Air Canada Boeing 767 ran out of fuel at 41,000 feet over Canada. Its fuel gauges were not
+  On 23 July 1983 an Air Canada Boeing 767 ran out of fuel over Canada: both engines failed at 35,000 feet. Its fuel gauges were not
   working, and the fuel on board was worked out by hand with a factor that gives pounds, not kilograms. The captain
   glided the jet to a disused air base at Gimli, Manitoba.
 
