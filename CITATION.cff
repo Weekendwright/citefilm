@@ -3,7 +3,9 @@ message: "If you use citefilm in your work, please cite it using the metadata in
 title: citefilm
 type: software
 authors:
-  - name: "The citefilm authors"
+  - family-names: "Jia"
+    given-names: "Masum"
+  - name: "Weekendwright"
 license: Apache-2.0
 version: 0.1.0
 date-released: "2026-12-02"

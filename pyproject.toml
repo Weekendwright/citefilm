@@ -9,7 +9,7 @@ description = "Sourced explainer videos from a YAML spec: local narration, word-
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
-authors = [{ name = "Weekendwright", email = "helloweekendwright@gmail.com" }]
+authors = [{ name = "Masum Jia" }, { name = "Weekendwright", email = "helloweekendwright@gmail.com" }]
 keywords = ["video", "explainer", "captions", "text-to-speech", "fact-check", "claude-code"]
 classifiers = [
   "Development Status :: 3 - Alpha",
