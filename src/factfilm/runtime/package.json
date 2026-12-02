@@ -1,0 +1,10 @@
+{
+  "name": "factfilm-render-runtime",
+  "private": true,
+  "description": "Pinned render runtime for factfilm (HyperFrames + three.js). Installed by `factfilm runtime install`.",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "hyperframes": "0.9.19",
+    "three": "0.187.0"
+  }
+}

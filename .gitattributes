@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+*.ttf binary
+*.otf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.mp4 binary
+*.wav binary
+
+uv.lock linguist-generated=true
+src/factfilm/runtime/package-lock.json linguist-generated=true
+schema/spec.schema.json linguist-generated=true
+src/factfilm/templates/map/world110.js linguist-generated=true

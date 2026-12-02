@@ -1,0 +1,29 @@
+# dependencies and environments
+node_modules/
+.venv/
+venv/
+# Python build and caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+# render outputs and caches
+out/
+.factfilm-cache/
+*.mp4
+*.wav
+# local settings (per folder)
+factfilm.yaml
+# editors and OS
+.DS_Store
+.idea/
+.vscode/

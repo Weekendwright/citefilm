@@ -1,0 +1,191 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "factfilm"
+dynamic = ["version"]
+description = "Sourced explainer videos from a YAML spec: local narration, word-synced captions, maps, fact cards and 3D scenes."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [{ name = "Weekendwright", email = "helloweekendwright@gmail.com" }]
+keywords = ["video", "explainer", "captions", "text-to-speech", "fact-check", "claude-code"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Video",
+  "Typing :: Typed",
+]
+# The core is light: the spec, timing, captions and the CLI. Speech models live in extras (and run in a worker
+# process), the renderer is a pinned npm runtime (src/factfilm/runtime, `factfilm runtime install`).
+dependencies = ["PyYAML>=6.0", "pydantic>=2.7,<3"]
+
+[project.optional-dependencies]
+# Narration, pick one (the speech libraries run in a worker process; see docs/settings.md for using another
+# Python for them). Apple Silicon, Python 3.11+: mlx. Linux, Python 3.10-3.12: kokoro (PyTorch; the CPU is fine).
+# Upper bounds: the voice worker uses each library's word-timing API, which may change between minor versions.
+mlx = [
+  "mlx-audio>=0.6,<0.7; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
+  "mlx-whisper>=0.4,<0.5; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+kokoro = ["kokoro>=0.9.4,<0.10; python_version < '3.13'", "soundfile>=0.12,<1"]
+# Optional second word clock (a speech recogniser) for Linux.
+whisper = ["faster-whisper>=1.1,<2"]
+
+[project.scripts]
+factfilm = "factfilm.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Weekendwright/factfilm"
+Documentation = "https://github.com/Weekendwright/factfilm/tree/main/docs"
+Issues = "https://github.com/Weekendwright/factfilm/issues"
+Changelog = "https://github.com/Weekendwright/factfilm/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "hypothesis>=6.120",
+  "mypy>=1.15",
+  "ruff>=0.12",
+  "types-PyYAML>=6.0",
+  "jsonschema>=4.26.0",
+]
+
+[tool.hatch.version]
+path = "src/factfilm/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/factfilm", "tests", "scripts", "schema", "examples", "docs", ".claude-plugin", "skills", "agents",
+           "LICENSE", "NOTICE", "THIRD_PARTY.md", "README.md", "CHANGELOG.md", "Makefile", "uv.lock", ".python-version",
+           "CITATION.cff", "AGENTS.md", "llms.txt", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/factfilm"]
+
+# ── uv ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+[tool.uv]
+# The lock covers what the tool supports: macOS and Linux, Python 3.10-3.13.
+environments = [
+  "sys_platform == 'darwin' and python_full_version < '3.14'",
+  "sys_platform == 'linux' and python_full_version < '3.14'",
+]
+# The lock must have wheels for the platforms that can narrate.
+required-environments = [
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+  "sys_platform == 'linux' and platform_machine == 'aarch64'",
+]
+
+# ── ruff ────────────────────────────────────────────────────────────────────────────────────────────────────────
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests", "scripts"]
+extend-exclude = ["node_modules"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W",   # pycodestyle
+  "F",        # pyflakes
+  "I",        # isort
+  "B",        # bugbear
+  "UP",       # pyupgrade
+  "SIM",      # simplify
+  "RUF",      # ruff-specific
+  "N",        # pep8-naming
+  "S",        # bandit (security)
+  "PTH",      # use pathlib
+  "PL",       # pylint
+  "D",        # docstrings (Google style)
+  "C4",       # comprehensions
+  "PT",       # pytest style
+  "RET",      # return statements
+
+]
+ignore = [
+  "S603",     # subprocess without shell: every call passes an argument list and never a shell; S603 flags them all
+  "S607",     # partial executable path: tools (ffmpeg, git, node) are found with shutil.which or are standard tools
+  "PLR0913",  # too many arguments: keyword-only options on the public entry points are clearer than option bags
+  "PLR2004",  # magic values: limits like 80 words or 3 coordinates read better inline, next to their error message
+  "D105",     # magic methods document themselves
+  "D107",     # __init__ is documented on the class
+  "RUF001", "RUF002", "RUF003",  # typographic characters (×, ≠, ’) are intended in captions and markup
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+  "S101",     # assert is how pytest works
+  "D",        # test names say what they test
+  "PLR2004",
+  "S108",     # /tmp paths are test data, never written
+]
+"scripts/**" = ["T201"]
+"src/factfilm/workers/**" = [
+  "PLC0415",  # the speech libraries are imported inside functions: a worker loads only the backend it runs
+  "BLE001",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.pylint]
+max-branches = 15
+max-statements = 60
+
+[tool.ruff.format]
+docstring-code-format = true
+
+# ── mypy ────────────────────────────────────────────────────────────────────────────────────────────────────────
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src", "scripts"]
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+
+[[tool.mypy.overrides]]
+module = ["numpy", "numpy.*", "mlx_audio.*", "mlx_whisper", "kokoro", "faster_whisper"]
+ignore_missing_imports = true
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+# ── tests ───────────────────────────────────────────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "-m", "not render and not speech"]
+markers = [
+  "speech: the real voice and recogniser workers (needs a speech extra and downloads the models once). Run with -m speech.",
+  "render: real HyperFrames renders (slow; needs `factfilm runtime install`). Run with -m render.",
+  "ffmpeg: needs FFmpeg on PATH (skipped when missing).",
+]
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["factfilm", "scripts"]
+# The workers run in separate processes with the speech libraries; CI's speech job runs them for real (-m speech).
+# make_world.py regenerates the bundled map data and is run by hand.
+omit = ["*/factfilm/workers/*", "*/scripts/make_world.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "\\.\\.\\."]
