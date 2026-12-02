@@ -166,7 +166,7 @@ jobs:
           cd "$RUNNER_TEMP"
           ff="$RUNNER_TEMP/wheel-env/bin/citefilm"
           "$ff" --version
-          "$ff" validate "$GITHUB_WORKSPACE/examples/mars-climate-orbiter/spec.yaml"
+          for spec in "$GITHUB_WORKSPACE"/examples/*/spec.yaml; do "$ff" validate "$spec"; done
           "$ff" runtime install --no-browser
           "$ff" doctor --json > doctor.json || true
           python3 - <<'PY'

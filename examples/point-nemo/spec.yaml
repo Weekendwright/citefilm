@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=../../schema/spec.schema.json
+# Point Nemo: the place in the ocean farthest from land, and why spacecraft are aimed at it.
+# Every number on screen is backed by a fact below, quoted from NOAA or NASA.
+# Build:  citefilm build examples/point-nemo/spec.yaml
+title: "Point Nemo: The Loneliest Spot in the Ocean"
+slug: point-nemo
+voice: {name: bf_emma, speed: 0.95}
+captions: {style: pill, max_words: 4}
+theme: {bg: "#06141F", ink: "#EEF4F7", accent: "#FF7A59", second: "#5FD3F3"}
+length: {min: 60, max: 90}
+description: >
+  Point Nemo, in the South Pacific, is the spot in the ocean farthest from any land: about 2,688 km from the nearest
+  island in three directions. That emptiness is why space agencies bring old spacecraft down nearby.
+
+sources:
+  - id: noaa
+    title: "Where is Point Nemo?"
+    publisher: NOAA National Ocean Service
+    date: "2021-01-04"
+    url: https://oceanservice.noaa.gov/facts/nemo.html
+  - id: nasa_eo
+    title: "An Unlikely Eye on Orbiting Objects"
+    publisher: NASA Earth Observatory
+    date: "2016-06-29"
+    url: https://science.nasa.gov/earth/earth-observatory/an-unlikely-eye-on-orbiting-objects-88275/
+  - id: nasa_iss
+    title: "Space Station Facts and Figures"
+    publisher: NASA
+    url: https://www.nasa.gov/international-space-station/space-station-facts-and-figures/
+  - id: nasa_mir
+    title: "20 Years Ago: Space Station Mir Reenters Earth's Atmosphere"
+    publisher: NASA
+    date: "2021-03-23"
+    url: https://www.nasa.gov/history/20-years-ago-space-station-mir-reenters-earths-atmosphere/
+  - id: nasa_transition
+    title: "International Space Station Transition Report"
+    publisher: NASA
+    date: "2022-01"
+    url: https://www.nasa.gov/wp-content/uploads/2015/01/2022_iss_transition_report-final_tagged.pdf
+
+facts:
+  - id: farthest
+    claim: Point Nemo is the location in the ocean farthest from land.
+    source: noaa
+    quote: "Point Nemo is the location in the ocean that is farthest from land"
+  - id: verne
+    claim: It is named after the submarine sailor in Jules Verne's Twenty Thousand Leagues Under the Sea.
+    source: noaa
+    quote: "named after the famous submarine sailor from Jules Verne's Twenty Thousand Leagues Under the Sea"
+  - id: where
+    claim: Point Nemo is at 48°52.6′S 123°23.6′W, about 2,688 km from Ducie Island (north), Motu Nui (northeast) and Maher Island (south).
+    source: noaa
+    quote: "This remote oceanic location is located at coordinates 48°52.6′S 123°23.6′W, about 2,688 kilometers from the nearest land—Ducie Island, part of the Pitcairn Islands, to the north; Motu Nui, one of the Easter Islands, to the northeast; and Maher Island, part of Antarctica, to the south."
+  - id: iss_height
+    claim: The International Space Station orbits about 400 km above the surface of the Earth.
+    source: nasa_eo
+    quote: "The International Space Station (ISS) flies in an orbit that keeps it about 400 kilometers (250 miles) above the surface of the Earth"
+  - id: iss_orbit
+    claim: The station orbits Earth about every 90 minutes.
+    source: nasa_iss
+    quote: "orbiting Earth about every 90 minutes"
+  - id: mir
+    claim: On 23 March 2001, after 15 years in orbit, Mir was brought down over the Pacific in a controlled deorbit.
+    source: nasa_mir
+    quote: "On March 23, 2001, after 15 years in orbit, Russia’s space station Mir reentered over the Pacific Ocean following a controlled deorbit maneuver."
+  - id: mir_debris
+    claim: Mir's debris fell into the south Pacific east of New Zealand.
+    source: nasa_mir
+    quote: "Debris impacted the south Pacific east of New Zealand."
+  - id: iss_2031
+    claim: NASA's budget estimate assumes the station is deorbited in January 2031.
+    source: nasa_transition
+    page: 9
+    quote: "The latest budget estimate for ISS life extension through 2030 (Figure 3) assumes deorbit in January 2031"
+  - id: iss_end
+    claim: NASA plans to line up the station's final ground track and debris footprint over the area around Point Nemo.
+    source: nasa_transition
+    page: 11
+    quote: "after performing maneuvers to line up the final target ground track and debris footprint over the South Pacific Oceanic Uninhabited Area (SPOUA), the area around Point Nemo, ISS operators will perform the ISS re-entry burn"
+
+scenes:
+  - id: point
+    chapter: The point
+    cite: [farthest, verne, where]
+    say: >
+      Somewhere in the South Pacific is the point in the ocean farthest from land. It's called Point Nemo, after the
+      submarine sailor in a Jules Verne novel.
+    visual:
+      type: map
+      camera:
+        - {at: 0, center: [-95, -12], zoom: 1.15}
+        - {at: 4.0, center: [-118, -44], zoom: 3.2}
+      markers:
+        - {point: [-123.393, -48.877], label: Point Nemo, sub: "48°52.6'S 123°23.6'W", at: "@Point"}
+
+  - id: nearest
+    chapter: The nearest land
+    cite: [where]
+    say: >
+      The nearest land is about {2,688|two thousand six hundred eighty-eight} kilometres away, in three directions:
+      Ducie Island to the north, Motu Nui to the northeast, and Maher Island, part of Antarctica, to the south.
+    visual:
+      type: map
+      title: {text: "About 2,688 km to the nearest land", at: "@kilometres"}
+      camera:
+        - {at: 0, center: [-118, -44], zoom: 3.2}
+        - {at: 3, center: [-151, -49], zoom: 2.9}
+      highlight:
+        - {country: ATA, at: "@Antarctica", strength: 0.35}
+      markers:
+        - {point: [-123.393, -48.877], label: Point Nemo, side: left, at: 0}
+        - {point: [-124.79, -24.67], label: Ducie Island, sub: Pitcairn Islands, side: left, at: "@Ducie"}
+        - {point: [-109.43, -27.20], label: Motu Nui, sub: Easter Island, at: "@Motu"}
+        - {point: [-126.37, -72.97], label: Maher Island, sub: Antarctica, at: "@Maher"}
+      routes:
+        - {from: [-123.393, -48.877], to: [-124.79, -24.67], at: "@Ducie-0.4", dur: 1.0, dashed: true}
+        - {from: [-123.393, -48.877], to: [-109.43, -27.20], at: "@Motu-0.4", dur: 1.0, dashed: true}
+        - {from: [-123.393, -48.877], to: [-126.37, -72.97], at: "@Maher-0.4", dur: 1.0, dashed: true}
+
+  - id: overhead
+    chapter: Overhead
+    cite: [iss_height, iss_orbit, where]
+    say: >
+      So the nearest people may not be on land at all. The space station flies about {400|four hundred} kilometres up,
+      circling Earth about every {90|ninety} minutes.
+    visual:
+      type: rebuild3d
+      note: Not to scale
+      sun: [30, 6, 36]
+      objects:
+        - {kind: stars, count: 1600, seed: 31}
+        - {id: earth, kind: planet, radius: 10, color: "#2F86CC", color2: "#1A5C96", seed: 12, caps: true,
+           atmosphere: {color: "#9BDCFF", thickness: 0.7, opacity: 0.2}}
+        - {id: nemo, kind: label, pos: [1.7, -7.53, 6.35]}
+        - {id: up, kind: path, width: 0.03, dashed: true, color: "#FF7A59", draw: {at: "@400", dur: 0.8},
+           points: [[1.7, -7.53, 6.35], [1.94, -8.59, 7.24]]}
+        - {id: orbit, kind: path, width: 0.035, opacity: 0.7, draw: {at: 0.2, dur: 2.0},
+           points: [[-10.29, -4.3, -2.34], [-9.44, -6.38, -0.39], [-7.95, -8.02, 1.59], [-5.91, -9.11, 3.47],
+                    [-3.47, -9.59, 5.1], [-0.79, -9.41, 6.39], [1.94, -8.59, 7.24], [4.54, -7.18, 7.6],
+                    [6.83, -5.29, 7.44], [8.65, -3.03, 6.78], [9.89, -0.57, 5.65], [10.45, 1.93, 4.14],
+                    [10.29, 4.3, 2.34]]}
+        - {id: station, kind: probe, panels: 2, scale: 0.55, at: 0.6,
+           follow: {path: orbit, keys: [{at: 0, u: 0.25}, {at: "@400", u: 0.5}, {at: 14, u: 0.72}]}}
+      camera:
+        - {at: 0, pos: [9, -6, 31], look: [1, -4, 2], fov: 40}
+        - {at: 12, pos: [6, -9.5, 23], look: [1.5, -5.5, 3], fov: 38}
+      tags:
+        - {anchor: nemo, text: Point Nemo, at: 0.5, dx: -380, dy: 140}
+        - {anchor: station, text: Space station, sub: "about 400 km up", hot: true, at: "@400", dx: 200, dy: -170}
+      readouts:
+        - {label: Nearest land, suffix: " km", at: 0.4, steps: [{at: 0.4, value: 2688, count: 0.01}]}
+        - {label: Space station, suffix: " km up", at: "@400", hot: true, steps: [{at: "@400", value: 400, count: 0.01}]}
+
+  - id: mir
+    chapter: Where spacecraft fall
+    cite: [mir, mir_debris]
+    say: >
+      That emptiness is useful. In {2001,|two thousand one,} after {15|fifteen} years in orbit, Russia's Mir station
+      was brought down on purpose, and its debris fell into the south Pacific.
+    visual:
+      type: rebuild3d
+      note: Not to scale
+      sun: [30, 6, 36]
+      heading: {text: "Mir, 2001", at: 0.3}
+      objects:
+        - {kind: stars, count: 1600, seed: 31}
+        - {id: earth, kind: planet, radius: 10, color: "#2F86CC", color2: "#1A5C96", seed: 12, caps: true,
+           atmosphere: {color: "#9BDCFF", thickness: 0.7, opacity: 0.2}}
+        - {id: fall, kind: path, width: 0.03, dashed: true, color: "#FF7A59", opacity: 0.8,
+           points: [[-11.54, -1.98, -2.44], [-12.2, -3.54, -0.93], [-12.41, -4.95, 0.59], [-12.19, -6.16, 2.06],
+                    [-11.57, -7.12, 3.41], [-10.59, -7.8, 4.58], [-9.3, -8.19, 5.56], [-7.76, -8.28, 6.29],
+                    [-6.05, -8.09, 6.76], [-4.25, -7.64, 6.98], [-2.44, -6.95, 6.94]]}
+        - {id: station, kind: probe, panels: 2, scale: 0.4, heat: {at: "@brought", dur: 2.0},
+           follow: {path: fall, keys: [{at: 0, u: 0.05}, {at: "@brought", u: 0.45}, {at: "@debris", u: 0.9},
+                                        {at: 14, u: 0.98}]}}
+        - {id: splash, kind: label, pos: [-2.44, -6.95, 6.94]}
+      camera:
+        - {at: 0, pos: [-10, -4, 28], look: [-6, -5, 2], fov: 42}
+        - {at: 12, pos: [-6, -8, 22], look: [-4, -6.5, 4], fov: 40}
+      tags:
+        - {anchor: station, text: Mir, sub: "after 15 years in orbit", at: "@15", dx: -340, dy: -150}
+        - {anchor: splash, text: South Pacific, hot: true, at: "@south", dx: 220, dy: 120}
+
+  - id: plan
+    cite: [iss_end, iss_2031]
+    say: >
+      NASA plans the same end for the International Space Station. Its budget assumes the station comes down in
+      {January 2031,|January twenty thirty-one,} with its debris lined up over the area around Point Nemo.
+    visual:
+      type: card
+      style: quote
+      text: "line up the final target ground track and debris footprint over the *South Pacific Oceanic Uninhabited Area*"
+      source: "NASA, International Space Station Transition Report"
+
+  - id: close
+    cite: [verne, farthest]
+    say: >
+      A point named after a fictional sailor, chosen for real spacecraft.
+    visual:
+      type: card
+      style: title
+      kicker: Point Nemo
+      text: "Named for fiction. *Chosen* for real spacecraft."
+
+  - id: sources
+    say: >
+      Every number here is quoted from NOAA and NASA.
+    hold: 4.5
+    visual:
+      type: sources

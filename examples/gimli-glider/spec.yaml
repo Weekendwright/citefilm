@@ -1,0 +1,283 @@
+# yaml-language-server: $schema=../../schema/spec.schema.json
+# The Gimli Glider: an airliner that ran out of fuel because pounds were read as kilograms (1983).
+# Every number on screen is backed by a fact below, quoted from the Board of Inquiry's final report or CBC Archives.
+# Build:  citefilm build examples/gimli-glider/spec.yaml
+title: "The Gimli Glider: Pounds, Kilograms and a 767 With No Fuel"
+slug: gimli-glider
+voice: {name: am_michael, speed: 1.05}
+captions: {style: pill, max_words: 4}
+theme: {bg: "#0A1418", ink: "#F2EFE6", accent: "#FFB23D", second: "#5CD6C0"}
+length: {min: 60, max: 92}
+description: >
+  On 23 July 1983 an Air Canada Boeing 767 ran out of fuel at 41,000 feet over Canada. Its fuel gauges were not
+  working, and the fuel on board was worked out by hand with a factor that gives pounds, not kilograms. The captain
+  glided the jet to a disused air base at Gimli, Manitoba.
+
+sources:
+  - id: boi
+    title: "Final Report of the Board of Inquiry: Air Canada 767 C-GAUN at Gimli"
+    publisher: "Board of Inquiry, Government of Canada (copy hosted by the FAA)"
+    date: "1985-04"
+    url: https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf
+  - id: cbc
+    title: "When a metric mix-up led to the 'Gimli Glider' emergency"
+    publisher: CBC Archives
+    url: https://www.cbc.ca/archives/when-a-metric-mix-up-led-to-the-gimli-glider-emergency-1.4754039
+
+facts:
+  - id: flight
+    claim: Air Canada Boeing 767 C-GAUN, flight AC 143 from Montreal to Edmonton via Ottawa, landed at Gimli, Manitoba on 23 July 1983.
+    source: boi
+    page: 9
+    quote: "An Air Canada Boeing 767 aircraft number 604, registered as C-GAUN, made an emergency landing at a disused military airbase at Gimli, Manitoba on July 23, 1983 in the course of Flight no. AC 143 from Montreal to Edmonton with an intermediate stop at Ottawa."
+  - id: aboard
+    claim: There were 61 passengers and 6 cabin crew, with Captain Robert Pearson and First Officer Maurice Quintal.
+    source: boi
+    page: 9
+    quote: "The flight crew were Captain Robert Pearson and First Officer Maurice Quintal. There were 6 cabin crew and 61 passengers."
+  - id: gauges
+    claim: The aircraft left Montreal and Ottawa with fuel gauges that did not work.
+    source: boi
+    page: 9
+    quote: "the aircraft left both Montreal and Ottawa with inoperative fuel gauges"
+  - id: dripsticks
+    claim: Maintenance staff measured the fuel by pulling the drip sticks and recording the readings in centimetres.
+    source: boi
+    page: 38
+    quote: "performed the first step of the drip procedure by pulling the drip sticks and recording the readings in centimetres"
+  - id: litres
+    claim: In Montreal the drip sticks showed 7682 litres in the two tanks.
+    source: boi
+    page: 41
+    quote: "these readings translated to 3924 and 3758 litres of fuel in the two tanks, for a total of 7682 litres"
+  - id: minimum
+    claim: The flight plan called for a minimum of 22,300 kilograms of fuel.
+    source: boi
+    page: 41
+    quote: "subtracted from the minimum fuel required by the flight plan, 22,300 kilograms"
+  - id: first_metric
+    claim: The 767 was the first metric aircraft to fly in Canada.
+    source: cbc
+    quote: "The Boeing 767 was the first metric plane to fly in Canada."
+  - id: factors
+    claim: The factor used was 1.77 pounds per litre instead of the 0.8 kilograms per litre the 767 needed.
+    source: cbc
+    quote: "But the factor they used was 1.77 pounds/litre, not the all-metric 0.8 kg/litre required for the new 767."
+  - id: pounds
+    claim: The factor 1.77 converts litres to pounds; for kilograms the factor is around .8.
+    source: boi
+    page: 28
+    quote: "supplied to those making the calculations in Montreal and Ottawa was 1.77. This is the figure used to convert litres to pounds. The conversion factor to convert litres to kilograms is typically around .8."
+  - id: product
+    claim: 7682 litres times 1.77 gives 13,597, which was pounds but was taken for kilograms.
+    source: boi
+    page: 41
+    quote: "Multiplying 7682 by 1.77, the figure supplied as the specific gravity, one arrives at 13,597. This represented the fuel on board before fuelling. It was in pounds but everyone involved believed it to be kilograms."
+  - id: boarded
+    claim: About 5000 litres were added; about 20,000 litres should have been, four times as much.
+    source: boi
+    page: 42
+    quote: "the amount of fuel that should have been boarded was in the area of 20,000 litres. This is four times what in fact was added."
+  - id: five_thousand
+    claim: The fueller was asked to board 5000 litres.
+    source: boi
+    page: 41
+    quote: "the fueller was requested by the flight crew to board 5000 litres, one quarter of the required amount"
+  - id: half
+    claim: The aircraft left each airport with only half the fuel the crew thought they had.
+    source: boi
+    page: 28
+    quote: "the aircraft left each airport in turn with only half the amount of fuel the flight crew thought they had"
+  - id: descent
+    claim: At the first warning the captain diverted towards Winnipeg and began a descent from 41,000 feet.
+    source: boi
+    page: 28
+    quote: "The Captain at once decided to divert the flight to Winnipeg, then 120 miles away, and commenced a descent from 41,000 feet."
+  - id: engines
+    claim: Both engines failed within minutes, at 35,000 feet, and the electronic cockpit gauges went blank.
+    source: boi
+    page: 29
+    quote: "Within minutes, the left engine failed, followed by failure of the right engine. The aircraft was then at 35,000 feet, 65 miles from Winnipeg and 45 miles from Gimli. Without power to generate electricity all the electronic gauges in the cockpit became blank"
+  - id: to_gimli
+    claim: They could not reach Winnipeg, so Captain Pearson turned towards Gimli on the western shore of Lake Winnipeg.
+    source: boi
+    page: 29
+    quote: "It soon became evident that they would not be able to make it to Winnipeg. Thus, at 8:32 p.m. Central Daylight Time, in consultation with Air Traffic Control, Captain Pearson redirected the aircraft towards Gimli, some 12 miles away on the western shore of Lake Winnipeg."
+  - id: glider
+    claim: Captain Pearson was a glider pilot.
+    source: boi
+    page: 29
+    quote: "Fortunately for all concerned, one of Captain Pearson's skills is gliding."
+  - id: sideslip
+    claim: With no flaps or slats, the captain side-slipped on final approach and touched down within 800 feet of the threshold.
+    source: boi
+    page: 29
+    quote: "Without power, the aircraft had no flaps or slats with which to control the rate and speed of descent."
+  - id: touchdown
+    claim: The captain side-slipped on the final approach and touched down within 800 feet of the runway threshold.
+    source: boi
+    page: 29
+    quote: "This the Captain did on the final approach and touched down within 800 feet of the threshold."
+  - id: no_deaths
+    claim: No one was killed and there were no significant physical injuries.
+    source: boi
+    page: 9
+    quote: "Fortunately, there was no loss of life, nor were there any significant physical injuries."
+
+scenes:
+  - id: flight
+    chapter: Flight 143
+    cite: [flight, aboard]
+    say: >
+      On {July 23, 1983,|July twenty-third, nineteen eighty-three,} Air Canada Flight {143|one forty-three} left
+      Montreal for Edmonton with {61|sixty-one} passengers on board.
+    visual:
+      type: map
+      camera:
+        - {at: 0, center: [-88, 50], zoom: 2.0}
+        - {at: 3.5, center: [-93, 50], zoom: 2.9}
+      highlight:
+        - {country: CAN, at: 0.3}
+      markers:
+        - {point: [-73.57, 45.50], label: Montreal, at: "@Montreal"}
+        - {point: [-75.70, 45.42], label: Ottawa, sub: stop, side: left, at: "@Montreal+0.6"}
+        - {point: [-113.49, 53.55], label: Edmonton, side: left, at: "@Edmonton"}
+      routes:
+        - {from: [-73.57, 45.50], to: [-75.70, 45.42], at: "@Montreal+0.3", dur: 0.6}
+        - {from: [-75.70, 45.42], to: [-113.49, 53.55], at: "@Edmonton-0.6", dur: 1.8, dashed: true,
+           label: "Flight 143"}
+
+  - id: gauges
+    cite: [first_metric, gauges, dripsticks]
+    say: >
+      It was Canada's first metric airliner, and its fuel gauges were broken, so the tanks were checked with drip
+      sticks.
+    visual:
+      type: card
+      style: fact
+      kicker: Fuel gauges
+      text: "Blank. Fuel measured by *drip stick*"
+      sub: "a metric aircraft: fuel in kilograms"
+      sub_at: "@metric"
+
+  - id: litres
+    cite: [litres, minimum]
+    say: >
+      The sticks showed {7,682|seven thousand six hundred eighty-two} litres. The flight needed
+      {22,300|twenty-two thousand three hundred} kilograms.
+    visual:
+      type: card
+      style: number
+      value: 7682
+      suffix: " L"
+      label: on board, by drip stick
+      note: "Needed: *22,300* kilograms"
+      note_at: "@needed"
+      count_at: "@7,682"
+
+  - id: factor
+    chapter: The mix-up
+    cite: [factors, pounds]
+    say: >
+      To get kilograms, they multiplied the litres by {1.77.|one point seven seven.} But
+      {1.77|one point seven seven} gives pounds. Kilograms need about {0.8.|zero point eight.}
+    visual:
+      type: card
+      style: compare
+      sign: "≠"
+      sign_at: "@pounds"
+      left: {value: "1.77", label: Used, sub: "litres → pounds", at: "@multiplied"}
+      right: {value: "0.8", label: Needed, sub: "litres → kilograms", at: "@0.8"}
+
+  - id: math
+    cite: [product, five_thousand, boarded]
+    say: >
+      Pounds were taken for kilograms, so they added only about {5,000|five thousand} litres. They needed about
+      {20,000.|twenty thousand.}
+    visual:
+      type: card
+      style: list
+      title: "The arithmetic, Montreal"
+      items:
+        - {text: "7,682 L × 1.77 = *13,597*", at: 0.2}
+        - {text: "13,597 pounds, read as kilograms", at: "@kilograms"}
+        - {text: "Added: about *5,000 L*", at: "@added"}
+        - {text: "Needed: about *20,000 L*", at: "@needed"}
+
+  - id: half
+    cite: [half]
+    say: >
+      The jet took off with half the fuel the crew thought it had.
+    visual:
+      type: card
+      style: quote
+      text: "left each airport in turn with only *half* the amount of fuel the flight crew thought they had"
+      source: "Board of Inquiry, Final Report"
+
+  - id: engines
+    chapter: The glide
+    cite: [descent, engines, flight]
+    say: >
+      At {41,000|forty-one thousand} feet, a fuel warning came on. Within minutes, both engines failed, and the
+      cockpit's screens went blank.
+    visual:
+      type: rebuild3d
+      note: Not to scale
+      bloom: 0.35
+      heading: {text: Flight 143, at: 0.3}
+      objects:
+        - {kind: stars, count: 900, seed: 21, size: 1.2}
+        - {kind: grid, pos: [0, -9, 0], size: 220, divisions: 44, opacity: 0.18}
+        - {id: track, kind: path, width: 0.03, dashed: true, opacity: 0.55,
+           points: [[-60, 4, 0], [-30, 4, -2], [0, 3.6, -3], [25, 1.8, -2], [50, -1.5, 0], [80, -5.5, 3]]}
+        - {id: jet, kind: plane, color: "#C9D2D8", scale: 1.0,
+           follow: {path: track, keys: [{at: 0, u: 0.12}, {at: 14, u: 0.62}]}}
+      camera:
+        - {at: 0, target: jet, offset: [-9, 3.5, 13], look_offset: [5, -0.5, 0], fov: 40}
+        - {at: 6, target: jet, offset: [-4, 2.5, 15], look_offset: [6, -1, 0], fov: 40}
+        - {at: 12, target: jet, offset: [6, 4, 14], look_offset: [3, -1.5, 0], fov: 42}
+      tags:
+        - {anchor: jet, text: Fuel warning, at: "@warning", until: 6.5, dx: -360, dy: -170}
+        - {anchor: jet, text: Both engines failed, sub: "electronic gauges blank", hot: true, at: "@failed", dx: 160,
+           dy: -190}
+      readouts:
+        - {label: Altitude, decimals: 0, suffix: " ft", at: 0.2,
+           steps: [{at: 0, value: 41000}, {at: "@failed", value: 35000, count: 2.5}]}
+
+  - id: gimli
+    cite: [to_gimli, glider, flight]
+    say: >
+      Winnipeg was too far. Captain Robert Pearson, a glider pilot, turned toward Gimli, a disused military
+      airbase.
+    visual:
+      type: map
+      camera:
+        - {at: 0, center: [-93, 50], zoom: 2.9}
+        - {at: 2.4, center: [-95.6, 50.3], zoom: 12}
+      highlight:
+        - {country: CAN, at: 0}
+      markers:
+        - {point: [-97.14, 49.90], label: Winnipeg, sub: too far, at: "@Winnipeg"}
+        - {point: [-96.99, 50.63], label: "Gimli, Manitoba", sub: disused military airbase, side: left, at: "@Gimli"}
+      routes:
+        - {from: [-93.2, 51.1], to: [-96.99, 50.63], at: "@turned", dur: 1.8, bend: 0.2, label: glide}
+
+  - id: landing
+    cite: [sideslip, touchdown, no_deaths]
+    say: >
+      With no flaps, he side-slipped to lose height and touched down within {800|eight hundred} feet of the runway's
+      start. No one was killed.
+    visual:
+      type: card
+      style: fact
+      kicker: Gimli
+      text: "Down within *800 feet* of the runway's start"
+      sub: "no loss of life"
+      sub_at: "@killed"
+
+  - id: sources
+    say: >
+      Every number here is quoted from the board's report and CBC Archives.
+    hold: 4.5
+    visual:
+      type: sources
