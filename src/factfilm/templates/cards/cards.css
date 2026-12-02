@@ -1,0 +1,55 @@
+#bg { position: absolute; inset: -6%; }
+#bg .blob { position: absolute; border-radius: 50%; filter: blur(9rem); opacity: 0.22; }
+#bg .blob.a { width: 90rem; height: 90rem; left: -10rem; top: -30rem; background: var(--accent); }
+#bg .blob.b { width: 80rem; height: 80rem; right: -14rem; bottom: -34rem; background: var(--second); opacity: 0.18; }
+#bg .grid { position: absolute; inset: 0; opacity: 0.07;
+  background-image: linear-gradient(var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+  background-size: 12rem 12rem; }
+#card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0 14rem 16rem; text-align: center; }
+#card > * { opacity: 0; }
+
+.kicker { font-weight: 800; font-size: 3rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); margin-bottom: 2.6rem; }
+.title { font-family: "Anton"; font-size: 13rem; line-height: 1.02; letter-spacing: 0.01em; text-transform: uppercase; max-width: 160rem;
+  text-shadow: 0 0.6rem 0 rgba(0,0,0,0.35); }
+.title .w { display: inline-block; }
+.sub { font-weight: 600; font-size: 4rem; line-height: 1.3; margin-top: 3rem; max-width: 130rem; opacity: 0.9; }
+
+.number { font-family: "Anton"; font-size: 30rem; line-height: 0.92; letter-spacing: 0.005em; font-variant-numeric: tabular-nums;
+  text-shadow: 0 1rem 0 rgba(0,0,0,0.35); }
+.number .unit { color: var(--accent); }
+.label { font-weight: 800; font-size: 4.4rem; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 2.4rem; }
+.note { font-weight: 600; font-size: 3.2rem; margin-top: 3rem; padding: 1rem 2.6rem 1.2rem; border-radius: 4rem; background: rgba(255,255,255,0.09); }
+
+.quote { position: relative; max-width: 140rem; text-align: left; padding: 5rem 6rem 4.4rem 7rem; background: rgba(8, 11, 20, 0.72);
+  border-left: 1.2rem solid var(--accent); border-radius: 1.4rem; box-shadow: 0 2rem 6rem rgba(0,0,0,0.4); }
+.quote .q { font-weight: 600; font-size: 5.6rem; line-height: 1.24; }
+.quote .q .w { opacity: 0.18; }
+.quote .src { margin-top: 3rem; font-weight: 800; font-size: 2.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--second); }
+
+.list { text-align: left; min-width: 110rem; }
+.list .lt { font-family: "Anton"; font-size: 9rem; text-transform: uppercase; margin-bottom: 3.6rem; letter-spacing: 0.01em; }
+.list .it { display: flex; align-items: center; font-weight: 700; font-size: 5.4rem; line-height: 1.2; margin: 2.2rem 0; opacity: 0; }
+.list .it .k { flex: none; width: 8rem; height: 8rem; margin-right: 3rem; border-radius: 1.2rem; background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-family: "Anton"; font-weight: 400; font-size: 5rem; }
+
+.compare { display: flex; align-items: center; justify-content: center; gap: 5rem; }
+.compare .side { min-width: 56rem; padding: 4.4rem 5rem 4.8rem; border-radius: 2rem; background: rgba(8, 11, 20, 0.7);
+  border-top: 1rem solid var(--second); box-shadow: 0 2rem 6rem rgba(0,0,0,0.35); opacity: 0; }
+.compare .side.r { border-top-color: var(--accent); }
+.compare .side .v { font-family: "Anton"; font-size: 16rem; line-height: 1; }
+.compare .side .l { font-weight: 800; font-size: 3.6rem; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 1.8rem; }
+.compare .side .s { font-weight: 600; font-size: 3rem; margin-top: 1.4rem; opacity: 0.8; }
+.compare .sign { position: relative; font-family: "Anton"; font-size: 14rem; color: var(--accent); opacity: 0; }
+.compare .sign.ne::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.1rem; height: 11rem; background: var(--accent);
+  transform: translate(-50%, -46%) rotate(28deg); border-radius: 0.4rem; }
+
+.fact { max-width: 140rem; }
+.fact .ft { font-family: "Anton"; font-size: 11rem; line-height: 1.04; text-transform: uppercase; }
+.fact .ft .w { display: inline-block; }
+
+.sources { text-align: left; min-width: 120rem; max-width: 150rem; }
+.sources .lt { font-family: "Anton"; font-size: 9rem; text-transform: uppercase; margin-bottom: 3rem; }
+.sources .s { margin: 2.2rem 0; padding-left: 2.4rem; border-left: 0.8rem solid var(--second); opacity: 0; }
+.sources .s .t { font-weight: 800; font-size: 3.8rem; line-height: 1.2; }
+.sources .s .m { font-weight: 600; font-size: 2.6rem; margin-top: 0.6rem; opacity: 0.75; }

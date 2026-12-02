@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" />
+<!-- "Rebuilt in 3D": a three.js scene (MIT, installed through npm and copied in at render time) with tags pinned to 3D
+     points, readouts and captions, drawn by main.js from window.FF.visual as a pure function of time. -->
+<link rel="stylesheet" href="common/ff.css" />
+<script type="importmap">{"imports": {"three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/"}}</script>
+<style>
+  html, body, #root { width: __WIDTH__px; height: __HEIGHT__px; }
+  #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #lines { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  #lines line { stroke: #fff; stroke-width: 0.35rem; stroke-linecap: round; }
+  #lines line.halo { stroke: rgba(0,0,0,0.5); stroke-width: 0.9rem; }
+  #lines circle { fill: #fff; stroke: rgba(0,0,0,0.5); stroke-width: 0.3rem; }
+  #lines g.hot line:not(.halo) { stroke: var(--accent); }
+  #lines g.hot circle { fill: var(--accent); }
+  .tag { position: absolute; white-space: nowrap; font-family: "Anton"; font-size: 4.6rem; line-height: 1.06; letter-spacing: 0.02em;
+    padding: 0.8rem 2.2rem 1rem 1.8rem; border-left: 1rem solid var(--second); background: #FBFAF7; color: #10151C; border-radius: 0.7rem;
+    box-shadow: 0 0.8rem 2.6rem rgba(0,0,0,0.4); opacity: 0; text-transform: uppercase; }
+  .tag.hot { background: var(--accent); color: #fff; border-left-color: rgba(0,0,0,0.35); }
+  .tag .sub { display: block; font-family: "Mont"; font-weight: 800; font-size: 2.3rem; letter-spacing: 0.06em; margin-top: 0.3rem; opacity: 0.8; text-transform: none; }
+  #hud { position: absolute; right: 6rem; top: 5.6rem; text-align: right; }
+  .read { opacity: 0; margin-bottom: 1.4rem; padding: 1rem 2rem 0.6rem; background: rgba(8, 11, 20, 0.6); border-radius: 1rem; }
+  .read .l { font-weight: 800; font-size: 2.6rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .read .v { font-family: "Anton"; font-size: 7.2rem; line-height: 1.05; color: var(--second); font-variant-numeric: tabular-nums; }
+  .read.hot .v { color: var(--accent); }
+  #heading { position: absolute; left: 6rem; top: 13rem; font-family: "Anton"; font-size: 6.4rem; text-transform: uppercase; opacity: 0;
+    text-shadow: 0 0.4rem 0 rgba(0,0,0,0.35), 0 0 2.6rem rgba(0,0,0,0.6); }
+  #note { position: absolute; right: 3.6rem; bottom: 2rem; font-weight: 700; font-size: 2.1rem; letter-spacing: 0.12em; opacity: 0.7; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="__WIDTH__" data-height="__HEIGHT__">
+  <div id="stage" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="0">
+    <canvas id="gl"></canvas>
+    <svg id="lines"></svg>
+    <div id="tags"></div>
+    <div id="hud"></div>
+    <div id="heading"></div>
+    <div id="note"></div>
+  </div>
+</div>
+<script>/*FF_DATA*/ window.FF.defer = true;</script>
+<script src="common/ff.js"></script>
+<script type="module" src="main.js"></script>
+</body></html>

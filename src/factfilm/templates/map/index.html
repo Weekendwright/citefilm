@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" />
+<!-- Animated world map: camera moves, highlighted countries, markers, routes and labels, drawn by map.js from
+     window.FF.visual. Shapes: Natural Earth 1:110m (public domain), world110.js. -->
+<link rel="stylesheet" href="common/ff.css" />
+<style>
+  html, body, #root { width: __WIDTH__px; height: __HEIGHT__px; }
+  #sea { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--second) 14%, var(--bg)) 0%, var(--bg) 75%); }
+  svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+  .land { fill: color-mix(in srgb, var(--ink) 16%, var(--bg)); stroke: color-mix(in srgb, var(--ink) 34%, var(--bg)); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .grat { fill: none; stroke: var(--ink); stroke-opacity: 0.07; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .route { fill: none; stroke-width: 0.6rem; stroke-linecap: round; }
+  .route.dash { stroke-dasharray: 0.1rem 1.6rem; }
+  .pin { position: absolute; width: 0; height: 0; }
+  .pin .dot { position: absolute; left: -1.3rem; top: -1.3rem; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff;
+    border: 0.7rem solid var(--accent); box-shadow: 0 0.4rem 1.6rem rgba(0,0,0,0.5); }
+  .pin .ring { position: absolute; left: -1.2rem; top: -1.2rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 0.35rem solid var(--accent); }
+  .pin .lab { position: absolute; top: -3.4rem; white-space: nowrap; background: rgba(8, 11, 20, 0.86); border: 0.2rem solid rgba(255,255,255,0.14);
+    border-radius: 1.2rem; padding: 0.8rem 1.8rem 1rem; box-shadow: 0 0.8rem 2.4rem rgba(0,0,0,0.45); }
+  .pin .lab.r { left: 2.6rem; } .pin .lab.l { right: 2.6rem; }
+  .pin .lab .t { font-weight: 800; font-size: 3.2rem; letter-spacing: 0.02em; }
+  .pin .lab .s { font-weight: 600; font-size: 2.3rem; opacity: 0.78; margin-top: 0.2rem; }
+  .cname { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-weight: 900; font-size: 3rem; letter-spacing: 0.22em;
+    text-transform: uppercase; text-shadow: 0 0.3rem 1.4rem rgba(0,0,0,0.85); opacity: 0; }
+  .rlab { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-weight: 800; font-size: 2.8rem; padding: 0.6rem 1.6rem 0.8rem;
+    border-radius: 2rem; background: var(--accent); color: #fff; box-shadow: 0 0.8rem 2rem rgba(0,0,0,0.4); opacity: 0; }
+  #title { position: absolute; left: 6rem; bottom: 22rem; font-family: "Anton"; font-size: 8rem; text-transform: uppercase; opacity: 0;
+    text-shadow: 0 0.5rem 0 rgba(0,0,0,0.4), 0 0 3rem rgba(0,0,0,0.6); }
+  #credit { position: absolute; right: 3.6rem; bottom: 2rem; font-weight: 600; font-size: 1.9rem; opacity: 0.55; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="__WIDTH__" data-height="__HEIGHT__">
+  <div id="stage" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="0">
+    <div id="sea"></div>
+    <svg id="map"><g id="cam"><g id="grat"></g><g id="land"></g></g></svg>
+    <svg id="lines"></svg>
+    <div id="pins"></div>
+    <div id="title"></div>
+    <div id="credit">Map data: Natural Earth</div>
+  </div>
+</div>
+<script>/*FF_DATA*/</script>
+<script src="world110.js"></script>
+<script src="common/ff.js"></script>
+<script src="map.js"></script>
+</body></html>

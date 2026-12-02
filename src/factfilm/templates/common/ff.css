@@ -1,0 +1,38 @@
+/* Shared look for every scene page. Sizes are in rem: 1rem = 10 px at 1080p (ff.js scales it with the height).
+   Fonts: Anton and Montserrat, SIL Open Font License 1.1 (see fonts/). */
+@font-face { font-family: "Anton"; src: url("fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "Mont"; src: url("fonts/Montserrat-wght.ttf"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow: hidden; background: var(--bg, #0B1020); }
+#root { position: relative; overflow: hidden; font-family: "Mont", sans-serif; color: var(--ink, #F4F1EA); background: var(--bg); }
+#stage { position: absolute; inset: 0; }
+.ff-over { position: absolute; inset: 0; pointer-events: none; }
+.ff-fade { position: absolute; inset: 0; background: var(--bg); opacity: 0; }
+em { font-style: normal; color: var(--accent); }
+
+/* chapter chip, top left, for the first seconds of a scene that opens a chapter */
+.ff-chapter { position: absolute; left: 6rem; top: 5.6rem; display: flex; align-items: stretch; opacity: 0;
+  font-weight: 800; font-size: 2.6rem; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 0.8rem; overflow: hidden;
+  box-shadow: 0 1rem 3rem rgba(0,0,0,0.35); }
+.ff-chapter .n { background: var(--accent); color: #fff; padding: 0.9rem 1.4rem 0.8rem; font-family: "Anton"; font-weight: 400; letter-spacing: 0.04em; }
+.ff-chapter .t { background: rgba(10, 14, 24, 0.82); padding: 0.9rem 2rem 0.8rem 1.6rem; }
+
+/* captions: word by word, the newest word in the accent colour */
+.ff-captions { position: absolute; left: 50%; transform: translateX(-50%); width: 84%; text-align: center; }
+.ff-captions.bottom { bottom: 7.5rem; }
+.ff-captions.top { top: 7.5rem; }
+.ff-line { display: inline-block; font-weight: 800; font-size: 5.4rem; line-height: 1.18; letter-spacing: 0.005em; }
+.ff-line .w { display: inline-block; margin: 0 0.16em; }
+.ff-line .w.now { color: var(--accent); }
+/* pill and box: each spoken word carries its own piece of the background, so the box grows with the voice and
+   never shows empty space for words not said yet; padding never changes, so nothing moves while it grows */
+.ff-captions.pill .ff-line .w, .ff-captions.box .ff-line .w { margin: 0; padding: 0.6rem 0.2em 0.9rem; }
+.ff-captions.pill .ff-line .w { background: rgba(8, 11, 20, 0.8); }
+.ff-captions.box .ff-line .w { background: #000; padding: 0.4rem 0.2em 0.7rem; }
+.ff-captions.pill .ff-line .w.first, .ff-captions.box .ff-line .w.first { padding-left: 2rem; }
+.ff-captions.pill .ff-line .w.last, .ff-captions.box .ff-line .w.last { padding-right: 2rem; }
+.ff-captions.pill .ff-line .w.first { border-top-left-radius: 1.6rem; border-bottom-left-radius: 1.6rem; }
+.ff-captions.pill .ff-line .w.last { border-top-right-radius: 1.6rem; border-bottom-right-radius: 1.6rem; }
+.ff-captions.plain .ff-line { text-shadow: 0 0.3rem 0 rgba(0,0,0,0.6), 0 0 2.4rem rgba(0,0,0,0.85); }
+.ff-captions.outline .ff-line { -webkit-text-stroke: 0.28rem #000; paint-order: stroke fill; }
+.ff-captions.off { display: none; }
