@@ -14,9 +14,19 @@ from .anchors import TimedWord, iter_at_values, resolve_tree
 from .backends import VoicedLine
 from .captions import CapLine, CapWord, lines, shift
 from .jsontypes import JSONObject, JSONValue
-from .markup import Unit, display_text, norm
+from .markup import Unit, display_text, match_key
 from .spec import Spec
-from .timing import Slot, Span, WordTime, align, clock, timeline, unit_times, voice_word_times
+from .timing import (
+    Slot,
+    Span,
+    WordTime,
+    align,
+    clock,
+    join_number_pieces,
+    timeline,
+    unit_times,
+    voice_word_times,
+)
 
 __all__ = ["Plan", "caption_sync", "heard_spans", "plan", "scene_payload", "script_md", "still_time", "word_clocks"]
 
@@ -41,6 +51,7 @@ def heard_spans(units: Sequence[Unit], heard: Sequence[WordTime]) -> list[Span |
     recogniser writes "forty-nine" as "49": the first written word must appear among the heard words that are not
     matched yet, after the previous match.
     """
+    heard = join_number_pieces(heard)
     spoken = [w for u in units for w in u.spoken]
     spans = align(spoken, heard)
     taken = {s for s in spans if s is not None}
@@ -50,9 +61,10 @@ def heard_spans(units: Sequence[Unit], heard: Sequence[WordTime]) -> list[Span |
         mine = spans[k : k + n]
         if any(s is not None for s in mine):
             after = max(s[0] for s in mine if s is not None)
-        elif (written := u.display.split()) and (key := norm(written[0])):
+        elif (written := u.display.split()) and (key := match_key(written[0])):
             hit = next(
-                (h for h in heard if norm(h.word) == key and h.start >= after and (h.start, h.end) not in taken), None
+                (h for h in heard if match_key(h.word) == key and h.start >= after and (h.start, h.end) not in taken),
+                None,
             )
             if hit is not None:
                 spans[k] = (hit.start, hit.end)
@@ -132,11 +144,30 @@ STILL_AFTER_REVEAL = 2.0
 """Seconds after a scene's last reveal at which its contact-sheet frame is taken (a count or fade has finished)."""
 
 
+QUOTE_START, QUOTE_READ = 0.15, 0.16
+"""A quote card's defaults in ``templates/cards/cards.js``: when it appears, and seconds per word as it is read."""
+
+
+def reading_end(visual: JSONValue) -> float:
+    """Return when a quote card's last word has lit up, in scene seconds (0 for any other visual).
+
+    The card lights its words one by one from ``at + 0.3``, one every ``read`` seconds, each over 0.3 s.
+    """
+    if not isinstance(visual, dict) or visual.get("type") != "card" or visual.get("style") != "quote":
+        return 0.0
+    at, read, text = visual.get("at"), visual.get("read"), visual.get("text")
+    start = float(at) if isinstance(at, (int, float)) else QUOTE_START
+    per = float(read) if isinstance(read, (int, float)) else QUOTE_READ
+    words = len(str(text or "").split())
+    return start + 0.3 + max(0, words - 1) * per + 0.3
+
+
 def still_time(spec: Spec, i: int, p: Plan) -> float:
     """Return the film time of scene ``i``'s contact-sheet frame: after its last reveal, inside the scene."""
     slot = p.slots[i]
     visual = scene_payload(spec, i, p)["visual"]
     reveals = [float(v) for _, v in iter_at_values(visual) if isinstance(v, (int, float))]
+    reveals.append(reading_end(visual))
     t = max(max(reveals, default=0.0) + STILL_AFTER_REVEAL, slot.duration / 2)
     return round(slot.start + max(0.0, min(t, slot.duration - 0.2)), 3)
 

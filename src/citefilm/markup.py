@@ -15,11 +15,12 @@ from dataclasses import dataclass
 
 from .errors import SpecError
 
-__all__ = ["Unit", "display_text", "norm", "parse_say", "tts_text"]
+__all__ = ["Unit", "display_text", "match_key", "norm", "parse_say", "tts_text"]
 
 _TOKEN = re.compile(r"\S*\{[^{}]*\}\S*|\S+")
 _BRACE = re.compile(r"^(\S*?)\{([^{}|]*)\|([^{}]*)\}(\S*)$")
 _NOT_ALNUM = re.compile(r"[^a-z0-9]")
+_TRE = re.compile(r"(?<=[a-z])tre(s?)$")
 
 
 @dataclass(frozen=True)
@@ -89,3 +90,15 @@ def norm(word: str) -> str:
         ('mars', 'its')
     """
     return _NOT_ALNUM.sub("", word.lower())
+
+
+def match_key(word: str) -> str:
+    """Return the form used to match a caption word with a heard word: :func:`norm`, spelling-neutral.
+
+    A recogniser writes American spellings, so British "-tre" endings compare as "-ter".
+
+    Example:
+        >>> match_key("litres."), match_key("Kilometres"), match_key("centre")
+        ('liters', 'kilometers', 'center')
+    """
+    return _TRE.sub(r"ter\1", norm(word))

@@ -146,3 +146,22 @@ def test_length_problem_and_clock():
     assert timing.length_problem(100, 20, 90) == "too long: 100.0 s > 90 s"
     assert timing.length_problem(50, 20, 90) is None
     assert (timing.clock(0), timing.clock(65.4), timing.clock(3723)) == ("0:00", "1:05", "1:02:03")
+
+
+def test_split_numbers_from_a_recogniser_are_joined():
+    heard = [
+        WordTime("7", 0.0, 0.3),
+        WordTime(" ,682", 0.3, 0.6),
+        WordTime("litres", 0.6, 0.9),
+        WordTime("1", 1.0, 1.1),
+        WordTime(".77", 1.1, 1.4),
+        WordTime(".", 1.4, 1.5),
+    ]
+    joined = timing.join_number_pieces(heard)
+    assert [w.word for w in joined] == ["7,682", "litres", "1.77", "."]
+    assert (joined[0].start, joined[0].end) == (0.0, 0.6)
+
+
+def test_british_and_american_spellings_align():
+    heard = [WordTime("7,682", 0.0, 0.6), WordTime("liters", 0.6, 0.9)]
+    assert timing.align(["7,682", "litres."], heard) == [(0.0, 0.6), (0.6, 0.9)]

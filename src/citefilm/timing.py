@@ -9,10 +9,11 @@ a little, but it never leads the voice.
 from __future__ import annotations
 
 import difflib
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from .markup import norm
+from .markup import match_key
 
 __all__ = [
     "Slot",
@@ -21,6 +22,7 @@ __all__ = [
     "align",
     "clock",
     "fill_gaps",
+    "join_number_pieces",
     "length_problem",
     "timeline",
     "unit_times",
@@ -104,20 +106,42 @@ def timeline(
 def align(spoken: Sequence[str], heard: Sequence[WordTime]) -> list[Span | None]:
     """Match each spoken word to a heard word.
 
-    Matching compares :func:`~citefilm.markup.norm` forms with difflib's matching blocks, so one missing or extra
+    Matching compares :func:`~citefilm.markup.match_key` forms with difflib's matching blocks, so one missing or extra
     word never shifts the rest.
 
     Returns:
         For each spoken word, the (start, end) of its heard word, or ``None`` when it was not heard.
     """
-    a = [norm(w) for w in spoken]
-    b = [norm(h.word) for h in heard]
+    a = [match_key(w) for w in spoken]
+    b = [match_key(h.word) for h in heard]
     out: list[Span | None] = [None] * len(spoken)
     for blk in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_matching_blocks():
         for k in range(blk.size):
             i, j = blk.a + k, blk.b + k
             if a[i]:
                 out[i] = (heard[j].start, heard[j].end)
+    return out
+
+
+_NUMBER_PIECE = re.compile(r"^[.,]\d")
+
+
+def join_number_pieces(heard: Sequence[WordTime]) -> list[WordTime]:
+    """Join numbers a recogniser split into pieces back into one word.
+
+    Some recognisers report "7,682" as "7" + ",682" and "1.77" as "1" + ".77".
+
+    Example:
+        >>> [w.word for w in join_number_pieces([WordTime("7", 0, 1), WordTime(",682", 1, 2), WordTime("L", 2, 3)])]
+        ['7,682', 'L']
+    """
+    out: list[WordTime] = []
+    for h in heard:
+        word = h.word.strip()
+        if out and _NUMBER_PIECE.match(word) and out[-1].word[-1:].isdigit():
+            out[-1] = WordTime(out[-1].word + word, out[-1].start, h.end)
+        else:
+            out.append(WordTime(word, h.start, h.end))
     return out
 
 

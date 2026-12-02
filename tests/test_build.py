@@ -15,7 +15,7 @@ from citefilm.config import load_settings
 from citefilm.errors import FactCheckError, SpecError, ToolError
 from citefilm.ffmpeg import probe
 from citefilm.markup import parse_say
-from citefilm.plan import caption_sync, heard_spans, plan, scene_payload, script_md, still_time
+from citefilm.plan import caption_sync, heard_spans, plan, reading_end, scene_payload, script_md, still_time
 from citefilm.spec import load_spec, parse_spec
 from citefilm.timing import WordTime
 from tests.conftest import EXAMPLE, FakeAligner, FakeNarrator, FakeRenderer, fake_voiced, needs_ffmpeg
@@ -168,6 +168,14 @@ def test_contact_frames_come_after_the_last_reveal():
     )
 
 
+def test_quote_cards_are_shot_after_the_last_word_lights_up():
+    quote = {"type": "card", "style": "quote", "text": "one two three four five", "at": 1.0}
+    assert reading_end(quote) == pytest.approx(1.0 + 0.3 + 4 * 0.16 + 0.3)
+    assert reading_end({**quote, "read": 0.5, "at": None}) == pytest.approx(0.15 + 0.3 + 4 * 0.5 + 0.3)
+    assert reading_end({"type": "card", "style": "fact", "text": "a b c"}) == 0.0
+    assert reading_end("not a visual") == 0.0
+
+
 def test_build_stops_on_fact_check_errors(base, tmp_path, narrator):
     base["scenes"][0]["visual"]["value"] = 77
     spec = parse_spec(base)
@@ -202,3 +210,14 @@ def test_numbers_heard_as_digits_still_match():
     assert spans[2] == (0.3, 0.8)  # "forty nine" was written "49" by the recogniser
     assert spans[3] is None  # the second spoken word of the number has no time of its own
     assert spans[4] == (0.8, 1.2)
+
+
+def test_numbers_split_by_the_recogniser_still_match():
+    units = parse_say("The sticks showed {7,682|seven thousand six hundred eighty-two} litres.")
+    heard = [
+        WordTime(w, i * 0.4, i * 0.4 + 0.3) for i, w in enumerate(["The", "sticks", "showed", "7", ",682", "liters."])
+    ]
+    spans = heard_spans(units, heard)
+    assert spans[0] is not None
+    assert spans[3] == pytest.approx((1.2, 1.9))  # "7" + ",682", heard as one word
+    assert spans[-1] == pytest.approx((2.0, 2.3))  # "litres." heard as "liters."
