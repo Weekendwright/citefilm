@@ -7,13 +7,16 @@ repos:
     rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0  # pragma: allowlist secret
     hooks:
       - id: end-of-file-fixer
+        exclude: ^src/citefilm/templates/common/fonts/OFL-   # licence texts stay byte for byte as published
       - id: trailing-whitespace
+        exclude: ^src/citefilm/templates/common/fonts/OFL-
       - id: check-yaml
       - id: check-toml
       - id: check-json
         exclude: ^schema/
       - id: check-added-large-files
         args: [--maxkb=1024]
+        exclude: ^docs/media/hero\.webp$   # the README's preview clip (under 8 MB); every other file stays under 1 MB
       - id: check-merge-conflict
       - id: mixed-line-ending
         args: [--fix=lf]

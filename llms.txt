@@ -12,7 +12,7 @@ CLI: `citefilm build|validate|doctor|speed|agents|runtime|schema`, each with `--
 
 ## Docs
 
-- [README](README.md): what it does, quickstart, limits, FAQ
+- [README](README.md): what it does, example films, install, first film, limits, FAQ
 - [AGENTS.md](AGENTS.md): repository map, exact commands, conventions, adding scene types and backends
 - [Spec format](docs/spec.md): every top-level field, narration markup, anchors, sources and facts, outputs
 - [Scene types](docs/scenes.md): card, map, rebuild3d and sources fields
@@ -23,7 +23,9 @@ CLI: `citefilm build|validate|doctor|speed|agents|runtime|schema`, each with `--
 
 ## Examples
 
-- [Mars Climate Orbiter](examples/mars-climate-orbiter/spec.yaml): a complete 89-second spec with every scene type
+- [Mars Climate Orbiter](examples/mars-climate-orbiter/spec.yaml): an 89-second spec with every scene type, from a NASA report
+- [Gimli Glider](examples/gimli-glider/spec.yaml): 86 seconds; two maps, a list of arithmetic, an airliner in 3D
+- [Point Nemo](examples/point-nemo/spec.yaml): 69 seconds; maps with routes and markers, a globe with an orbit, a British voice
 
 ## Claude Code plugin
 

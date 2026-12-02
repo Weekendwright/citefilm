@@ -46,6 +46,9 @@ themselves.
 Development tools (pytest, pytest-cov, hypothesis, mypy, ruff, jsonschema, types-PyYAML) are used only to work on
 the code and are not installed with the package.
 
+Build tools (hatchling, MIT; hatch-fancy-pypi-readme, MIT, which points the README's images and links at GitHub for
+the PyPI page) run only when the package is built and are not installed with it.
+
 ## Python extras (`pip install 'citefilm[...]'`)
 
 | Extra | Packages | Licences |
@@ -66,7 +69,15 @@ worker process. If you redistribute a bundle that includes them, their licences 
 | Kokoro-82M (`hexgrad/Kokoro-82M`, or the `mlx-community/Kokoro-82M-bf16` conversion) | Apache-2.0 |
 | Whisper large-v3-turbo / small.en (optional word clock) | MIT |
 
-## Data in the example
+## Data in the examples
 
-The Mars Climate Orbiter example quotes the NASA Mars Climate Orbiter Mishap Investigation Board Phase I Report
-(1999) and NASA's mission page. Works of the US government are not subject to copyright in the United States.
+- **Mars Climate Orbiter** quotes the NASA Mars Climate Orbiter Mishap Investigation Board Phase I Report (1999) and
+  NASA's mission page.
+- **Point Nemo** quotes NOAA's National Ocean Service, NASA Earth Observatory, NASA's station facts and history pages,
+  and NASA's International Space Station Transition Report (2022).
+- **Gimli Glider** quotes short passages from the Final Report of the Board of Inquiry into the Air Canada 767
+  incident at Gimli (Government of Canada, 1985) and a CBC Archives page, each with its source and page.
+
+Works of the US government are not subject to copyright in the United States. The Gimli Glider spec quotes a few
+sentences for the purpose of citation; it does not copy the report. The films in `docs/media/` (a preview clip and
+three stills) were made by citefilm from these specs and are covered by the project's licence.

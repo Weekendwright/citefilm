@@ -1,32 +1,108 @@
 # citefilm
 
-**Turn a topic into a narrated explainer video on your own computer, with every number on screen backed by a quoted
-source.**
+**Explainer videos where every number on screen is quoted from a source.**
+
+citefilm turns one YAML file (scenes, narration, sources, and the exact quote behind each fact) into a narrated MP4,
+rendered on your own computer: a local voice, captions synced word by word, maps, fact cards and 3D scenes. If a
+number on screen is not in a quote that the scene cites, it will not render. Use it from the command line, or let
+Claude Code research, write and render a film with the bundled plugin.
 
 [![CI](https://github.com/Weekendwright/citefilm/actions/workflows/ci.yml/badge.svg)](https://github.com/Weekendwright/citefilm/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Python 3.10-3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)
 
-![One frame from each scene of the example film](examples/mars-climate-orbiter/preview.jpg)
+<p align="center">
+  <img src="docs/media/hero.webp" width="100%" alt="23 seconds of the Point Nemo example film: a map of the South Pacific draws routes from Point Nemo to the three nearest islands under the title About 2,688 km to the nearest land, then a 3D globe shows the space station passing overhead, about 400 km up, with word-synced captions.">
+</p>
+<p align="center"><sub>23 seconds of <a href="examples/point-nemo">Point Nemo</a>, muted here (the film is narrated).
+Rendered from <a href="examples/point-nemo/spec.yaml">one YAML file</a> with 9 facts quoted from NOAA and NASA.</sub></p>
 
-*The example film: why NASA lost the Mars Climate Orbiter in 1999, told from the investigation board's report
-(89 s, 10 scenes, 5 chapters). Its spec is [`examples/mars-climate-orbiter/spec.yaml`](examples/mars-climate-orbiter/spec.yaml).*
+## Three example films
 
-## Quickstart
+Each one is a single spec in [`examples/`](examples/), rendered by citefilm with nothing edited by hand.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="examples/mars-climate-orbiter"><!-- YT:mars --><img src="docs/media/mars-climate-orbiter.jpg" alt="The Mars Climate Orbiter film: a 3D Mars with the planned and actual approach paths, 226 km planned, 80 km limit, about 170 km lower"></a><br>
+      <b>The Mars Climate Orbiter</b> · 89 s<br>
+      One file in pound-seconds, not newton-seconds, and a spacecraft lost at Mars (NASA's investigation board).
+    </td>
+    <td width="33%" valign="top">
+      <a href="examples/gimli-glider"><!-- YT:gimli --><img src="docs/media/gimli-glider.jpg" alt="The Gimli Glider film: a map of Canada with Flight 143's route from Montreal by way of Ottawa toward Edmonton"></a><br>
+      <b>The Gimli Glider</b> · 86 s<br>
+      A 767 fuelled in pounds instead of kilograms runs dry at 41,000 feet (Canada's Board of Inquiry).
+    </td>
+    <td width="33%" valign="top">
+      <a href="examples/point-nemo"><!-- YT:nemo --><img src="docs/media/point-nemo.jpg" alt="The Point Nemo film: a 3D globe with the space station's orbit passing over Point Nemo, nearest land 2,688 km, space station 400 km up"></a><br>
+      <b>Point Nemo</b> · 69 s<br>
+      The spot in the ocean farthest from land, and why spacecraft are brought down near it (NOAA, NASA).
+    </td>
+  </tr>
+</table>
+
+## Install in 3 commands
 
 Needs [uv](https://docs.astral.sh/uv/), Node.js 22+, FFmpeg and `make`, on an Apple Silicon Mac or Linux
-(see [Requirements](#requirements-and-speed)).
+([requirements](#requirements-and-speed)).
 
 ```bash
 git clone https://github.com/Weekendwright/citefilm && cd citefilm
-make setup                                                         # Python env + voice, render runtime, headless Chrome
-uv run citefilm build examples/mars-climate-orbiter/spec.yaml      # → out/mars-climate-orbiter/mars-climate-orbiter.mp4
+make setup                                           # Python env with a local voice, render runtime, headless Chrome
+uv run citefilm build examples/point-nemo/spec.yaml  # → out/point-nemo/point-nemo.mp4
 ```
 
 `make setup` installs the Python environment with a voice backend, runs `citefilm runtime install` (the pinned
-HyperFrames and three.js, plus a headless Chrome) and ends with `citefilm doctor`, which lists anything still missing
-and the command that installs it. The first build downloads the voice model (a few hundred MB). The package is not
-on PyPI yet; until it is, install from a clone as above.
+HyperFrames and three.js, plus a headless Chrome) and ends with `citefilm doctor`, which names anything still missing
+and the command that installs it. The first build downloads the voice model (a few hundred MB). On an Apple Silicon
+laptop the 69-second Point Nemo film then renders in about 40 seconds. The package is not on PyPI yet;
+until it is, install from a clone as above.
+
+## Make your first film
+
+**With Claude Code.** Put the clone's `citefilm` on your PATH (it keeps using the locked environment), then add the
+plugin:
+
+```bash
+ln -s "$PWD/.venv/bin/citefilm" ~/.local/bin/citefilm   # any folder on your PATH
+```
+
+```text
+/plugin marketplace add Weekendwright/citefilm
+/plugin install citefilm@citefilm
+```
+
+Then ask, in plain words:
+
+```text
+Make a 60-second explainer about the first transatlantic telegraph cable (1858), from primary sources.
+```
+
+The `make-explainer` skill gathers primary sources, builds a fact table with exact quotes, writes the narration,
+plans the scenes, runs the fact check and renders the film. The other skills are `fact-check`, `add-scene` and
+`render`. The CLI itself needs no account or API key; the plugin uses your Claude Code session.
+
+**By hand.** Copy an example, edit the YAML (the [JSON Schema](schema/spec.schema.json) gives your editor
+autocomplete), then check and render it:
+
+```bash
+uv run citefilm validate my-film/spec.yaml   # schema + fact check; prints the estimated length
+uv run citefilm build my-film/spec.yaml      # → out/<slug>/ with the mp4, captions.srt, chapters.txt, sources.md
+```
+
+## What it can't do (yet)
+
+- **English only.** Narration uses Kokoro's American and British English voices.
+- **Apple Silicon or Linux for narration.** Windows through WSL may work but is untested; an Intel Mac can validate
+  specs but has no supported voice backend.
+- **A fixed scene vocabulary:** fact cards, a world map and simple 3D shapes. No photos, footage or illustrations,
+  and the 3D scenes are schematic, not realistic.
+- **A coarse map.** Natural Earth 1:110m: no small islands (they appear as markers), no lakes, rivers or streets.
+- **A mechanical fact check.** It checks numbers written with digits against the quotes your spec cites. It never
+  opens the sources: whether a quote really appears in its source, spelled-out numbers and wording are for the
+  `fact-check` skill and for you.
+- **Layouts tuned for 16:9.** Other frame sizes render, but the layouts are not tuned for them yet.
+- **No music or sound effects bundled.** You can add your own music file (see [docs/spec.md](docs/spec.md)).
 
 ## How it works
 
@@ -64,22 +140,7 @@ short video by a headless browser, then joined into one MP4.
 - **A Claude Code plugin** with skills for the whole job (topic → research → script → scenes → fact check → render)
   and four helper agents whose speed you choose.
 
-## Use it from Claude Code
-
-After `make setup`, put the clone's `citefilm` on your PATH (it keeps using the locked environment), then add the
-plugin:
-
-```bash
-ln -s "$PWD/.venv/bin/citefilm" ~/.local/bin/citefilm      # any folder on your PATH
-claude plugin marketplace add Weekendwright/citefilm         # in a session: /plugin marketplace add Weekendwright/citefilm
-claude plugin install citefilm@citefilm                      # in a session: /plugin install citefilm@citefilm
-```
-
-Then ask: *"Make a 60-second explainer about the Gimli Glider fuel error."* The `make-explainer` skill researches
-primary sources, builds a fact table with exact quotes, writes the script, plans the scenes, fact-checks the spec and
-renders the film. The other skills are `fact-check`, `add-scene` and `render`.
-
-### Speed modes
+## Speed modes
 
 One setting trades speed and cost against quality, for the helper agents and for the render:
 
@@ -134,25 +195,23 @@ Every command takes `--json` for machine-readable output, `-v` and `-q`. Exit co
 
 | | |
 |---|---|
-| OS | macOS on Apple Silicon, or Linux (x86-64 or ARM64). Windows through WSL may work but is not tested. Intel Macs can validate specs, but no supported voice backend runs there. |
+| OS | macOS 14 or later on Apple Silicon, or Linux (x86-64 or ARM64). Windows through WSL may work but is not tested. Intel Macs can validate specs, but no supported voice backend runs there. |
 | Python | 3.10-3.13 for the tool (uv installs it). The voice needs 3.11-3.13 on Apple Silicon (MLX) or 3.10-3.12 on Linux (Kokoro on PyTorch); `make setup` uses 3.12. With another Python, point the `voice_python` setting at an environment that has a voice backend. |
 | Other | Node.js 22+, FFmpeg; HyperFrames downloads its own headless Chrome |
 | Memory | about 0.5-1.5 GB per parallel render worker (default: a quarter of your CPU cores, at most 4) |
 | Disk | a few hundred MB for the voice model; 0.5-1.6 GB more for the optional recogniser |
 
-On an Apple Silicon laptop the 89-second example renders at 1920x1080 in about a minute with 4 workers. On a CPU-only
-Linux machine expect several minutes. 3D scenes are the slowest.
+Cold renders (empty cache, voice and word clocks included) of the three examples at 1920x1080, 30 fps, with 4 render
+workers on an Apple Silicon laptop:
 
-## Limits
+| Film | Length | Scenes | Render time |
+|---|---|---|---|
+| [Mars Climate Orbiter](examples/mars-climate-orbiter) | 89 s | 10 (2 in 3D) | 56 s |
+| [Gimli Glider](examples/gimli-glider) | 86 s | 10 (1 in 3D) | 48 s |
+| [Point Nemo](examples/point-nemo) | 69 s | 7 (2 in 3D) | 37 s |
 
-- English narration only (Kokoro's American and British English voices).
-- Narration runs on Apple Silicon Macs and Linux only (see Requirements).
-- The scene vocabulary is fixed: cards, a world map and simple 3D shapes. 3D scenes are schematic, not realistic.
-- The world map is Natural Earth 1:110m, so very small countries and islands are missing.
-- The mechanical fact check covers numbers written with digits: each must appear in the quote of a cited fact, and
-  the build refuses to render otherwise. It never opens the sources: whether a quote really appears in its source,
-  spelled-out numbers and wording are checked by the `fact-check` skill and by you.
-- No music is bundled. You can add your own file (see [docs/spec.md](docs/spec.md)).
+On a CPU-only Linux machine expect several minutes. 3D scenes are the slowest. A re-render after a change only
+renders the scenes that changed.
 
 ## FAQ
 

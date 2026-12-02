@@ -10,12 +10,12 @@ The result is a folder with `spec.yaml` (the whole film as data) and, after rend
 captions, chapters, `sources.md` and a contact sheet. Every number a viewer reads must come from a fact with a
 source and an exact quote. Field reference: `${CLAUDE_PLUGIN_ROOT}/docs/spec.md` and
 `${CLAUDE_PLUGIN_ROOT}/docs/scenes.md`; sourcing and reading PDFs: `${CLAUDE_PLUGIN_ROOT}/docs/sources.md`; a complete
-example: `${CLAUDE_PLUGIN_ROOT}/examples/mars-climate-orbiter/spec.yaml`.
+examples: `${CLAUDE_PLUGIN_ROOT}/examples/*/spec.yaml` (Mars Climate Orbiter, Gimli Glider, Point Nemo).
 
 ## 0. Setup
 
 1. Run `citefilm --version`. If the command is not found, the tool is not installed: show the user the
-   "Quickstart" and "Use it from Claude Code" sections of `${CLAUDE_PLUGIN_ROOT}/README.md` and stop.
+   "Install in 3 commands" and "Make your first film" sections of `${CLAUDE_PLUGIN_ROOT}/README.md` and stop.
 2. Run `citefilm doctor`. If it prints `XX` lines, show the user the install line under each and stop until they
    are fixed (the `--` lines are optional).
 3. Run `citefilm agents --json`. It names the model of each helper agent under the user's speed setting. When you
