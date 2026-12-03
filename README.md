@@ -55,8 +55,7 @@ uv run citefilm build examples/point-nemo/spec.yaml  # → out/point-nemo/point-
 `make setup` installs the Python environment with a voice backend, runs `citefilm runtime install` (the pinned
 HyperFrames and three.js, plus a headless Chrome) and ends with `citefilm doctor`, which names anything still missing
 and the command that installs it. The first build downloads the voice model (a few hundred MB). On an Apple Silicon
-laptop the 69-second Point Nemo film then renders in about 40 seconds. The package is not on PyPI yet;
-until it is, install from a clone as above.
+laptop the 69-second Point Nemo film then renders in about 40 seconds. Install it with `pip install citefilm` (or `uv tool install citefilm`).
 
 ## Make your first film
 
