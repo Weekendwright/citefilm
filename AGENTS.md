@@ -40,8 +40,8 @@ src/citefilm/
 tests/            pytest; golden/ holds expected captions, chapters and script
 schema/           spec.schema.json (generated; never edit by hand)
 examples/         example films: spec.yaml + README.md each (tests/test_examples.py keeps them valid)
-docs/media/       README images: hero.webp (the preview clip) and one thumbnail per example
-plugin/           the Claude Code plugin: .claude-plugin/plugin.json + icon.png, skills/, agents/, README.md, LICENSE
+docs/media/       README images: hero.webp (the preview clip), one thumbnail per example, plugin-icon.png
+plugin/           the Claude Code plugin: .claude-plugin/plugin.json, skills/, agents/, README.md, LICENSE
 .claude-plugin/   marketplace.json only (its plugin's source is ./plugin)
 scripts/          rename.py (rename the project), check_hygiene.py (leak guard), make_world.py (map data)
 docs/             spec.md, scenes.md, sources.md, cli.md, settings.md
@@ -82,9 +82,10 @@ claude --plugin-dir ./plugin   # try the plugin from this clone
 - Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `ci:`, `build:`, `refactor:`).
 - The project name lives in `src/citefilm/names.py`, `pyproject.toml`, `plugin/.claude-plugin/plugin.json` and
   `.claude-plugin/marketplace.json`; `scripts/rename.sh NEWNAME` renames everything.
-- `plugin/` is what the Claude plugin directory reads, so it holds text only: Markdown, the JSON manifest, the icon
-  and the licence. Code goes in fenced blocks, `@` only inside backticks, no `#!`, no environment variables, and no
-  install or download commands (link to the tool's own install page instead). `tests/test_plugin.py` enforces it.
+- `plugin/` is what the Claude plugin directory reads, so it holds text only: Markdown, the JSON manifest and the
+  licence. The directory refuses images it cannot check, so the listing icon lives at `docs/media/plugin-icon.png`.
+  Code goes in fenced blocks, `@` only inside backticks, no `#!`, no environment variables, and no install or
+  download commands (link to the tool's own install page instead). `tests/test_plugin.py` enforces it.
   The plugin version (`plugin/.claude-plugin/plugin.json` and the marketplace entry) shares the package's minor
   version and gets its own patch releases.
 

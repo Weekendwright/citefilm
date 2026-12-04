@@ -20,9 +20,10 @@ SKILLS = sorted((PLUGIN_DIR / "skills").glob("*/SKILL.md"))
 AGENTS = sorted((PLUGIN_DIR / "agents").glob("*.md"))
 KNOWN_TOOLS = {"Read", "Write", "Edit", "Bash", "Glob", "Grep", "WebSearch", "WebFetch"}
 
-# The Claude plugin directory accepts only Markdown, text, JSON, YAML and images from an unverified organization,
-# reads every file of the submitted folder, and refuses the ones that look runnable.
-PLUGIN_FILES = {".claude-plugin/plugin.json", ".claude-plugin/icon.png", "README.md", "LICENSE"}
+# The Claude plugin directory accepts only Markdown, text, JSON and YAML from an unverified organization, reads
+# every file of the submitted folder, and refuses the ones that look runnable or that it cannot check (images and
+# fonts included). The listing icon lives at docs/media/plugin-icon.png, outside the plugin.
+PLUGIN_FILES = {".claude-plugin/plugin.json", "README.md", "LICENSE"}
 PLUGIN_FILE = re.compile(r"^(?:skills/[a-z0-9-]+/SKILL\.md|agents/[a-z0-9-]+\.md)$")
 IMAGES = (".png", ".jpg", ".jpeg")
 TEXT_LIMIT = 500 * 1024
