@@ -61,8 +61,7 @@ scan: ## secret + privacy scan of the files and the whole git history
 	uvx pre-commit run gitleaks --all-files
 
 plugin-check: ## validate the Claude Code plugin (plugin/) and the marketplace (needs the claude CLI)
-	claude plugin validate plugin --strict --profile directory
-	claude plugin validate . --strict
+	uv run python -m scripts.plugin_check
 
 openai-plugin: ## package plugin/ for OpenAI's plugin directory (ChatGPT, Codex) as dist/*.zip and check it
 	uv run python -m scripts.build_openai_plugin $(if $(shell command -v codex),--try-codex)
