@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `PRIVACY.md`: what stays on your computer and when citefilm uses the network. The plugin manifest now names
+  its documentation, support and privacy links.
+
 ### Changed
 - Code scanning now runs only through GitHub's CodeQL default setup, which the organisation enables for its public
   repositories. The repository's own CodeQL workflow is removed: with both active, GitHub refused the workflow's

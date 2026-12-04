@@ -1,5 +1,6 @@
 {
   "name": "citefilm",
+  "displayName": "citefilm",
   "version": "0.1.1",
   "description": "Sourced explainer videos with Claude Code: research, a fact table with exact quotes, a script, maps, fact cards and 3D scenes, rendered on your own computer with a local voice and word-synced captions.",
   "author": {
@@ -9,6 +10,18 @@
   },
   "homepage": "https://github.com/Weekendwright/citefilm",
   "repository": "https://github.com/Weekendwright/citefilm",
+  "documentationUrl": "https://github.com/Weekendwright/citefilm#readme",
+  "supportUrl": "https://github.com/Weekendwright/citefilm/issues",
+  "privacyPolicyUrl": "https://github.com/Weekendwright/citefilm/blob/main/PRIVACY.md",
   "license": "Apache-2.0",
-  "keywords": ["video", "explainer", "documentary", "captions", "maps", "3d", "fact-check", "text-to-speech"]
+  "keywords": [
+    "video",
+    "explainer",
+    "documentary",
+    "captions",
+    "maps",
+    "3d",
+    "fact-check",
+    "text-to-speech"
+  ]
 }
