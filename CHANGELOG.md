@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- A one-page project website, `docs/index.html`, served by GitHub Pages from `docs/`.
 - README badges for PyPI and the Product Hunt launch.
 - `make openai-plugin` packages the plugin for OpenAI's plugin directory (ChatGPT and Codex) as
   `dist/citefilm-openai-plugin.zip`. The build converts a copy of `plugin/`: the four helper agents become skills,

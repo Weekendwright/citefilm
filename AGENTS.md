@@ -46,7 +46,8 @@ plugin/           the Claude Code plugin: .claude-plugin/plugin.json, skills/, a
 scripts/          rename.py (rename the project), check_hygiene.py (leak guard), make_world.py (map data),
                   build_openai_plugin.py + openai_plugin_check.py (plugin/ packaged for OpenAI's plugin directory)
 dist/             build output, never committed: the OpenAI plugin ZIP
-docs/             spec.md, scenes.md, sources.md, cli.md, settings.md
+docs/             spec.md, scenes.md, sources.md, cli.md, settings.md; index.html is the project website
+                  (GitHub Pages serves docs/; .nojekyll keeps the Markdown files as they are)
 ```
 
 ## Commands

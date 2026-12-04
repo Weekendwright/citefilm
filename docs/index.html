@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>citefilm: explainer videos where every number is quoted from a source</title>
+<meta name="description" content="Open-source CLI and Claude Code plugin. One YAML file in, a narrated explainer video out, rendered on your own computer. A number on screen that is not in a cited quote will not render.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="citefilm: explainer videos where every number is quoted from a source">
+<meta property="og:description" content="One YAML file in, a narrated explainer video out, rendered on your own computer. A number on screen that is not in a cited quote will not render.">
+<meta property="og:image" content="https://weekendwright.github.io/citefilm/media/mars-climate-orbiter.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/plugin-icon.png">
+<style>
+:root {
+  --ink: #0b1020; --ink-2: #161c31; --paper: #f4f1ea; --paper-2: #ebe6da; --coral: #ff6a3d; --muted: #5d6170;
+  --line: #d9d3c4; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--sans); }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+code, pre { font-family: var(--mono); }
+
+/* header + hero (dark) */
+.top { background: var(--ink); color: var(--paper); }
+nav { display: flex; align-items: center; gap: 24px; padding: 20px 0; font-size: 15px; }
+nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; }
+nav .brand img { width: 28px; height: 28px; border-radius: 6px; }
+nav .links { margin-left: auto; display: flex; gap: 20px; }
+nav .links a { text-decoration: none; opacity: .8; }
+nav .links a:hover { opacity: 1; color: var(--coral); }
+.hero { display: grid; grid-template-columns: 1fr; gap: 40px; padding: 48px 0 72px; }
+.hero > *, .rule > *, .films > *, .feats > *, .install > * { min-width: 0; }
+.eyebrow { font: 600 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--coral); }
+h1 { font: 600 clamp(36px, 5.4vw, 60px)/1.08 var(--serif); margin: 14px 0 20px; letter-spacing: -.01em; max-width: 17ch; }
+h1 em { font-style: normal; color: var(--coral); }
+.lede { font-size: 19px; color: #c9ccd6; max-width: 62ch; margin: 0 0 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 8px; font-weight: 600;
+  text-decoration: none; border: 1.5px solid var(--coral); }
+.btn.primary { background: var(--coral); color: var(--ink); }
+.btn.primary:hover { background: #ff8460; }
+.pip { font: 15px var(--mono); color: var(--paper); background: var(--ink-2); border: 1.5px solid #2a3150;
+  padding: 11px 16px; border-radius: 8px; cursor: copy; }
+.pip:hover { border-color: var(--coral); }
+.film { margin: 0; }
+.film img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid #2a3150; }
+.film figcaption { font-size: 14px; color: #9ea3b3; margin-top: 10px; }
+
+/* sections (paper) */
+section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+h2 { font: 600 clamp(28px, 3.6vw, 40px)/1.15 var(--serif); margin: 10px 0 16px; max-width: 24ch; }
+.sub { color: var(--muted); max-width: 64ch; margin: 0 0 36px; }
+.rule { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.panel { background: var(--ink); color: #dfe2ea; border-radius: 10px; padding: 20px 22px; overflow-x: auto; }
+.panel h3 { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #8e94a8; margin: 0 0 14px; }
+.panel pre { margin: 0; font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+.k { color: #8fb3ff; } .s { color: #ffd2a8; } .hl { background: var(--coral); color: var(--ink); padding: 0 3px; border-radius: 3px; }
+.err { color: #ff8f73; } .dim { color: #8e94a8; }
+.note { margin-top: 18px; font-size: 15px; color: var(--muted); }
+
+.films { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; height: auto; display: block; }
+.card div { padding: 16px 18px 18px; }
+.card h3 { margin: 0 0 6px; font: 600 20px/1.25 var(--serif); }
+.card p { margin: 0 0 12px; font-size: 15px; color: var(--muted); }
+.card .meta { font: 13px var(--mono); }
+.card .meta a { color: var(--coral); font-weight: 600; text-decoration: none; margin-right: 14px; }
+
+.feats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
+.feat h3 { margin: 0 0 6px; font-size: 18px; }
+.feat h3::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--coral);
+  border-radius: 2px; margin-right: 10px; vertical-align: 1px; }
+.feat p { margin: 0; color: var(--muted); font-size: 16px; }
+
+.install { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; }
+.limits ul { margin: 0; padding-left: 20px; color: var(--muted); }
+.limits li { margin-bottom: 8px; }
+
+footer { padding: 40px 0 56px; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+footer a { text-decoration: none; } footer a:hover { color: var(--coral); }
+
+@media (max-width: 860px) {
+  .rule, .install, .feats { grid-template-columns: 1fr; }
+  .films { grid-template-columns: 1fr; }
+  nav .links a.hide-sm { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="./"><img src="media/plugin-icon.png" alt="">citefilm</a>
+      <div class="links">
+        <a href="#films">Films</a>
+        <a class="hide-sm" href="#install">Install</a>
+        <a class="hide-sm" href="https://github.com/Weekendwright/citefilm/tree/main/docs">Docs</a>
+        <a href="https://github.com/Weekendwright/citefilm">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Open source · Apache-2.0 · on PyPI</div>
+        <h1>Explainer videos where every <em>number</em> on screen is quoted from a source.</h1>
+        <p class="lede">citefilm turns one YAML file (scenes, narration, sources, and the exact quote behind each fact) into a
+          narrated MP4, rendered on your own computer. If a number on screen is not in a quote that the scene cites, it will
+          not render. Use it from the command line, or let Claude Code research, write and render a film with the bundled
+          plugin.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/Weekendwright/citefilm">View on GitHub</a>
+          <button class="pip" type="button" id="pip" title="Copy to clipboard">pip install citefilm</button>
+        </div>
+      </div>
+      <figure class="film">
+        <img src="media/hero.webp" width="1280" height="720" loading="eager"
+          alt="23 seconds of the Point Nemo example film: a map of the South Pacific draws routes from Point Nemo to the three nearest islands, then a 3D globe shows the space station passing overhead, about 400 km up, with word-synced captions.">
+        <figcaption>23 seconds of the Point Nemo example, muted here (the film is narrated). Rendered from one YAML file
+          with 9 facts quoted from NOAA and NASA.</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="rule">
+    <div class="wrap">
+      <div class="eyebrow">The rule</div>
+      <h2>A number you cannot quote never reaches the screen.</h2>
+      <p class="sub">Every fact carries the exact quote from its source, and every scene lists the facts it relies on. Before
+        anything renders, each number written with digits on screen is checked against the quotes of the facts that scene
+        cites.</p>
+      <div class="rule">
+        <div class="panel">
+          <h3>spec.yaml · one fact</h3>
+<pre><span class="k">- id:</span> plan226
+  <span class="k">claim:</span> The planned closest approach after orbit insertion was 226 km.
+  <span class="k">source:</span> mib
+  <span class="k">page:</span> 13
+  <span class="k">quote:</span> <span class="s">"the first periapse altitude (point of closest approach to the planet) would be at a distance of 226km"</span></pre>
+        </div>
+        <div class="panel">
+          <h3>One label changed from 226 to 262</h3>
+<pre><span class="dim">$</span> citefilm validate spec.yaml
+<span class="dim">The Unit Mix-Up That Lost a Mars Orbiter: 10 scenes,
+167 words, about 83 s, 2 source(s), 15 fact(s)</span>
+<span class="err">error</span>   scene approach: shows '<span class="hl">262</span>', which is in
+none of the quotes of its cited facts
+(plan226, est110, min80, lower170)
+fact check: 1 error(s), 0 other</pre>
+        </div>
+      </div>
+      <p class="note">Exit code 1, and <code>citefilm build</code> refuses to render. Put the digit back and it passes.</p>
+    </div>
+  </section>
+
+  <section id="films">
+    <div class="wrap">
+      <div class="eyebrow">Three example films</div>
+      <h2>Each one is a single spec, rendered with nothing edited by hand.</h2>
+      <p class="sub">The specs are in the repository, next to the sources they quote.</p>
+      <div class="films">
+        <article class="card">
+          <a href="https://www.youtube.com/watch?v=YoceWjDtNps"><img src="media/mars-climate-orbiter.jpg" width="640" height="360" loading="lazy"
+            alt="The Mars Climate Orbiter film: a 3D Mars with the planned and actual approach paths, 226 km planned, 80 km limit, about 170 km lower"></a>
+          <div>
+            <h3>The Mars Climate Orbiter</h3>
+            <p>One file in pound-seconds, not newton-seconds, and a spacecraft lost at Mars (NASA's investigation board).</p>
+            <span class="meta"><a href="https://www.youtube.com/watch?v=YoceWjDtNps">Watch · 89 s</a><a href="https://github.com/Weekendwright/citefilm/tree/main/examples/mars-climate-orbiter">Spec</a></span>
+          </div>
+        </article>
+        <article class="card">
+          <a href="https://www.youtube.com/watch?v=yir2INwFNOA"><img src="media/gimli-glider.jpg" width="640" height="360" loading="lazy"
+            alt="The Gimli Glider film: a map of Canada with Flight 143's route from Montreal by way of Ottawa toward Edmonton"></a>
+          <div>
+            <h3>The Gimli Glider</h3>
+            <p>A 767 fuelled in pounds instead of kilograms loses both engines at 35,000 feet (Canada's Board of Inquiry).</p>
+            <span class="meta"><a href="https://www.youtube.com/watch?v=yir2INwFNOA">Watch · 86 s</a><a href="https://github.com/Weekendwright/citefilm/tree/main/examples/gimli-glider">Spec</a></span>
+          </div>
+        </article>
+        <article class="card">
+          <a href="https://www.youtube.com/watch?v=qsmwKG9SxjQ"><img src="media/point-nemo.jpg" width="640" height="360" loading="lazy"
+            alt="The Point Nemo film: a 3D globe with the space station's orbit passing over Point Nemo, nearest land 2,688 km, space station 400 km up"></a>
+          <div>
+            <h3>Point Nemo</h3>
+            <p>The spot in the ocean farthest from land, and why spacecraft are brought down near it (NOAA, NASA).</p>
+            <span class="meta"><a href="https://www.youtube.com/watch?v=qsmwKG9SxjQ">Watch · 69 s</a><a href="https://github.com/Weekendwright/citefilm/tree/main/examples/point-nemo">Spec</a></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="eyebrow">Around the rule</div>
+      <h2>Everything runs on your own computer.</h2>
+      <p class="sub">No API key and no upload for the narration or the render.</p>
+      <div class="feats">
+        <div class="feat"><h3>A local voice</h3><p>Narration with Kokoro (Apache-2.0), through MLX on Apple Silicon or PyTorch on
+          Linux.</p></div>
+        <div class="feat"><h3>Captions synced word by word</h3><p>A word appears only after both the voice model and a speech
+          recogniser agree it was spoken.</p></div>
+        <div class="feat"><h3>Scenes are web pages</h3><p>Fact cards, a world map and simple 3D scenes, each frame a function of
+          time, rendered in headless Chrome (HyperFrames), in parallel and cached, then joined with FFmpeg.</p></div>
+        <div class="feat"><h3>Sources travel with the film</h3><p>Next to the MP4 you get captions, chapters and a
+          <code>sources.md</code> to paste into the video description.</p></div>
+        <div class="feat"><h3>A Claude Code plugin</h3><p>Researches a topic, writes the spec, runs the fact check and renders,
+          using the same CLI.</p></div>
+        <div class="feat"><h3>One YAML file</h3><p>Sources, facts with their quotes, and scenes with narration and visuals, checked
+          against a JSON Schema.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap install">
+      <div>
+        <div class="eyebrow">Install in 3 commands</div>
+        <h2>From clone to film.</h2>
+        <p class="sub">Needs uv, Node.js 22+, FFmpeg and make, on an Apple Silicon Mac or Linux. On an Apple Silicon laptop
+          the 69-second Point Nemo film renders in about 40 seconds.</p>
+        <div class="panel">
+<pre><span class="dim">$</span> git clone https://github.com/Weekendwright/citefilm && cd citefilm
+<span class="dim">$</span> make setup
+<span class="dim">$</span> uv run citefilm build examples/point-nemo/spec.yaml</pre>
+        </div>
+        <p class="note">Or <code>pip install citefilm</code>. The first build downloads the voice model (a few hundred MB).</p>
+      </div>
+      <div class="limits">
+        <div class="eyebrow">Honest limits</div>
+        <h2>What it does not do.</h2>
+        <ul>
+          <li>The check compares digits with the quotes you entered. It never opens your sources, so you still have to read
+            them.</li>
+          <li>Numbers written as words are not checked.</li>
+          <li>English narration only, 16:9 films, and a fixed set of scene types (no photos or footage).</li>
+          <li>Apple Silicon Macs or Linux. Windows only through WSL, untested.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>citefilm · Apache-2.0 · made by Weekendwright</span>
+    <a href="https://github.com/Weekendwright/citefilm">GitHub</a>
+    <a href="https://pypi.org/project/citefilm/">PyPI</a>
+    <a href="https://www.producthunt.com/products/citefilm">Product Hunt</a>
+    <a href="https://github.com/Weekendwright/citefilm/blob/main/PRIVACY.md">Privacy</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("pip").addEventListener("click", function () {
+    var b = this;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText("pip install citefilm").then(function () {
+        b.textContent = "copied";
+        setTimeout(function () { b.textContent = "pip install citefilm"; }, 1500);
+      });
+    }
+  });
+</script>
+</body>
+</html>
