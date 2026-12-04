@@ -59,7 +59,8 @@ def prose_lines(text):
 
 
 def test_manifests_agree_with_the_package():
-    assert PLUGIN["name"] == PROJECT_NAME
+    # The directory listing name: plain "citefilm" reads like another listing there.
+    assert PLUGIN["name"] == f"{PROJECT_NAME}-video"
     assert MARKET["name"] == PROJECT_NAME
     assert MARKET["owner"]["name"]
     entry = MARKET["plugins"][0]

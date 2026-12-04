@@ -68,7 +68,7 @@ ln -s "$PWD/.venv/bin/citefilm" ~/.local/bin/citefilm   # any folder on your PAT
 
 ```text
 /plugin marketplace add Weekendwright/citefilm
-/plugin install citefilm@citefilm
+/plugin install citefilm-video@citefilm
 ```
 
 From a clone you can also load it straight from the folder: `claude --plugin-dir ./plugin`. Then ask, in plain

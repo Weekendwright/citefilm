@@ -11,6 +11,9 @@ All notable changes to this project are documented here. The format follows
   its documentation, support and privacy links.
 
 ### Changed
+- The plugin installs as `citefilm-video` (display name "citefilm video"): the Claude plugin directory reads plain
+  "citefilm" as a look-alike of another listing. The tool, the package and the marketplace keep the name citefilm.
+  Install with `/plugin install citefilm-video@citefilm`.
 - Code scanning now runs only through GitHub's CodeQL default setup, which the organisation enables for its public
   repositories. The repository's own CodeQL workflow is removed: with both active, GitHub refused the workflow's
   results and marked every push as failing.

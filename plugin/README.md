@@ -14,14 +14,14 @@ for research and writing, and the tool needs no account or API key.
 In Claude Code 2.1.275 or later, one line adds the marketplace and the plugin:
 
 ```text
-/plugin install citefilm --marketplace Weekendwright/citefilm
+/plugin install citefilm-video --marketplace Weekendwright/citefilm
 ```
 
 In earlier versions, add the marketplace first:
 
 ```text
 /plugin marketplace add Weekendwright/citefilm
-/plugin install citefilm@citefilm
+/plugin install citefilm-video@citefilm
 ```
 
 ## Before you use it

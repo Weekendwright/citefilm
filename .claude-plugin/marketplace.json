@@ -8,12 +8,18 @@
   },
   "plugins": [
     {
-      "name": "citefilm",
+      "name": "citefilm-video",
       "source": "./plugin",
       "description": "Sourced explainer videos: research, fact table, script, maps, fact cards and 3D scenes, rendered locally.",
       "version": "0.1.1",
       "category": "productivity",
-      "tags": ["video", "explainer", "fact-check", "documentary", "captions"]
+      "tags": [
+        "video",
+        "explainer",
+        "fact-check",
+        "documentary",
+        "captions"
+      ]
     }
   ]
 }
