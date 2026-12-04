@@ -11,7 +11,7 @@ All notable changes to this project are documented here. The format follows
   its documentation, support and privacy links.
 
 ### Changed
-- The plugin icon moved out of `plugin/` to `docs/media/plugin-icon.png`: the Claude plugin directory's automatic
+- Plugin 0.1.2. The plugin icon moved out of `plugin/` to `docs/media/plugin-icon.png`: the Claude plugin directory's automatic
   review refuses images it cannot check inside a plugin from an unverified organization.
 - The plugin installs as `citefilm-video` (display name "citefilm video"): the Claude plugin directory reads plain
   "citefilm" as a look-alike of another listing. The tool, the package and the marketplace keep the name citefilm.

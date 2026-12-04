@@ -1,7 +1,7 @@
 {
   "name": "citefilm-video",
   "displayName": "citefilm video",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Sourced explainer videos with Claude Code: research, a fact table with exact quotes, a script, maps, fact cards and 3D scenes, rendered on your own computer with a local voice and word-synced captions.",
   "author": {
     "name": "Weekendwright",
