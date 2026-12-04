@@ -7,6 +7,9 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Changed
+- Code scanning now runs only through GitHub's CodeQL default setup, which the organisation enables for its public
+  repositories. The repository's own CodeQL workflow is removed: with both active, GitHub refused the workflow's
+  results and marked every push as failing.
 - The Claude Code plugin moved to `plugin/` for the Claude plugin directory (plugin version 0.1.1). The folder holds
   only the manifest, the icon, the skills, the agents, a README and the licence; the repository root is now only the
   marketplace, so `/plugin marketplace add Weekendwright/citefilm` installs it as before. From a clone, run
