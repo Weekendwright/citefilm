@@ -8,8 +8,16 @@ number on screen is not in a quote that the scene cites, it will not render. Use
 Claude Code research, write and render a film with the bundled plugin.
 
 [![CI](https://github.com/Weekendwright/citefilm/actions/workflows/ci.yml/badge.svg)](https://github.com/Weekendwright/citefilm/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/citefilm.svg)](https://pypi.org/project/citefilm/)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Python 3.11-3.13](https://img.shields.io/badge/python-3.11%E2%80%933.13-blue.svg)
+
+<a href="https://www.producthunt.com/products/citefilm">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1342359&theme=dark">
+    <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1342359&theme=light" alt="citefilm on Product Hunt" width="250" height="54">
+  </picture>
+</a>
 
 <p align="center">
   <img src="docs/media/hero.webp" width="100%" alt="23 seconds of the Point Nemo example film: a map of the South Pacific draws routes from Point Nemo to the three nearest islands under the title About 2,688 km to the nearest land, then a 3D globe shows the space station passing overhead, about 400 km up, with word-synced captions.">
