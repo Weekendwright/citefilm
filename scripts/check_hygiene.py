@@ -29,7 +29,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SELF = Path(__file__).resolve()
-ALLOWED_EMAILS = frozenset({"helloweekendwright@gmail.com", "noreply@anthropic.com"})
+# the project, the co-author trailer, and the sign-off on every Dependabot pull request
+ALLOWED_EMAILS = frozenset({"helloweekendwright@gmail.com", "noreply@anthropic.com", "support@github.com"})
 SKIP_DIRS = frozenset(
     {
         ".git",
