@@ -61,6 +61,15 @@ visuals of each scene) and **render-qa** (checks the rendered film). Each one ge
 The tool's speed setting (fast, balanced or best) picks the model of each helper agent and the render quality, so a
 quick draft and a careful final cut use the same skills.
 
+## Data and network
+
+- Your specs, scripts, narration and videos stay on your computer. citefilm has no account, no server of its own and
+  no telemetry.
+- The researcher agent reads the sources for your topic with Claude Code's own web search and web fetch tools.
+- The citefilm tool that the skills run downloads its open-source voice model, speech recogniser and renderer the
+  first time it needs them (from Hugging Face and npm).
+- Details: [PRIVACY.md](https://github.com/Weekendwright/citefilm/blob/main/PRIVACY.md).
+
 ## Learn more
 
 - [citefilm README](https://github.com/Weekendwright/citefilm#readme): example films, requirements, limits and FAQ.
