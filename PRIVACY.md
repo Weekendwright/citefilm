@@ -5,7 +5,8 @@ citefilm runs on your own computer. It has no account, no telemetry and no serve
 ## What stays on your computer
 
 Your specs, scripts, narration audio, captions and rendered videos are written to your own disk and are not sent
-anywhere by citefilm.
+anywhere by citefilm. citefilm collects no personal data, so there is nothing for it to keep or delete: the files it
+writes stay on your disk until you delete them.
 
 ## When it uses the network
 
@@ -16,6 +17,9 @@ anywhere by citefilm.
 - **The Claude Code plugin:** when you ask it to research a topic, its agents read the web sources you point them
   to through your own Claude Code session. What Claude Code does with your session is covered by Anthropic's terms
   and privacy policy, not by citefilm.
+- **The plugin in ChatGPT and Codex:** the same skills read the web sources you point them to through your own
+  ChatGPT or Codex session. What those apps do with your session is covered by OpenAI's terms and privacy policy,
+  not by citefilm.
 
 ## Questions
 

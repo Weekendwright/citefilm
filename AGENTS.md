@@ -43,7 +43,9 @@ examples/         example films: spec.yaml + README.md each (tests/test_examples
 docs/media/       README images: hero.webp (the preview clip), one thumbnail per example, plugin-icon.png
 plugin/           the Claude Code plugin: .claude-plugin/plugin.json, skills/, agents/, README.md, LICENSE
 .claude-plugin/   marketplace.json only (its plugin's source is ./plugin)
-scripts/          rename.py (rename the project), check_hygiene.py (leak guard), make_world.py (map data)
+scripts/          rename.py (rename the project), check_hygiene.py (leak guard), make_world.py (map data),
+                  build_openai_plugin.py + openai_plugin_check.py (plugin/ packaged for OpenAI's plugin directory)
+dist/             build output, never committed: the OpenAI plugin ZIP
 docs/             spec.md, scenes.md, sources.md, cli.md, settings.md
 ```
 
@@ -63,6 +65,8 @@ uv run citefilm validate examples/mars-climate-orbiter/spec.yaml
 make render-example     # full render (needs `make setup`)
 make plugin-check       # validate plugin/ (plugin directory checks) and the marketplace; needs the claude CLI
 claude --plugin-dir ./plugin   # try the plugin from this clone
+make openai-plugin      # dist/citefilm-openai-plugin.zip for OpenAI's plugin directory (ChatGPT and Codex), checked;
+                        # with the codex CLI installed, also loaded in a throwaway Codex home
 ```
 
 ## Conventions
@@ -88,6 +92,10 @@ claude --plugin-dir ./plugin   # try the plugin from this clone
   download commands (link to the tool's own install page instead). `tests/test_plugin.py` enforces it.
   The plugin version (`plugin/.claude-plugin/plugin.json` and the marketplace entry) shares the package's minor
   version and gets its own patch releases.
+- OpenAI's plugin directory (ChatGPT and Codex) gets a converted copy of `plugin/`, never a second source:
+  `make openai-plugin` turns the agents into skills, rewrites wording that names one host product or its tools, adds
+  a Codex manifest (desktop only, because the skills run the local tool) and checks the result. Every rewrite rule in
+  `scripts/build_openai_plugin.py` must still match `plugin/`: when a plugin edit stops the build, update the rule.
 
 ## Add a scene type
 

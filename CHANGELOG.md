@@ -7,8 +7,14 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- `make openai-plugin` packages the plugin for OpenAI's plugin directory (ChatGPT and Codex) as
+  `dist/citefilm-openai-plugin.zip`. The build converts a copy of `plugin/`: the four helper agents become skills,
+  wording that names one host product or its tools is rewritten in neutral terms, and a Codex manifest is added
+  (desktop only, because the skills run the local tool). It checks the ZIP against the directory's published
+  requirements and, when the codex CLI is installed, loads it in a throwaway Codex home to confirm every skill is
+  listed. `plugin/` stays the single source.
 - `PRIVACY.md`: what stays on your computer and when citefilm uses the network. The plugin manifest now names
-  its documentation, support and privacy links.
+  its documentation, support and privacy links. It also covers the plugin in ChatGPT and Codex.
 
 ### Changed
 - Plugin 0.1.2. The plugin icon moved out of `plugin/` to `docs/media/plugin-icon.png`: the Claude plugin directory's automatic

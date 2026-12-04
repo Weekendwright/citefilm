@@ -26,6 +26,8 @@ IGNORE = shutil.ignore_patterns(
     ".hypothesis",
     "*.egg-info",
     "out",
+    "dist",
+    "build",
     ".venv",
     "venv",
     "uv.lock",

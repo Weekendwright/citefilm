@@ -138,7 +138,8 @@ short video by a headless browser, then joined into one MP4.
 - **Editor support.** A JSON Schema ([`schema/spec.schema.json`](schema/spec.schema.json)) gives autocomplete and
   inline errors in any editor with a YAML language server.
 - **A Claude Code plugin** ([`plugin/`](plugin/)) with skills for the whole job (topic → research → script → scenes
-  → fact check → render) and four helper agents whose speed you choose.
+  → fact check → render) and four helper agents whose speed you choose. The same plugin is also packaged for
+  OpenAI's plugin directory (ChatGPT and Codex), with the helper agents as skills: `make openai-plugin` builds it.
 
 ## Speed modes
 

@@ -14,7 +14,7 @@ VOICE_EXTRA :=
 endif
 EXAMPLE := examples/mars-climate-orbiter/spec.yaml
 
-.PHONY: help setup setup-dev test test-all lint format type schema check render-example scan plugin-check clean
+.PHONY: help setup setup-dev test test-all lint format type schema check render-example scan plugin-check openai-plugin clean
 
 help: ## list the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-15s %s\n", $$1, $$2}'
@@ -63,6 +63,9 @@ scan: ## secret + privacy scan of the files and the whole git history
 plugin-check: ## validate the Claude Code plugin (plugin/) and the marketplace (needs the claude CLI)
 	claude plugin validate plugin --strict --profile directory
 	claude plugin validate . --strict
+
+openai-plugin: ## package plugin/ for OpenAI's plugin directory (ChatGPT, Codex) as dist/*.zip and check it
+	uv run python -m scripts.build_openai_plugin $(if $(shell command -v codex),--try-codex)
 
 clean: ## remove build output and caches (not out/)
 	rm -rf build dist .pytest_cache .ruff_cache .mypy_cache .hypothesis .coverage coverage.xml htmlcov

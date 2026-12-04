@@ -35,6 +35,8 @@ only the marketplace manifest (.claude-plugin/marketplace.json, source ./plugin)
 - [Plugin README](plugin/README.md): what the plugin does and what it needs
 - [Skills](plugin/skills/): make-explainer, fact-check, add-scene, render
 - [Agents](plugin/agents/): researcher, scriptwriter, scene-planner, render-qa
+- OpenAI's plugin directory (ChatGPT and Codex): `make openai-plugin` converts plugin/ into
+  dist/citefilm-openai-plugin.zip, the agents as skills ([build script](scripts/build_openai_plugin.py))
 
 ## Optional
 
