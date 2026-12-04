@@ -7,14 +7,18 @@ description: Render a citefilm spec into a finished MP4 (narration, word-synced 
 
 ## Before the first render
 
-    citefilm doctor
+```bash
+citefilm doctor
+```
 
-Every `XX` line must be fixed first; the doctor prints the install command under each. The recogniser (the second
-word clock) and espeak-ng are optional (`--` lines).
+Every `XX` line must be fixed first: show those lines to the user (each names what is missing and how to get it)
+and wait until they are fixed. Do not install anything yourself. The recogniser (the second word clock) and
+espeak-ng are optional (`--` lines).
 
 ## Speed modes
 
-`citefilm speed` shows the mode; `citefilm speed fast|balanced|best` sets it for this folder.
+`citefilm speed` shows the mode; `citefilm speed fast`, `citefilm speed balanced` or `citefilm speed best` sets it for
+this folder.
 
 - **fast**: quicker, cheaper helper models; a half-size draft render; voice-model word times only.
 - **balanced** (default): the session's model for research and writing, a quicker one for mechanical steps;
@@ -23,8 +27,12 @@ word clock) and espeak-ng are optional (`--` lines).
 
 ## Preview a few scenes, then render everything
 
-    citefilm build spec.yaml --only intro,map1 --speed fast     # these scenes only, into out/<slug>/scenes/
-    citefilm build spec.yaml --json                             # the whole film; prints the report
+Render two scenes as a fast draft (into `out/SLUG/scenes/`), then the whole film with its JSON report:
+
+```bash
+citefilm build spec.yaml --only intro,map1 --speed fast
+citefilm build spec.yaml --json
+```
 
 Scenes render in parallel (`--workers N`; each worker is one headless Chrome, about 0.5-1.5 GB of memory).
 Unchanged scenes and narration lines come from the cache, so a build after a small edit only redoes what changed.
@@ -35,10 +43,10 @@ draft despite fact-check errors; never hand such a draft over as finished.
 
 ## Check the result (agent: `render-qa`)
 
-Get its model from `citefilm agents --json` (`null` = no override). Ask it to read `out/<slug>/build.json`, look at
-`out/<slug>/contact.jpg` and report:
+Get its model from `citefilm agents --json` (`null` = no override). Ask it to read `out/SLUG/build.json`, look at
+`out/SLUG/contact.jpg` and report:
 
-- `problems` in build.json (must be empty), and `captions.unheard` / `captions.lag_ms` (words the recogniser
+- `problems` in build.json (must be empty), and `captions.unheard` and `captions.lag_ms` (words the recogniser
   missed, and how far captions trail the voice);
 - the film length against the spec's `length`;
 - any scene with empty space, cut-off text, overlapping labels or a blank frame.
@@ -47,5 +55,5 @@ Fix what it finds in the spec (or ask the user), re-render the affected scenes w
 
 ## Output
 
-`out/<slug>/<slug>.mp4` plus `captions.srt`, `chapters.txt`, `sources.md`, `script.md`, `contact.jpg` and
+`out/SLUG/SLUG.mp4` plus `captions.srt`, `chapters.txt`, `sources.md`, `script.md`, `contact.jpg` and
 `build.json`. Tell the user the path, the length and the render time.

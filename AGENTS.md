@@ -41,7 +41,8 @@ tests/            pytest; golden/ holds expected captions, chapters and script
 schema/           spec.schema.json (generated; never edit by hand)
 examples/         example films: spec.yaml + README.md each (tests/test_examples.py keeps them valid)
 docs/media/       README images: hero.webp (the preview clip) and one thumbnail per example
-skills/, agents/, .claude-plugin/   the Claude Code plugin
+plugin/           the Claude Code plugin: .claude-plugin/plugin.json + icon.png, skills/, agents/, README.md, LICENSE
+.claude-plugin/   marketplace.json only (its plugin's source is ./plugin)
 scripts/          rename.py (rename the project), check_hygiene.py (leak guard), make_world.py (map data)
 docs/             spec.md, scenes.md, sources.md, cli.md, settings.md
 ```
@@ -60,6 +61,8 @@ make schema             # after changing spec.py / fields.py / visuals.py / scen
 UPDATE_GOLDEN=1 uv run pytest tests/test_build.py   # after an intended change to captions or chapters; review the diff
 uv run citefilm validate examples/mars-climate-orbiter/spec.yaml
 make render-example     # full render (needs `make setup`)
+make plugin-check       # validate plugin/ (plugin directory checks) and the marketplace; needs the claude CLI
+claude --plugin-dir ./plugin   # try the plugin from this clone
 ```
 
 ## Conventions
@@ -77,8 +80,13 @@ make render-example     # full render (needs `make setup`)
 - Docs, skills and agent bodies describe speed modes in words (fast / balanced / best). Model aliases appear only in
   `src/citefilm/speed.py` and the agents' front matter.
 - Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `ci:`, `build:`, `refactor:`).
-- The project name lives in `src/citefilm/names.py`, `pyproject.toml` and `.claude-plugin/*.json`;
-  `scripts/rename.sh NEWNAME` renames everything.
+- The project name lives in `src/citefilm/names.py`, `pyproject.toml`, `plugin/.claude-plugin/plugin.json` and
+  `.claude-plugin/marketplace.json`; `scripts/rename.sh NEWNAME` renames everything.
+- `plugin/` is what the Claude plugin directory reads, so it holds text only: Markdown, the JSON manifest, the icon
+  and the licence. Code goes in fenced blocks, `@` only inside backticks, no `#!`, no environment variables, and no
+  install or download commands (link to the tool's own install page instead). `tests/test_plugin.py` enforces it.
+  The plugin version (`plugin/.claude-plugin/plugin.json` and the marketplace entry) shares the package's minor
+  version and gets its own patch releases.
 
 ## Add a scene type
 

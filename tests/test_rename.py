@@ -60,7 +60,7 @@ def test_rename_everything(copy):
     assert result.paths_moved >= 1
     assert leftovers(copy) == []
     assert 'PROJECT_NAME = "docuclip"' in (copy / "src" / "docuclip" / "names.py").read_text()
-    assert json.loads((copy / ".claude-plugin" / "plugin.json").read_text())["name"] == "docuclip"
+    assert json.loads((copy / "plugin" / ".claude-plugin" / "plugin.json").read_text())["name"] == "docuclip"
     assert 'docuclip = "docuclip.cli:main"' in (copy / "pyproject.toml").read_text()
     env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTHONPATH", "CITEFILM_"))}
     env["PYTHONPATH"] = str(copy / "src")

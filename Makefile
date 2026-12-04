@@ -60,7 +60,8 @@ scan: ## secret + privacy scan of the files and the whole git history
 	uv run python scripts/check_hygiene.py --history
 	uvx pre-commit run gitleaks --all-files
 
-plugin-check: ## validate the Claude Code plugin and marketplace manifests (needs the claude CLI)
+plugin-check: ## validate the Claude Code plugin (plugin/) and the marketplace (needs the claude CLI)
+	claude plugin validate plugin --strict --profile directory
 	claude plugin validate . --strict
 
 clean: ## remove build output and caches (not out/)

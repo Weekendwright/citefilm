@@ -64,8 +64,11 @@ TOKENS = {
 }
 EMAIL = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 MODEL_NAMES = re.compile(r"\b(?:opus|sonnet|haiku)\b|claude[- ]?\d", re.IGNORECASE)
-MODEL_NAME_FILES = ("README.md", "AGENTS.md", "llms.txt", "docs/", "skills/", "agents/", "examples/")
-"""Where model names must not appear (the speed modes are described in words there)."""
+MODEL_NAME_FILES = ("README.md", "AGENTS.md", "llms.txt", "docs/", "plugin/", "skills/", "agents/", "examples/")
+"""Where model names must not appear (the speed modes are described in words there; ``skills/`` and ``agents/`` are
+where the plugin lived before ``plugin/``, for the history scan)."""
+AGENT_DIRS = ("plugin/agents/", "agents/")
+"""Where agent files live (``agents/`` before the plugin moved to ``plugin/``, for the history scan)."""
 
 
 def _words(text: str) -> list[str]:
@@ -139,7 +142,7 @@ def problems_in(text: str, rel: str, terms: frozenset[str], *, binary: bool = Fa
             if m.group(0).lower() not in ALLOWED_EMAILS and (not binary or _plausible_address(m.group(0)))
         ]
         if not binary and rel.startswith(MODEL_NAME_FILES) and rel.endswith((".md", ".txt")):
-            docs = _without_front_matter(text) if rel.startswith("agents/") else text
+            docs = _without_front_matter(text) if rel.startswith(AGENT_DIRS) else text
             out += [
                 f"{rel}:{line_of(docs, m.start())}: model name {m.group(0)!r} in the docs"
                 for m in MODEL_NAMES.finditer(docs)
@@ -206,7 +209,7 @@ def check_history(root: Path = ROOT) -> list[str]:
         if name == "scripts/check_hygiene.py":
             continue
         # an agent's `model:` front-matter line names its model alias by design
-        text = re.sub(r"(?m)^[+ -]model: .*$", "", chunk) if name.startswith("agents/") else chunk
+        text = re.sub(r"(?m)^[+ -]model: .*$", "", chunk) if name.startswith(AGENT_DIRS) else chunk
         out += [f"history: {p}" for p in problems_in(text, name if name != "commit" else "history", terms)]
     return out
 

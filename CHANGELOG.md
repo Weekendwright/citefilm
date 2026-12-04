@@ -7,6 +7,11 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Changed
+- The Claude Code plugin moved to `plugin/` for the Claude plugin directory (plugin version 0.1.1). The folder holds
+  only the manifest, the icon, the skills, the agents, a README and the licence; the repository root is now only the
+  marketplace, so `/plugin marketplace add Weekendwright/citefilm` installs it as before. From a clone, run
+  `claude --plugin-dir ./plugin`. The skills link to the docs and examples on GitHub, use `citefilm schema` for the
+  field list, and send the user to the install guide instead of naming install commands.
 - Requires Python 3.11 or newer (3.10 reached end of life in October 2026; a patched dependency needs 3.11).
 
 ### Security

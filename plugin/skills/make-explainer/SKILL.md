@@ -6,24 +6,31 @@ argument-hint: "[topic] [length in seconds]"
 
 # Make an explainer from a topic
 
-The result is a folder with `spec.yaml` (the whole film as data) and, after rendering, `out/<slug>/<slug>.mp4` with
+The result is a folder with `spec.yaml` (the whole film as data) and, after rendering, `out/SLUG/SLUG.mp4` with
 captions, chapters, `sources.md` and a contact sheet. Every number a viewer reads must come from a fact with a
-source and an exact quote. Field reference: `${CLAUDE_PLUGIN_ROOT}/docs/spec.md` and
-`${CLAUDE_PLUGIN_ROOT}/docs/scenes.md`; sourcing and reading PDFs: `${CLAUDE_PLUGIN_ROOT}/docs/sources.md`; a complete
-examples: `${CLAUDE_PLUGIN_ROOT}/examples/*/spec.yaml` (Mars Climate Orbiter, Gimli Glider, Point Nemo).
+source and an exact quote.
+
+References in the citefilm repository:
+[Spec format](https://github.com/Weekendwright/citefilm/blob/main/docs/spec.md),
+[Scene types](https://github.com/Weekendwright/citefilm/blob/main/docs/scenes.md),
+[Finding and quoting sources](https://github.com/Weekendwright/citefilm/blob/main/docs/sources.md), and three complete
+[example specs](https://github.com/Weekendwright/citefilm/tree/main/examples) (Mars Climate Orbiter, Gimli Glider,
+Point Nemo). `citefilm schema` prints the JSON Schema of the installed version.
 
 ## 0. Setup
 
-1. Run `citefilm --version`. If the command is not found, the tool is not installed: show the user the
-   "Install in 3 commands" and "Make your first film" sections of `${CLAUDE_PLUGIN_ROOT}/README.md` and stop.
-2. Run `citefilm doctor`. If it prints `XX` lines, show the user the install line under each and stop until they
-   are fixed (the `--` lines are optional).
+1. Run `citefilm --version`. If the command is not found, citefilm is not installed. Do not install it yourself: send
+   the user to the [install section](https://github.com/Weekendwright/citefilm#install-in-3-commands) and
+   [first film](https://github.com/Weekendwright/citefilm#make-your-first-film) section of the citefilm README, and
+   stop.
+2. Run `citefilm doctor`. If it prints `XX` lines, show them to the user (each names what is missing and how to get
+   it) and stop until the user has fixed them. The `--` lines are optional.
 3. Run `citefilm agents --json`. It names the model of each helper agent under the user's speed setting. When you
    start a helper below, pass that model; when the value is `null`, start it without a model override.
 
 Ask the user only what you cannot decide: the topic, the length (default 60-90 s) and the voice (default
-`af_heart`; others in docs/spec.md). Pick a slug: lowercase letters, digits and dashes. Plan about 2.3 narration
-words per second of film (85-95 words for 45 s), and set `length` around the target.
+`af_heart`; the others are in the spec format reference). Pick a slug: lowercase letters, digits and dashes. Plan
+about 2.3 narration words per second of film (85-95 words for 45 s), and set `length` around the target.
 
 ## 1. Research (agent: `researcher`)
 
@@ -39,10 +46,13 @@ cited, a closing scene for the sources.
 
 ## 3. Scenes (agent: `scene-planner`)
 
-It adds a `visual` to every scene, times reveals to the narration with `at: "@word"` anchors, writes
-`<slug>/spec.yaml` (first line:
-`# yaml-language-server: $schema=https://raw.githubusercontent.com/Weekendwright/citefilm/main/schema/spec.schema.json`)
-and runs `citefilm validate <slug>/spec.yaml` until it exits 0.
+Give it the script, the fact table and the scene examples of the `add-scene` skill. It adds a `visual` to every
+scene, times reveals to the narration with `"@word"` anchors, writes `SLUG/spec.yaml` and runs
+`citefilm validate SLUG/spec.yaml` until it exits 0. The spec's first line points editors at the schema:
+
+```yaml
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Weekendwright/citefilm/main/schema/spec.schema.json
+```
 
 ## 4. Fact check
 

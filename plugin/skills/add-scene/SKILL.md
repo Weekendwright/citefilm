@@ -5,14 +5,19 @@ description: Add or change one scene of a citefilm spec - an animated world map 
 
 # Add a map, a fact card or a 3D scene
 
-Full field reference: `${CLAUDE_PLUGIN_ROOT}/docs/scenes.md`. The spec's JSON Schema
-(`${CLAUDE_PLUGIN_ROOT}/schema/spec.schema.json`) lists every field; unknown fields are errors.
+The field reference with examples is [Scene types](https://github.com/Weekendwright/citefilm/blob/main/docs/scenes.md)
+in the citefilm repository. The installed CLI prints the spec's JSON Schema, with every field of the version the user
+has; unknown fields are errors:
+
+```bash
+citefilm schema
+```
 
 - A scene is `{id, say, cite, visual, chapter?}`. `visual.type` is `card`, `map`, `rebuild3d` or `sources`.
-- Time things to the voice: `at: "@word"` (when that word of the scene's narration is spoken), `"@word#2"` (its
-  second time), `"@word+0.5"` (half a second later), or plain seconds. Fields ending in `_at` (`count_at`,
-  `note_at`...) take the same values. Anchors match the written side of `{written|spoken}`, so a number is anchored
-  by its digits: `"@4.45"`.
+- Time things to the voice: `"@word"` (when that word of the scene's narration is spoken), `"@word#2"` (its second
+  time), `"@word+0.5"` (half a second later), or plain seconds. Fields ending in `_at` (`count_at`, `note_at`...)
+  take the same values. Anchors match the written side of `{written|spoken}`, so a number is anchored by its digits:
+  `"@4.45"`.
 - Every number on screen needs a cited fact (`citefilm validate` enforces it).
 
 ## Fact card
@@ -60,8 +65,16 @@ Kinds: planet, probe, plane, box, cylinder, sphere, ring, path, grid, stars, lab
 
 ## After editing
 
-    citefilm validate spec.yaml
-    citefilm build spec.yaml --only <scene id> --speed fast
+Check the spec, then render only the changed scene as a fast draft:
 
-Then look at a frame before rendering the whole film:
-`ffmpeg -v error -ss 2 -i out/<slug>/scenes/<nn>-<id>.mp4 -frames:v 1 out/<slug>/scenes/<id>.png`.
+```bash
+citefilm validate spec.yaml
+citefilm build spec.yaml --only SCENE_ID --speed fast
+```
+
+Then look at one frame of that scene before rendering the whole film. The scene clip is
+`out/SLUG/scenes/NN-SCENE_ID.mp4`; this saves the frame at 2 seconds next to it:
+
+```bash
+ffmpeg -v error -ss 2 -i out/SLUG/scenes/NN-SCENE_ID.mp4 -frames:v 1 out/SLUG/scenes/SCENE_ID.png
+```

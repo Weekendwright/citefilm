@@ -71,7 +71,8 @@ ln -s "$PWD/.venv/bin/citefilm" ~/.local/bin/citefilm   # any folder on your PAT
 /plugin install citefilm@citefilm
 ```
 
-Then ask, in plain words:
+From a clone you can also load it straight from the folder: `claude --plugin-dir ./plugin`. Then ask, in plain
+words:
 
 ```text
 Make a 60-second explainer about the first transatlantic telegraph cable (1858), from primary sources.
@@ -136,8 +137,8 @@ short video by a headless browser, then joined into one MP4.
 - **Fast re-renders.** Scenes render in parallel and are cached: change one scene and only that scene renders again.
 - **Editor support.** A JSON Schema ([`schema/spec.schema.json`](schema/spec.schema.json)) gives autocomplete and
   inline errors in any editor with a YAML language server.
-- **A Claude Code plugin** with skills for the whole job (topic → research → script → scenes → fact check → render)
-  and four helper agents whose speed you choose.
+- **A Claude Code plugin** ([`plugin/`](plugin/)) with skills for the whole job (topic → research → script → scenes
+  → fact check → render) and four helper agents whose speed you choose.
 
 ## Speed modes
 

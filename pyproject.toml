@@ -86,7 +86,7 @@ replacement = '](https://github.com/Weekendwright/citefilm/blob/main/\1)'
 
 [tool.hatch.build.targets.sdist]
 exclude = ["docs/media"]   # README images and the preview clip: GitHub serves them, the sdist does not need them
-include = ["src/citefilm", "tests", "scripts", "schema", "examples", "docs", ".claude-plugin", "skills", "agents",
+include = ["src/citefilm", "tests", "scripts", "schema", "examples", "docs", ".claude-plugin", "plugin",
            "LICENSE", "NOTICE", "THIRD_PARTY.md", "README.md", "CHANGELOG.md", "Makefile", "uv.lock", ".python-version",
            "CITATION.cff", "AGENTS.md", "llms.txt", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"]
 

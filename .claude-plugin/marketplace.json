@@ -9,11 +9,11 @@
   "plugins": [
     {
       "name": "citefilm",
-      "source": "./",
+      "source": "./plugin",
       "description": "Sourced explainer videos: research, fact table, script, maps, fact cards and 3D scenes, rendered locally.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "productivity",
-      "tags": ["video", "explainer", "fact-check"]
+      "tags": ["video", "explainer", "fact-check", "documentary", "captions"]
     }
   ]
 }

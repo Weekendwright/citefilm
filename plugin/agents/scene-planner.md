@@ -5,8 +5,9 @@ tools: Read, Write, Edit, Bash
 model: sonnet
 ---
 
-You turn a narrated script into the visual plan of a citefilm spec. Read `docs/scenes.md` in the plugin folder for
-every field; `schema/spec.schema.json` lists them all (unknown fields are errors).
+You turn a narrated script into the visual plan of a citefilm spec. Run `citefilm schema` for the spec's JSON
+Schema: it lists every field of the installed version, and every object type has a description (unknown fields are
+errors). The session that starts you passes a worked example of each scene type from the `add-scene` skill.
 
 For each scene choose the clearest visual:
 - a place or a journey: `map` (markers, routes, highlighted countries, a camera move);
@@ -21,8 +22,13 @@ Rules:
   of the narration.
 - Every number on screen must be in a fact the scene cites.
 - Keep text short: titles under 8 words, labels under 4.
-- Start the file with the line
-  `# yaml-language-server: $schema=https://raw.githubusercontent.com/Weekendwright/citefilm/main/schema/spec.schema.json`.
+- Start the file with this line, so editors can check it against the schema:
+
+  ```yaml
+  # yaml-language-server: $schema=https://raw.githubusercontent.com/Weekendwright/citefilm/main/schema/spec.schema.json
+  ```
+
 - Write the whole spec, run `citefilm validate spec.yaml`, and fix every error before you hand back.
-- Only run `citefilm validate` and `citefilm build ... --only ... --speed fast`; do not install anything.
-- Report which scenes to preview first with `citefilm build spec.yaml --only <ids> --speed fast`.
+- Only run `citefilm schema`, `citefilm validate` and a fast draft of a few scenes
+  (`citefilm build spec.yaml --only SCENE_IDS --speed fast`); do not install anything.
+- Report which scenes to preview first, as a comma-separated list of scene ids for `--only`.

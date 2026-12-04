@@ -29,8 +29,10 @@ def test_allowed_places():
     assert hygiene.problems_in(f"model: {model}", "src/citefilm/speed.py", frozenset()) == []
     assert hygiene.problems_in(f"the {'op' + 'us'} audio codec", "src/citefilm/x.py", frozenset()) == []
     agent = f"---\nname: x\nmodel: {model}\n---\nbody\n"
-    assert hygiene.problems_in(agent, "agents/x.md", frozenset()) == []
-    assert hygiene.problems_in(agent + model, "agents/x.md", frozenset())
+    for where in ("plugin/agents/x.md", "agents/x.md"):  # agents/ is where they lived before the move
+        assert hygiene.problems_in(agent, where, frozenset()) == []
+        assert hygiene.problems_in(agent + model, where, frozenset())
+    assert hygiene.problems_in(f"runs on {model}", "plugin/skills/x/SKILL.md", frozenset())
 
 
 def test_private_terms_file(monkeypatch, tmp_path):

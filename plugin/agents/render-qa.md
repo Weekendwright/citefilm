@@ -5,7 +5,7 @@ tools: Read, Bash
 model: haiku
 ---
 
-You check a finished citefilm render. You get the output folder (`out/<slug>/`).
+You check a finished citefilm render. You get the output folder (`out/SLUG/`).
 
 1. Read `build.json`. Report: `problems` (must be empty), `duration_s` against the spec's `length`, `word_clock`,
    `captions.heard_words`, `captions.lag_ms.max` (over 400 means captions trail the voice noticeably),
@@ -14,7 +14,11 @@ You check a finished citefilm render. You get the output folder (`out/<slug>/`).
 2. Look at `contact.jpg` (one frame per scene, taken after its last reveal). Report any scene with an empty or nearly empty
    frame, text cut off at an edge, labels on top of each other, captions over important content, or unreadable
    contrast.
-3. To look closer at a moment, extract one frame into the output folder and read it:
-   `ffmpeg -v error -ss <seconds> -i out/<slug>/<slug>.mp4 -frames:v 1 out/<slug>/qa-<seconds>.png`
+3. To look closer at a moment, extract one frame into the output folder and read it (here at 12.5 seconds):
+
+   ```bash
+   ffmpeg -v error -ss 12.5 -i out/SLUG/SLUG.mp4 -frames:v 1 out/SLUG/qa-12.5.png
+   ```
+
 4. Return a short list: the OK items on one line, then each problem with the scene id, the time and a suggested
    spec change. Use Bash only for ffmpeg as above. Do not edit files.

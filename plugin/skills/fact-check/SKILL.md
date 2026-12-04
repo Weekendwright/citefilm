@@ -7,7 +7,9 @@ description: Fact-check a citefilm spec before it is rendered - runs the mechani
 
 ## 1. Mechanical check
 
-    citefilm validate path/to/spec.yaml --json
+```bash
+citefilm validate path/to/spec.yaml --json
+```
 
 Exit code 2 means the spec itself is invalid (`error.message` names the field; fix it first). Exit code 1 means the
 fact check found errors. Every `error` must be fixed; `warning` and `note` items are worth a look:

@@ -27,7 +27,8 @@ For real renders run `make setup` once (it adds the voice model, the render runt
 | `make schema` | regenerate `schema/spec.schema.json` after changing the spec models |
 | `UPDATE_GOLDEN=1 uv run pytest tests/test_build.py` | refresh the golden caption/chapter files after an intended change |
 | `make render-example` | render the example film |
-| `make plugin-check` | `claude plugin validate . --strict` |
+| `make plugin-check` | validate the plugin in `plugin/` (with the plugin directory's checks) and the marketplace |
+| `claude --plugin-dir ./plugin` | run Claude Code with the plugin from your clone |
 
 Coverage must stay at 85 % or more (`uv run pytest --cov`).
 
