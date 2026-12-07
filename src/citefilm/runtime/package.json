@@ -4,7 +4,7 @@
   "description": "Pinned render runtime for citefilm (HyperFrames + three.js). Installed by `citefilm runtime install`.",
   "license": "Apache-2.0",
   "dependencies": {
-    "hyperframes": "0.9.19",
+    "hyperframes": "0.10.0",
     "three": "0.187.0"
   },
   "overrides": {
